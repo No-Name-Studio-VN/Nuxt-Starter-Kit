@@ -39,6 +39,16 @@
       "title": "Web Security now allows same-origin passkey registration and sign-in when Passkeys is installed. Review any custom permissions-policy overrides.",
       "kind": "security",
       "files": ["layers/auth-passkeys/nuxt.config.ts"]
+    },
+    {
+      "id": "auth-passkeys.null-transports",
+      "since": "4.2.2",
+      "title": "Return null instead of omitting transports when a passkey has no stored transport information.",
+      "kind": "fix",
+      "files": [
+        "layers/auth-passkeys/module.json",
+        "layers/auth-passkeys/server/api/users/[id]/passkeys/index.get.ts"
+      ]
     }
   ]
 }

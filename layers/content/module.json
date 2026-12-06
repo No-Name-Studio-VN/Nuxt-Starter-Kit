@@ -178,6 +178,17 @@
       "title": "Accept boolean navigation frontmatter again, and retain custom navigation fields alongside title, redirect, and target.",
       "kind": "fix",
       "files": ["layers/content/content.config.ts", "layers/content/README.md"]
+    },
+    {
+      "id": "content.pnpm-12-26",
+      "since": "4.2.2",
+      "title": "Update the getting-started guides to match the kit's pnpm 12.26.0 pin.",
+      "kind": "feature",
+      "files": [
+        "content/docs/1.getting-started/1.introduction.md",
+        "content/docs/1.getting-started/2.installation.md",
+        "layers/content/module.json"
+      ]
     }
   ]
 }

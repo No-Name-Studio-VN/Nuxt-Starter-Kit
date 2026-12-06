@@ -308,6 +308,18 @@
       "title": "Bump the kit version to 4.2.1 without changing the root package dependencies.",
       "kind": "feature",
       "files": ["package.json"]
+    },
+    {
+      "id": "base.dependencies-4-2-2",
+      "since": "4.2.2",
+      "title": "Update Nuxt, Vue and other kit dependencies. Use pnpm 12.26.0 for local installs and CI, and keep your own dependencies when merging package.json.",
+      "kind": "feature",
+      "files": [
+        ".github/workflows/lint-check.yml",
+        "README.md",
+        "package.json",
+        "packages/create-nuxt-saas/kit.json"
+      ]
     }
   ]
 }
