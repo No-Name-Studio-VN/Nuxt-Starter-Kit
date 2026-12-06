@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
 
   const returnData: PasskeyModel[] = userCredentials.map((cred) => ({
     id: cred.id,
-    transports: cred.transports,
+    transports: cred.transports ?? null,
     backedUp: cred.backedUp,
     name: generatePasskeyName(cred.transports || null),
     lastUsedAt: cred.lastUsedAt,
