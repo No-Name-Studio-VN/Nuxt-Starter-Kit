@@ -8,6 +8,7 @@
 import AdminKvManager from '#layers/admin-kv/app/components/admin/kv/AdminKvManager.vue';
 
 definePageMeta({
+  layout: 'dashboard',
   title: 'admin.kv.title',
   breadcrumb: 'admin.kv.title',
   middleware: ['auth', 'admin'],

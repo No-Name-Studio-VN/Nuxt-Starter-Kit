@@ -8,6 +8,7 @@
 import AdminUsersManager from '#layers/admin-users/app/components/admin/users/AdminUsersManager.vue';
 
 definePageMeta({
+  layout: 'dashboard',
   title: 'admin.users.title',
   breadcrumb: 'admin.users.heading',
   middleware: ['auth', 'admin'],

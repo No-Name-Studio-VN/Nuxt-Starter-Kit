@@ -45,6 +45,7 @@
 import { ChevronRightIcon } from '@lucide/vue';
 
 definePageMeta({
+  layout: 'dashboard',
   title: 'admin.title',
   breadcrumb: 'admin.label',
   middleware: ['auth', 'admin'],
