@@ -320,6 +320,13 @@
         "package.json",
         "packages/create-nuxt-saas/kit.json"
       ]
+    },
+    {
+      "id": "base.kit-version-4-3-0",
+      "since": "4.3.0",
+      "title": "Bump the kit version to 4.3.0 without changing the root package dependencies.",
+      "kind": "feature",
+      "files": ["package.json", "packages/create-nuxt-saas/kit.json"]
     }
   ]
 }

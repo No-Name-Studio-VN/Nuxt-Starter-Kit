@@ -34,6 +34,13 @@
         "layers/admin-kv/server/utils/adminKv.ts",
         "layers/admin-kv/shared/schemas/adminKvSchema.ts"
       ]
+    },
+    {
+      "id": "admin-kv.dashboard-layout",
+      "since": "4.3.0",
+      "title": "Show the admin KV browser in the dashboard layout.",
+      "kind": "fix",
+      "files": ["layers/admin-kv/app/pages/admin/kv.vue", "layers/admin-kv/module.json"]
     }
   ]
 }

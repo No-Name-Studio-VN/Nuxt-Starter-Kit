@@ -30,6 +30,13 @@
         "layers/admin-users/module.json",
         "layers/admin-users/shared/schemas/adminUserSchema.ts"
       ]
+    },
+    {
+      "id": "admin-users.dashboard-layout",
+      "since": "4.3.0",
+      "title": "Show the admin users panel in the dashboard layout.",
+      "kind": "fix",
+      "files": ["layers/admin-users/app/pages/admin/users.vue", "layers/admin-users/module.json"]
     }
   ]
 }

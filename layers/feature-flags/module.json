@@ -32,6 +32,16 @@
         "layers/feature-flags/nuxt.config.ts",
         "layers/feature-flags/shared/schemas/featureFlagSchema.ts"
       ]
+    },
+    {
+      "id": "feature-flags.dashboard-layout",
+      "since": "4.3.0",
+      "title": "Show the feature flags admin panel in the dashboard layout.",
+      "kind": "fix",
+      "files": [
+        "layers/feature-flags/app/pages/admin/feature-flags.vue",
+        "layers/feature-flags/module.json"
+      ]
     }
   ]
 }
