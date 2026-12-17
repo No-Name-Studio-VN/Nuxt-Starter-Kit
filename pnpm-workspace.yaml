@@ -20,10 +20,24 @@ allowBuilds:
   vue-demi: true
   workerd: true
 
+# Exact versions required by the 4.3.1 lockfile while the release-age window is active.
 minimumReleaseAgeExclude:
-  - '@lucide/vue@1.60.0'
-  - '@nuxthub/core@0.10.10'
-  - eslint-plugin-better-tailwindcss@4.10.0
-  - happy-dom@21.0.4
-  - miniflare@5.20261019.1-beta
-  - wrangler@4.151.3
+  - '@cloudflare/workers-utils@0.66.0'
+  - '@lucide/vue@1.94.0'
+  - '@nuxt/scripts@1.4.1'
+  - '@nuxtjs/mdc@0.23.6'
+  - '@nuxtjs/seo@6.2.1'
+  - '@pinia/nuxt@1.0.4'
+  - '@tanstack/virtual-core@3.22.1'
+  - '@tanstack/vue-virtual@3.14.3'
+  - '@volar/language-core@2.4.34'
+  - '@volar/language-service@2.4.34'
+  - '@volar/source-map@2.4.34'
+  - '@volar/typescript@2.4.34'
+  - '@vue/language-core@3.4.3'
+  - miniflare@5.20261210.1
+  - nuxt-og-image@7.4.1
+  - nuxt-seo-utils@9.2.1
+  - pinia@4.1.1
+  - vue-tsc@3.4.3
+  - wrangler@4.175.0
