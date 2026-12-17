@@ -327,6 +327,20 @@
       "title": "Bump the kit version to 4.3.0 without changing the root package dependencies.",
       "kind": "feature",
       "files": ["package.json", "packages/create-nuxt-saas/kit.json"]
+    },
+    {
+      "id": "base.dependencies-4-3-1",
+      "since": "4.3.1",
+      "title": "Update kit dependencies and use pnpm 12.29.0 locally and in CI. Keep your own dependencies when merging package.json. Keep the exact pnpm-workspace.yaml release-age exceptions until those versions pass the normal cooldown.",
+      "kind": "feature",
+      "files": [
+        ".github/workflows/lint-check.yml",
+        "README.md",
+        "content/docs/1.getting-started/1.introduction.md",
+        "content/docs/1.getting-started/2.installation.md",
+        "package.json",
+        "pnpm-workspace.yaml"
+      ]
     }
   ]
 }
