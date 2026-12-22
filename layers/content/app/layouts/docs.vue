@@ -1,12 +1,16 @@
 <template>
   <div>
     <LayoutBanner v-if="config.banner.enable" />
-    <LayoutHeader />
+    <LayoutHeader ref="header" />
     <!--
       Keep <slot /> at one fixed position. Moving it between v-if branches remounts
       <NuxtPage> while its Suspense is still resolving the next route.
     -->
-    <div class="min-h-screen" :class="{ 'border-b': showShell && config.footer.border }">
+    <div
+      class="min-h-screen"
+      :class="{ 'border-b': showShell && config.footer.border }"
+      :style="{ '--docs-header-height': headerHeight ? `${headerHeight}px` : undefined }"
+    >
       <div
         :class="
           showShell && [
@@ -36,6 +40,8 @@
 </template>
 
 <script setup lang="ts">
+import { useElementSize } from '@vueuse/core';
+import LayoutHeader from '#layers/content/app/components/layout/Header.vue';
 import {
   useDocsNavigation,
   useDocsPageContent,
@@ -65,6 +71,9 @@ watch(
   },
   { immediate: true },
 );
+
+const header = useTemplateRef<InstanceType<typeof LayoutHeader>>('header');
+const { height: headerHeight } = useElementSize(header, undefined, { box: 'border-box' });
 
 const config = useDocsConfig();
 const { themeClass, radius, setClassTheme } = useThemes();

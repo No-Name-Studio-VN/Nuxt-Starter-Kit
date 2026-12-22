@@ -56,7 +56,6 @@
       <div class="mx-auto w-full min-w-0">
         <LayoutBreadcrumb
           v-if="page?.body && config.main.breadCrumb && (page.breadcrumb ?? true)"
-          class="mb-4"
         />
         <LayoutTranslationNotice v-if="isFallback" class="mb-4" />
         <LayoutTitle
