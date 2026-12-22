@@ -3,7 +3,7 @@
 // siblings, and an empty-space cutout marking the drop slot.
 // Inspired by the "Design Engineering 101" drag interaction by @alyx_so.
 import { ref, computed, watch } from 'vue';
-import { motion } from 'motion-v';
+import { motion, type Transition } from 'motion-v';
 import { useEventListener, defaultWindow } from '@vueuse/core';
 import { GripVertical } from '@lucide/vue';
 import { cn } from '@/lib/utils';
@@ -112,10 +112,10 @@ useEventListener(defaultWindow, 'pointerup', onPointerUp);
 useEventListener(defaultWindow, 'pointercancel', onPointerUp);
 
 const spring = computed(() => ({
-  type: 'spring' as const,
+  type: 'spring',
   stiffness: props.stiffness,
   damping: props.damping,
-}));
+} satisfies Transition));
 
 const destructiveSet = computed(() => new Set(props.destructiveItems));
 const isDestructive = (item: string) => destructiveSet.value.has(item);
@@ -124,6 +124,8 @@ const isDestructive = (item: string) => destructiveSet.value.has(item);
 <template>
   <div
     :class="cn('relative w-full select-none', props.class)"
+    :inert="props.inert"
+    :aria-busy="props['aria-busy']"
     :style="{ height: `${listHeight}px` }"
   >
     <!-- Empty-space cutout marking the drop slot -->

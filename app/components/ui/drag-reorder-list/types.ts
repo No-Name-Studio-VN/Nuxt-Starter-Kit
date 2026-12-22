@@ -1,3 +1,5 @@
+import type { HTMLAttributes } from 'vue';
+
 export interface DragReorderListProps {
   /** Items to render. Reordered array is emitted via update:modelValue. */
   modelValue: string[];
@@ -17,5 +19,7 @@ export interface DragReorderListProps {
   stiffness?: number;
   /** Spring damping for settle/shift animations. */
   damping?: number;
-  class?: string;
+  class?: HTMLAttributes['class'];
+  inert?: boolean;
+  'aria-busy'?: HTMLAttributes['aria-busy'];
 }
