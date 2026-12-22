@@ -1,6 +1,71 @@
 packages:
   - packages/*
 
+virtualStoreType: global
+
+# These packages import or augment Vue types but don't declare Vue as a dependency.
+packageExtensions:
+  '@nuxt/content':
+    peerDependencies:
+      vue: '*'
+  '@nuxt/devtools-kit':
+    peerDependencies:
+      vue: '*'
+  '@nuxt/image':
+    peerDependencies:
+      vue: '*'
+  '@nuxt/schema':
+    peerDependencies:
+      vue: '*'
+  '@nuxt/scripts':
+    peerDependencies:
+      vue: '*'
+  '@nuxtjs/color-mode':
+    peerDependencies:
+      vue: '*'
+  '@nuxtjs/device':
+    peerDependencies:
+      vue: '*'
+  '@nuxtjs/i18n':
+    peerDependencies:
+      vue: '*'
+  '@nuxtjs/mdc':
+    peerDependencies:
+      vue: '*'
+  '@nuxtjs/robots':
+    peerDependencies:
+      vue: '*'
+  '@nuxtjs/turnstile':
+    peerDependencies:
+      vue: '*'
+  '@unplugin-pwa/core':
+    peerDependencies:
+      vue: '*'
+  '@vite-pwa/nuxt':
+    peerDependencies:
+      vue: '*'
+  nuxt-auth-utils:
+    peerDependencies:
+      vue: '*'
+  nuxt-component-meta:
+    peerDependencies:
+      vue: '*'
+  nuxt-og-image:
+    peerDependencies:
+      vue: '*'
+  nuxt-seo-utils:
+    peerDependencies:
+      vue: '*'
+  nuxt-skew-protection:
+    peerDependencies:
+      vue: '*'
+  nuxt-studio:
+    peerDependencies:
+      vue: '*'
+  vue-sonner:
+    peerDependencies:
+      vue: '*'
+
 # NuxtHub's schema generator still requires the TypeScript compiler API.
 overrides:
   typescript: npm:@typescript/typescript6@^6.0.2
