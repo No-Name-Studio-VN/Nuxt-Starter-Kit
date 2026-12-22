@@ -214,6 +214,15 @@
   }
 }
 
+@utility button-press {
+  &:active:not(:disabled, [disabled], [aria-disabled='true'], [aria-busy='true'], [aria-haspopup]:not([aria-haspopup='false']), [role='combobox'], [data-state]) {
+    scale: var(--button-press-scale, 0.97);
+    /* Keep the existing transition timing for properties other than scale. */
+    transition-property: all, scale;
+    transition-duration: var(--tw-duration, var(--default-transition-duration)), 80ms;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
