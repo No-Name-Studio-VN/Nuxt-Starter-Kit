@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { reactiveOmit } from '@vueuse/core'
 import { Search } from '@lucide/vue'
-import { ListboxFilter, type ListboxFilterProps, useForwardProps } from 'reka-ui'
-import type { HTMLAttributes } from 'vue'
+import { ListboxFilter, type ListboxFilterEmits, type ListboxFilterProps, useForwardProps } from 'reka-ui'
+import { type HTMLAttributes, watch } from 'vue'
 
 import { cn } from '@/lib/utils'
 
@@ -18,11 +18,27 @@ const props = defineProps<
   }
 >()
 
-const delegatedProps = reactiveOmit(props, 'class')
+const emits = defineEmits<ListboxFilterEmits>()
+
+const delegatedProps = reactiveOmit(props, 'class', 'modelValue')
 
 const forwardedProps = useForwardProps(delegatedProps)
 
 const { filterState } = useCommand()
+
+let syncingFromParent = false
+watch(() => props.modelValue, (value) => {
+  if (value === undefined) return
+
+  syncingFromParent = true
+  filterState.search = value
+  syncingFromParent = false
+}, { immediate: true })
+
+// Emit before an item selection can close the dialog and unmount the input.
+watch(() => filterState.search, (value) => {
+  if (!syncingFromParent) emits('update:modelValue', value)
+}, { flush: 'sync' })
 </script>
 
 <template>

@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { reactiveOmit, useCurrentElement } from '@vueuse/core'
+import { reactiveOmit } from '@vueuse/core'
 import type { ListboxItemEmits, ListboxItemProps } from 'reka-ui'
 import { ListboxItem, useForwardPropsEmits, useId } from 'reka-ui'
-import { computed, type HTMLAttributes, onMounted, onUnmounted, ref } from 'vue'
+import { computed, type ComponentPublicInstance, type HTMLAttributes, onMounted, onUnmounted, useTemplateRef } from 'vue'
 
 import { cn } from '@/lib/utils'
 
@@ -36,15 +36,13 @@ const isRender = computed(() => {
   }
 })
 
-// The template binds this directly to the element, so there is no component
-// instance for useCurrentElement to resolve.
-const itemRef = ref<HTMLElement>()
+const itemRef = useTemplateRef<ComponentPublicInstance>('itemRef')
 onMounted(() => {
-  const element = itemRef.value
-  if (!element) return
+  const element = itemRef.value?.$el
+  if (!(element instanceof HTMLElement)) return
 
   // textValue to perform filter
-  allItems.value.set(id, element.textContent ?? props.value?.toString() ?? '')
+  allItems.value.set(id, element.textContent?.trim() || props.value?.toString() || '')
 
   const groupId = groupContext?.id
   if (groupId) {

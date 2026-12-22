@@ -7,13 +7,18 @@ import { reactive, ref, watch } from "vue"
 import { cn } from "@/lib/utils"
 import { provideCommandContext } from "."
 
-const props = withDefaults(defineProps<ListboxRootProps & { class?: HTMLAttributes["class"] }>(), {
+const props = withDefaults(defineProps<ListboxRootProps & {
+  class?: HTMLAttributes["class"]
+  /** Disable local matching when the caller already filters the items. */
+  shouldFilter?: boolean
+}>(), {
   modelValue: "",
+  shouldFilter: true,
 })
 
 const emits = defineEmits<ListboxRootEmits>()
 
-const delegatedProps = reactiveOmit(props, "class")
+const delegatedProps = reactiveOmit(props, "class", "shouldFilter")
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
@@ -47,7 +52,7 @@ function filterItems() {
 
   // Check which items should be included
   for (const [id, value] of allItems.value) {
-    const score = contains(value, filterState.search)
+    const score = !props.shouldFilter || contains(value, filterState.search)
     filterState.filtered.items.set(id, score ? 1 : 0)
     if (score)
       itemCount++
@@ -67,9 +72,7 @@ function filterItems() {
   filterState.filtered.count = itemCount
 }
 
-watch(() => filterState.search, () => {
-  filterItems()
-})
+watch([() => filterState.search, () => props.shouldFilter], filterItems)
 
 provideCommandContext({
   allItems,
