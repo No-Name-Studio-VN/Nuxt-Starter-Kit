@@ -215,7 +215,7 @@
 }
 
 @utility button-press {
-  &:active:not(:disabled, [disabled], [aria-disabled='true'], [aria-busy='true'], [aria-haspopup]:not([aria-haspopup='false']), [role='combobox'], [data-state]) {
+  &:active:not(:disabled, [disabled], [data-disabled], [aria-disabled='true'], [aria-busy='true'], [aria-expanded], [aria-pressed], [aria-haspopup]:not([aria-haspopup='false']), [role='combobox'], [data-state]:not([data-grace-area-trigger]:is([data-state='closed'], [data-state='delayed-open'], [data-state='instant-open']))) {
     scale: var(--button-press-scale, 0.97);
     /* Keep the existing transition timing for properties other than scale. */
     transition-property: all, scale;
@@ -235,5 +235,90 @@
   [data-sonner-toaster] {
     margin-top: env(safe-area-inset-top, 0px) !important;
     margin-bottom: env(safe-area-inset-bottom, 0px) !important;
+  }
+}
+
+@layer components {
+  /* Keep viewport-pinned and centered overlays clear of screen cutouts. */
+  .app-safe-sheet-top {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    max-height: calc(100dvh - env(safe-area-inset-bottom, 0px));
+  }
+
+  .app-safe-sheet-bottom {
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px));
+  }
+
+  /*
+   * A side sheet is capped at `sm:max-w-sm`, so it never spans far enough to meet
+   * the opposite edge — only its own, plus both horizontal cutouts, since it runs
+   * the full height.
+   */
+  .app-safe-sheet-left {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+
+  .app-safe-sheet-right {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /*
+   * The drawer knows its own direction from the attribute vaul writes, so one
+   * class on the element is enough and the primitive needs no branch of its own.
+   */
+  .app-safe-drawer[data-vaul-drawer-direction='top'] {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    max-height: min(80vh, calc(100dvh - env(safe-area-inset-bottom, 0px)));
+  }
+
+  .app-safe-drawer[data-vaul-drawer-direction='bottom'] {
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+    max-height: min(80vh, calc(100dvh - env(safe-area-inset-top, 0px)));
+  }
+
+  .app-safe-drawer[data-vaul-drawer-direction='left'] {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+
+  .app-safe-drawer[data-vaul-drawer-direction='right'] {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /*
+   * A dialog is centred rather than pinned, so it needs no padding — it needs to
+   * stop growing before its edges reach a cutout. Centring means it grows by the
+   * same amount at both ends, so the budget is twice the larger inset, not the
+   * sum of the two. The extra 2rem keeps it off the cutout rather than flush with
+   * it.
+   */
+  .app-safe-dialog {
+    max-height: calc(
+      100dvh - 2 * max(env(safe-area-inset-top, 0px), env(safe-area-inset-bottom, 0px)) - 2rem
+    );
+  }
+
+  /* A full-screen scroll container: the padding is what its content scrolls within. */
+  .app-safe-scroller {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
   }
 }
