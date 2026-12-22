@@ -1,5 +1,5 @@
 <template>
-  <ul class="flex flex-col gap-1 py-1" :class="[level > 0 && 'mx-3.5 border-l px-2.5']">
+  <ul class="flex flex-col gap-1 py-1" :class="[level > 0 && 'ml-3.5 border-l pl-2.5']">
     <template v-for="link in links" :key="link.path">
       <LayoutAsideTreeItem :link="link" :level="level" />
     </template>

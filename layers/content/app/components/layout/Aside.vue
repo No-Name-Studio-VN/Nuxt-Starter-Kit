@@ -19,8 +19,12 @@
       <li v-for="link in navigation" :key="link.stem">
         <NuxtLinkLocale
           :to="navTargetFromPath(link.path, navigation)"
-          class="text-foreground/80 hover:bg-muted hover:text-primary flex h-8 items-center gap-2 rounded-md p-2 text-sm"
-          :class="[isContentPathWithin(path, link.path) && 'bg-muted text-primary! font-medium']"
+          class="text-foreground/80 hover:text-primary flex h-8 items-center gap-2 rounded-md p-2 text-sm"
+          :class="[
+            isContentPathWithin(path, link.path)
+              ? 'bg-primary/10 text-primary! font-medium'
+              : 'hover:bg-muted',
+          ]"
         >
           <CtIcon v-if="link.icon" :name="link.icon" class="self-center" :size="16" />
           {{ link.title }}

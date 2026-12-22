@@ -40,9 +40,9 @@
     <NuxtLinkLocale
       v-else
       :to="link.path"
-      class="text-foreground/80 hover:bg-muted hover:text-primary flex items-center gap-2 rounded-md p-2 text-sm"
+      class="text-foreground/80 hover:text-primary flex items-center gap-2 rounded-md p-2 text-sm"
       :class="[
-        isActive && 'bg-muted text-primary! font-medium',
+        isActive ? 'bg-primary/10 text-primary! font-medium' : 'hover:bg-muted',
         link.navTruncate !== false && 'h-8',
       ]"
     >
