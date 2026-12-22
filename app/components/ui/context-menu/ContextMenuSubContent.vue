@@ -1,33 +1,49 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
+import { motion } from 'motion-v'
 import {
   ContextMenuSubContent,
-  type DropdownMenuSubContentEmits,
-  type DropdownMenuSubContentProps,
+  type ContextMenuSubContentEmits,
+  type ContextMenuSubContentProps,
   useForwardPropsEmits,
 } from 'reka-ui'
 import { cn } from '@/lib/utils'
+import { useSafeAreaCollisionPadding } from '@/composables/useSafeAreaCollisionPadding'
+import { useMenuContentMotion } from '@/composables/useMenuMotion'
 
-const props = defineProps<DropdownMenuSubContentProps & { class?: HTMLAttributes['class'] }>()
-const emits = defineEmits<DropdownMenuSubContentEmits>()
+const props = defineProps<ContextMenuSubContentProps & { class?: HTMLAttributes['class'] }>()
+const emits = defineEmits<ContextMenuSubContentEmits>()
 
 const delegatedProps = reactiveOmit(props, 'class')
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
+const { initial, animate, transition } = useMenuContentMotion()
+const safeAreaCollisionPadding = useSafeAreaCollisionPadding()
 </script>
 
 <template>
   <ContextMenuSubContent
     data-slot="context-menu-sub-content"
     v-bind="forwarded"
+    :collision-padding="props.collisionPadding ?? safeAreaCollisionPadding"
     :class="
       cn(
-        'bg-popover text-popover-foreground data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 min-w-[8rem] origin-(--reka-context-menu-content-transform-origin) overflow-hidden rounded-md border p-1 shadow-lg',
+        'bg-popover text-popover-foreground motion-safe:data-[state=closed]:animate-out motion-safe:data-[state=closed]:fade-out-0 motion-safe:data-[state=closed]:zoom-out-95 z-50 min-w-[8rem] origin-(--reka-context-menu-content-transform-origin) overflow-hidden rounded-md border p-1 shadow-lg',
         props.class,
       )
     "
   >
-    <slot />
+    <slot v-if="props.asChild || props.as === 'template'" />
+    <motion.div
+      v-else
+      role="none"
+      data-slot="context-menu-content-motion"
+      :initial="initial"
+      :animate="animate"
+      :transition="transition"
+    >
+      <slot />
+    </motion.div>
   </ContextMenuSubContent>
 </template>
