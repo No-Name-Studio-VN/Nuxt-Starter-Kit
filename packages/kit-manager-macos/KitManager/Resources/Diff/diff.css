@@ -126,10 +126,6 @@ main {
 .pane-labels span {
   padding: 5px 14px;
 }
-.pane-labels span + span,
-.d2h-file-side-diff + .d2h-file-side-diff {
-  border-left: 1px solid var(--rule);
-}
 
 /* The tables can grow with the code, but their scroll areas cannot grow with them. */
 .d2h-file-diff,
@@ -140,6 +136,10 @@ main {
   width: 100%;
   overflow: auto hidden;
   overscroll-behavior-x: contain;
+}
+.pane-labels span + span,
+.d2h-file-side-diff + .d2h-file-side-diff {
+  border-left: 1px solid var(--rule);
 }
 .d2h-diff-table {
   border-collapse: separate;
