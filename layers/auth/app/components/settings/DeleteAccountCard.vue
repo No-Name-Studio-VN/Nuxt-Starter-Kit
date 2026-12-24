@@ -22,7 +22,9 @@ async function deleteAccount() {
   deleting.value = true;
 
   try {
-    const response = await apiRequest<ApiResponse<object>>(authRoutes.user(props.profile.id), { method: 'DELETE' });
+    const response = await apiRequest<ApiResponse<object>>(authRoutes.user(props.profile.id), {
+      method: 'DELETE',
+    });
     if (!response.success) throw response;
   } catch (error) {
     const { message } = parseApiError(error);
@@ -59,7 +61,9 @@ async function deleteAccount() {
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>{{ t('account_page.delete_dialog_title') }}</AlertDialogTitle>
-            <AlertDialogDescription>{{ t('account_page.delete_dialog_description') }}</AlertDialogDescription>
+            <AlertDialogDescription>{{
+              t('account_page.delete_dialog_description')
+            }}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel :disabled="deleting">{{ t('settings.cancel') }}</AlertDialogCancel>

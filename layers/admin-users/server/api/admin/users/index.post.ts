@@ -36,12 +36,14 @@ export default defineEventHandler(async (event) => {
 
   const { password, ...userData } = result.data;
   if (await userService.getByEmail(userData.email)) throw emailAlreadyInUseError();
-  const newUser = await passwordMethod.createWithSecret(userData, password).catch((error: unknown) => {
-    if (isConstraintFailure(error, 'UNIQUE constraint failed: users.email')) {
-      throw emailAlreadyInUseError();
-    }
-    throw error;
-  });
+  const newUser = await passwordMethod
+    .createWithSecret(userData, password)
+    .catch((error: unknown) => {
+      if (isConstraintFailure(error, 'UNIQUE constraint failed: users.email')) {
+        throw emailAlreadyInUseError();
+      }
+      throw error;
+    });
 
   const response: AdminUserModel = {
     id: newUser.id,

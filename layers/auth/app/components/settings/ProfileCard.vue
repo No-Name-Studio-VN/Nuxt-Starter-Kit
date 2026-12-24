@@ -31,25 +31,36 @@ const { candidate, availability, retry } = useUsernameAvailability(
   () => saved.value.username,
 );
 const hasPassword = computed(() => (props.profile.signInMethods.password ?? 0) > 0);
-const emailChanged = computed(() => hasPassword.value && normalizeEmail(values.email) !== saved.value.email);
-const hasChanges = computed(() =>
-  values.name.trim() !== saved.value.name || candidate.value !== saved.value.username || emailChanged.value,
+const emailChanged = computed(
+  () => hasPassword.value && normalizeEmail(values.email) !== saved.value.email,
 );
-const usernameInvalid = computed(() => availability.value === 'taken' || availability.value === 'invalid');
+const hasChanges = computed(
+  () =>
+    values.name.trim() !== saved.value.name ||
+    candidate.value !== saved.value.username ||
+    emailChanged.value,
+);
+const usernameInvalid = computed(
+  () => availability.value === 'taken' || availability.value === 'invalid',
+);
 
-watch(() => props.profile, () => {
-  if (!meta.value.dirty && !isSubmitting.value) {
-    saved.value = profileValues();
-    resetForm({ values: saved.value });
-  }
-});
+watch(
+  () => props.profile,
+  () => {
+    if (!meta.value.dirty && !isSubmitting.value) {
+      saved.value = profileValues();
+      resetForm({ values: saved.value });
+    }
+  },
+);
 
 function fieldMessages(errors: string[], fallback: string) {
   return errors.map((key) => t(te(key) ? key : fallback));
 }
 
 const saveProfile = handleSubmit(async ({ name, username, email, currentPassword }) => {
-  if (!hasChanges.value || candidate.value !== username || availability.value !== 'available') return;
+  if (!hasChanges.value || candidate.value !== username || availability.value !== 'available')
+    return;
 
   const changingEmail = emailChanged.value;
   if (changingEmail && !currentPassword) {
@@ -60,21 +71,33 @@ const saveProfile = handleSubmit(async ({ name, username, email, currentPassword
   let partiallySaved = false;
   try {
     if (name !== saved.value.name || changingEmail) {
-      const response = await apiRequest<ApiResponse<ProfileUpdateData>>(authRoutes.userProfile(props.profile.id), {
-        method: 'PATCH',
-        body: changingEmail ? { name, email, currentPassword } : { name, email: saved.value.email },
-      });
+      const response = await apiRequest<ApiResponse<ProfileUpdateData>>(
+        authRoutes.userProfile(props.profile.id),
+        {
+          method: 'PATCH',
+          body: changingEmail
+            ? { name, email, currentPassword }
+            : { name, email: saved.value.email },
+        },
+      );
       if (!response.success) throw response;
       if (changingEmail) resetField('currentPassword');
-      saved.value = { ...saved.value, name: response.data.name, email: normalizeEmail(response.data.email) };
+      saved.value = {
+        ...saved.value,
+        name: response.data.name,
+        email: normalizeEmail(response.data.email),
+      };
       partiallySaved = true;
     }
 
     if (username !== saved.value.username) {
-      const response = await apiRequest<ApiResponse<ProfileUpdateData>>(authRoutes.userUsername('me'), {
-        method: 'PATCH',
-        body: { username },
-      });
+      const response = await apiRequest<ApiResponse<ProfileUpdateData>>(
+        authRoutes.userUsername('me'),
+        {
+          method: 'PATCH',
+          body: { username },
+        },
+      );
       if (!response.success) throw response;
       saved.value = { ...saved.value, username: response.data.username };
     }
@@ -92,7 +115,12 @@ const saveProfile = handleSubmit(async ({ name, username, email, currentPassword
     } else if (parsed.code === 'EMAIL_CHANGE_REQUIRES_PASSWORD') {
       setFieldError('email', 'account_page.email_change_requires_password');
     } else {
-      const fields = ['name', 'username', 'email', 'currentPassword'] satisfies (keyof typeof values)[];
+      const fields = [
+        'name',
+        'username',
+        'email',
+        'currentPassword',
+      ] satisfies (keyof typeof values)[];
       let hasFieldError = false;
       for (const field of fields) {
         const message = parsed.fieldErrors[field]?.[0];
@@ -133,7 +161,11 @@ const saveProfile = handleSubmit(async ({ name, username, email, currentPassword
                 @update:model-value="field.onChange"
                 @blur="field.onBlur"
               />
-              <FieldError v-if="errors.length" id="account-name-error" :errors="fieldMessages(errors, 'validation.name_required')" />
+              <FieldError
+                v-if="errors.length"
+                id="account-name-error"
+                :errors="fieldMessages(errors, 'validation.name_required')"
+              />
             </Field>
           </VeeField>
 
@@ -152,16 +184,41 @@ const saveProfile = handleSubmit(async ({ name, username, email, currentPassword
                 @update:model-value="field.onChange"
                 @blur="field.onBlur"
               />
-              <div id="account-username-status" class="flex flex-wrap items-center gap-x-2 gap-y-1 empty:absolute" aria-live="polite" aria-atomic="true">
-                <FieldError v-if="availability === 'taken'">{{ t('auth.username_taken') }}</FieldError>
-                <FieldError v-else-if="usernameInvalid">{{ t('onboarding.username.invalid') }}</FieldError>
-                <FieldError v-else-if="errors.length" :errors="fieldMessages(errors, 'onboarding.username.invalid')" />
-                <FieldDescription v-else-if="candidate !== saved.username" class="flex items-center gap-2">
+              <div
+                id="account-username-status"
+                class="flex flex-wrap items-center gap-x-2 gap-y-1 empty:absolute"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <FieldError v-if="availability === 'taken'">{{
+                  t('auth.username_taken')
+                }}</FieldError>
+                <FieldError v-else-if="usernameInvalid">{{
+                  t('onboarding.username.invalid')
+                }}</FieldError>
+                <FieldError
+                  v-else-if="errors.length"
+                  :errors="fieldMessages(errors, 'onboarding.username.invalid')"
+                />
+                <FieldDescription
+                  v-else-if="candidate !== saved.username"
+                  class="flex items-center gap-2"
+                >
                   <Spinner v-if="availability === 'checking'" aria-hidden="true" />
-                  <CheckIcon v-else-if="availability === 'available'" class="size-4" aria-hidden="true" />
+                  <CheckIcon
+                    v-else-if="availability === 'available'"
+                    class="size-4"
+                    aria-hidden="true"
+                  />
                   {{ t(`onboarding.username.${availability}`) }}
                 </FieldDescription>
-                <Button v-if="availability === 'failed'" type="button" variant="link" size="sm" @click="retry">
+                <Button
+                  v-if="availability === 'failed'"
+                  type="button"
+                  variant="link"
+                  size="sm"
+                  @click="retry"
+                >
                   {{ t('settings.retry') }}
                 </Button>
               </div>
@@ -172,7 +229,9 @@ const saveProfile = handleSubmit(async ({ name, username, email, currentPassword
             <Field :data-invalid="!!errors.length">
               <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
                 <FieldLabel for="account-email">{{ t('account_page.email') }}</FieldLabel>
-                <Badge v-if="!profile.emailVerified" variant="secondary">{{ t('account_page.email_not_verified') }}</Badge>
+                <Badge v-if="!profile.emailVerified" variant="secondary">{{
+                  t('account_page.email_not_verified')
+                }}</Badge>
               </div>
               <Input
                 id="account-email"
@@ -187,16 +246,25 @@ const saveProfile = handleSubmit(async ({ name, username, email, currentPassword
                 @blur="field.onBlur"
               />
               <div id="account-email-status" class="flex flex-col gap-1" aria-live="polite">
-                <FieldDescription v-if="!hasPassword">{{ t('account_page.email_change_requires_password') }}</FieldDescription>
-                <FieldDescription v-else-if="emailChanged">{{ t('account_page.email_change_note') }}</FieldDescription>
-                <FieldError v-if="errors.length" :errors="fieldMessages(errors, 'validation.email_required')" />
+                <FieldDescription v-if="!hasPassword">{{
+                  t('account_page.email_change_requires_password')
+                }}</FieldDescription>
+                <FieldDescription v-else-if="emailChanged">{{
+                  t('account_page.email_change_note')
+                }}</FieldDescription>
+                <FieldError
+                  v-if="errors.length"
+                  :errors="fieldMessages(errors, 'validation.email_required')"
+                />
               </div>
             </Field>
           </VeeField>
 
           <VeeField v-if="emailChanged" v-slot="{ field, errors }" name="currentPassword">
             <Field :data-invalid="!!errors.length">
-              <FieldLabel for="account-current-password">{{ t('account_page.current_password') }}</FieldLabel>
+              <FieldLabel for="account-current-password">{{
+                t('account_page.current_password')
+              }}</FieldLabel>
               <Input
                 id="account-current-password"
                 type="password"
@@ -209,12 +277,20 @@ const saveProfile = handleSubmit(async ({ name, username, email, currentPassword
                 @update:model-value="field.onChange"
                 @blur="field.onBlur"
               />
-              <FieldError v-if="errors.length" id="account-current-password-error" :errors="fieldMessages(errors, 'validation.current_password_incorrect')" />
+              <FieldError
+                v-if="errors.length"
+                id="account-current-password-error"
+                :errors="fieldMessages(errors, 'validation.current_password_incorrect')"
+              />
             </Field>
           </VeeField>
 
           <div class="flex justify-end">
-            <Button type="submit" class="w-full sm:w-auto" :disabled="isSubmitting || !hasChanges || availability !== 'available'">
+            <Button
+              type="submit"
+              class="w-full sm:w-auto"
+              :disabled="isSubmitting || !hasChanges || availability !== 'available'"
+            >
               <Spinner v-if="isSubmitting" data-icon="inline-start" aria-hidden="true" />
               {{ t('account_page.complete') }}
             </Button>

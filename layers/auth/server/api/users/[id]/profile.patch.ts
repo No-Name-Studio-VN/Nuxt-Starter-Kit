@@ -44,7 +44,7 @@ export default defineEventHandler(async (event) => {
   const emailChanged = email !== normalizeEmail(previousEmail);
   if (emailChanged) {
     const password = getSignInMethod('password');
-    if (!password?.verifySecret || await password.countCredentials(userId) === 0) {
+    if (!password?.verifySecret || (await password.countCredentials(userId)) === 0) {
       throw apiError({
         status: 403,
         statusText: 'Forbidden',
@@ -69,9 +69,10 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  const updatedUser = await (emailChanged
-    ? userService.updateEmail(userId, email, { name })
-    : userService.update({ id: userId, name })
+  const updatedUser = await (
+    emailChanged
+      ? userService.updateEmail(userId, email, { name })
+      : userService.update({ id: userId, name })
   ).catch((error: unknown) => {
     if (isConstraintFailure(error, 'UNIQUE constraint failed: users.email')) {
       throw emailAlreadyInUseError();

@@ -8,13 +8,18 @@ export function useSettingsProfile() {
   const { user } = useUserSession();
   const fetchProfile = import.meta.server ? useRequestFetch() : apiRequest;
 
-  return useLazyAsyncData(() => `settings:profile:${user.value?.id}`, async (_nuxtApp, { signal }) => {
-    try {
-      const response = await fetchProfile<ApiResponse<UserProfileModel>>(authRoutes.MY_PROFILE, { signal });
-      if (!response.success) throw response;
-      return response.data;
-    } catch (error) {
-      throw createError({ statusCode: parseApiError(error).status });
-    }
-  });
+  return useLazyAsyncData(
+    () => `settings:profile:${user.value?.id}`,
+    async (_nuxtApp, { signal }) => {
+      try {
+        const response = await fetchProfile<ApiResponse<UserProfileModel>>(authRoutes.MY_PROFILE, {
+          signal,
+        });
+        if (!response.success) throw response;
+        return response.data;
+      } catch (error) {
+        throw createError({ statusCode: parseApiError(error).status });
+      }
+    },
+  );
 }

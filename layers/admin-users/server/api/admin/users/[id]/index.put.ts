@@ -33,12 +33,13 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const userNotFound = () => apiError({
-    status: 404,
-    statusText: 'Not Found',
-    message: 'Not Found. The requested user does not exist.',
-    code: 'USER_NOT_FOUND',
-  });
+  const userNotFound = () =>
+    apiError({
+      status: 404,
+      statusText: 'Not Found',
+      message: 'Not Found. The requested user does not exist.',
+      code: 'USER_NOT_FOUND',
+    });
   const currentUser = await userService.getById(userId);
   if (!currentUser) throw userNotFound();
 
@@ -66,9 +67,16 @@ export default defineEventHandler(async (event) => {
   const userData = emailChanged
     ? { ...fields, id: userId, email, emailVerified: false }
     : { ...fields, id: userId, emailVerified };
-  const updatedUser = await (newPassword && method?.updateWithSecret
-    ? method.updateWithSecret(userData, newPassword, emailChanged ? method.buildEmailChangeCleanup?.(userId) : undefined)
-    : emailChanged ? userService.updateEmail(userId, email, fields) : userService.update(userData)
+  const updatedUser = await (
+    newPassword && method?.updateWithSecret
+      ? method.updateWithSecret(
+          userData,
+          newPassword,
+          emailChanged ? method.buildEmailChangeCleanup?.(userId) : undefined,
+        )
+      : emailChanged
+        ? userService.updateEmail(userId, email, fields)
+        : userService.update(userData)
   ).catch((error: unknown) => {
     if (isConstraintFailure(error, 'UNIQUE constraint failed: users.email')) {
       throw emailAlreadyInUseError();
