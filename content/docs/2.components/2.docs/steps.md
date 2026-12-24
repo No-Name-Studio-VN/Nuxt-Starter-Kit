@@ -1,11 +1,6 @@
 ---
 title: Steps
 icon: lucide:arrow-down-0-1
-badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtSteps.vue
-    target: _blank
 ---
 
 ## Usage

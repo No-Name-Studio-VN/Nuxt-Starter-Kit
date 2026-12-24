@@ -1,11 +1,6 @@
 ---
 title: Badge
 icon: lucide:badge
-badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtBadge.vue
-    target: _blank
 ---
 
 ## Usage

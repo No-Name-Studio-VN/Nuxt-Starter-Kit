@@ -5,10 +5,6 @@ badges:
   - value: undocs
     to: https://undocs.pages.dev/guide/components#read-more
     target: _blank
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtReadMore.vue
-    target: _blank
 ---
 
 ## Usage

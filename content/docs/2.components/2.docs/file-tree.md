@@ -2,10 +2,6 @@
 title: File Tree
 badges:
   - value: 0.8.10
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtFileTree.vue
-    target: _blank
 breadcrumb: true
 collapse: false
 editLink: true

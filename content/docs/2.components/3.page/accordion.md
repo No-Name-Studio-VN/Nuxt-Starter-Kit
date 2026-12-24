@@ -2,10 +2,6 @@
 title: Accordion
 icon: lucide:layout-list
 badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtAccordion.vue
-    target: _blank
   - value: 0.5.0
 ---
 

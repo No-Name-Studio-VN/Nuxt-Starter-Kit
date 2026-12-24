@@ -3,10 +3,6 @@ title: Team Card
 icon: lucide:users
 description: ''
 badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtTeamCard.vue
-    target: _blank
   - value: 0.7.7
 ---
 
@@ -19,9 +15,9 @@ badges:
       name: No Name Studio
       title: Author of Nuxt Starter Kit
       links:
-        - icon: lucide:github
+        - icon: brand:github
           to: https://github.com/No-Name-Studio-VN
-        - icon: lucide:twitter
+        - icon: brand:x
           to: https://x.com/ZTL_UwU
         - icon: lucide:coffee
           to: https://ko-fi.com/ztl_uwu
@@ -35,9 +31,9 @@ badges:
       name: No Name Studio
       title: Author of Nuxt Starter Kit
       links:
-        - icon: lucide:github
+        - icon: brand:github
           to: https://github.com/No-Name-Studio-VN
-        - icon: lucide:twitter
+        - icon: brand:x
           to: https://x.com/ZTL_UwU
         - icon: lucide:coffee
           to: https://ko-fi.com/ztl_uwu
@@ -53,9 +49,9 @@ badges:
     name: No Name Studio
     title: Author of Nuxt Starter Kit
     links:
-      - icon: lucide:github
+      - icon: brand:github
         to: https://github.com/No-Name-Studio-VN
-      - icon: lucide:twitter
+      - icon: brand:x
         to: https://x.com/ZTL_UwU
       - icon: lucide:coffee
         to: https://ko-fi.com/ztl_uwu
@@ -69,9 +65,9 @@ badges:
     name: No Name Studio
     title: Author of Nuxt Starter Kit
     links:
-      - icon: lucide:github
+      - icon: brand:github
         to: https://github.com/No-Name-Studio-VN
-      - icon: lucide:twitter
+      - icon: brand:x
         to: https://x.com/ZTL_UwU
       - icon: lucide:coffee
         to: https://ko-fi.com/ztl_uwu

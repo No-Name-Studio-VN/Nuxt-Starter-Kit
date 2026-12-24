@@ -2,10 +2,6 @@
 title: Code Tree
 badges:
   - value: 0.8.17
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtCodeTree.vue
-    target: _blank
 breadcrumb: true
 collapse: false
 editLink: true
@@ -169,7 +165,6 @@ sitemap:
     ````
     ::::
   :::
-::
 
 `````mdc
 ::ct-code-tree{defaultValue="nuxt.config.ts" title="Sample Nuxt App"}
@@ -321,8 +316,7 @@ Check out the [deployment documentation](https://nuxt.com/docs/getting-started/d
 
 ::
 `````
-
-\::
+::
 
 ## Props
 

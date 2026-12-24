@@ -1,11 +1,6 @@
 ---
 title: Code Group
 icon: lucide:code-xml
-badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtCodeGroup.vue
-    target: _blank
 ---
 
 ## Usage

@@ -1,10 +1,5 @@
 ---
 title: Tabs
-badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtTabs.vue
-    target: _blank
 breadcrumb: true
 collapse: false
 editLink: true

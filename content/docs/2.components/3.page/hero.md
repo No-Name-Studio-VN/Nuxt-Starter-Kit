@@ -1,11 +1,6 @@
 ---
 title: Hero
 icon: lucide:align-center
-badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtHero.vue
-    target: _blank
 ---
 
 ## Usage
@@ -24,7 +19,7 @@ badges:
       - name: GitHub
         variant: outline
         to: https://github.com/No-Name-Studio-VN/Homepage
-        leftIcon: 'lucide:github'
+        leftIcon: 'brand:github'
     ---
 
     #title
@@ -47,7 +42,7 @@ badges:
     - name: GitHub
       variant: outline
       to: https://github.com/No-Name-Studio-VN/Homepage
-      leftIcon: 'lucide:github'
+      leftIcon: 'brand:github'
   ---
 
   #title

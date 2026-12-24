@@ -2,10 +2,6 @@
 title: Stack
 icon: lucide:rows-3
 badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtStack.vue
-    target: _blank
   - value: 0.6.2
 ---
 

@@ -2,10 +2,6 @@
 title: Button Link
 icon: lucide:external-link
 badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtButtonLink.vue
-    target: _blank
   - value: 0.6.5
 ---
 
@@ -16,7 +12,7 @@ badges:
   ::ct-button-link{right-icon="lucide:arrow-up-right" to="/docs/getting-started/introduction" target="_blank"}
     Get Started
   ::
-  ::ct-button-link{left-icon="lucide:github" variant="outline" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
+  ::ct-button-link{left-icon="brand:github" variant="outline" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
     GitHub
   ::
   ::ct-button-link{left-icon="lucide:ghost" variant="ghost" href="https://github.com/No-Name-Studio-VN/Homepage" blank}
@@ -27,7 +23,7 @@ badges:
   ::ct-button-link{right-icon="lucide:arrow-up-right" to="/docs/getting-started/introduction" target="_blank"}
     Get Started
   ::
-  ::ct-button-link{left-icon="lucide:github" variant="outline" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
+  ::ct-button-link{left-icon="brand:github" variant="outline" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
     GitHub
   ::
   ::ct-button-link{left-icon="lucide:ghost" variant="ghost" href="https://github.com/No-Name-Studio-VN/Homepage" blank}

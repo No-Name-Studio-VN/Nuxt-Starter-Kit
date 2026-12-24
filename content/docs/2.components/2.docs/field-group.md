@@ -1,11 +1,6 @@
 ---
 title: Field Group
 icon: lucide:settings-2
-badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtFieldGroup.vue
-    target: _blank
 ---
 
 ## Usage

@@ -2,10 +2,6 @@
 title: HeroAlt
 icon: lucide:align-left
 badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtHeroAlt.vue
-    target: _blank
   - value: 0.4.0
 toc: false
 ---
@@ -26,6 +22,7 @@ toc: false
       - name: GitHub
         variant: ghost
         to: https://github.com/No-Name-Studio-VN/Homepage
+        leftIcon: 'brand:github'
     ---
 
     #title
@@ -48,7 +45,7 @@ actions:
   - name: GitHub
     variant: outline
     to: https://github.com/No-Name-Studio-VN/Homepage
-    leftIcon: 'lucide:github'
+    leftIcon: 'brand:github'
 ---
 
 #title
@@ -76,6 +73,7 @@ Beautifully designed components that you can copy and paste into your apps.
       - name: GitHub
         variant: ghost
         to: https://github.com/No-Name-Studio-VN/Homepage
+        leftIcon: 'brand:github'
     mobileRight: 'top' # 'top' | 'bottom'
     ---
 
@@ -102,6 +100,7 @@ actions:
   - name: GitHub
     variant: ghost
     to: https://github.com/No-Name-Studio-VN/Homepage
+    leftIcon: 'brand:github'
 mobileRight: 'top' # 'top' | 'bottom'
 ---
 

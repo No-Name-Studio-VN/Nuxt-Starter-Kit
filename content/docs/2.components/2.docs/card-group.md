@@ -1,11 +1,6 @@
 ---
 title: Card Group
 icon: lucide:layout-grid
-badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtCardGroup.vue
-    target: _blank
 ---
 
 ## Usage

@@ -1,11 +1,6 @@
 ---
 title: Card
-icon: lucide:square
-badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtCard.vue
-    target: _blank
+icon: lucide:box
 ---
 
 ## Usage

@@ -3,10 +3,6 @@ title: Package Manager
 icon: lucide:package
 description: ''
 badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtPmInstall.vue
-    target: _blank
   - value: 0.8.0
 ---
 

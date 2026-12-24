@@ -2,10 +2,6 @@
 title: Collapsible
 icon: lucide:list-collapse
 badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtCollapsible.vue
-    target: _blank
   - value: 0.5.8
 ---
 

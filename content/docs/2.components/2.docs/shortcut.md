@@ -2,10 +2,6 @@
 title: Shortcut
 icon: lucide:keyboard
 badges:
-  - value: Source
-    icon: lucide:code
-    to: https://github.com/No-Name-Studio-VN/Homepage/blob/main/app/components/content/CtShortcut.vue
-    target: _blank
   - value: 0.6.3
 ---
 
