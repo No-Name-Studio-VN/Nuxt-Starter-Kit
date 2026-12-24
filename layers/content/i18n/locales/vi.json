@@ -12,10 +12,51 @@
     "issuelink": {
       "title": "Phản ánh vấn đề"
     },
+    "actions": {
+      "save": "Lưu",
+      "saved": "Đã lưu",
+      "save_page": "Lưu trang",
+      "page_actions": "Thao tác với trang",
+      "more": "Thêm thao tác với trang",
+      "copy_page": "Sao chép trang",
+      "copied": "Đã sao chép",
+      "copy_failed": "Không sao chép được",
+      "copy_markdown": "Sao chép trang dưới dạng Markdown",
+      "copy_markdown_hint": "Dùng cho mô hình ngôn ngữ và ghi chú",
+      "view_markdown": "Xem dưới dạng Markdown",
+      "view_markdown_hint": "Tham khảo dạng văn bản thuần",
+      "copy": "Sao chép",
+      "markdown_source_description": "Mã nguồn Markdown gốc của trang này.",
+      "markdown_source_loading": "Đang tải mã nguồn Markdown…",
+      "markdown_source_error": "Không tải được mã nguồn Markdown. Hãy đóng rồi mở lại hộp thoại để thử lại.",
+      "copy_link": "Sao chép liên kết trang",
+      "copy_install": "Sao chép lệnh cài đặt",
+      "ask_component": "Hỏi về thành phần này",
+      "ask_page": "Hỏi về trang này",
+      "open_chatgpt": "Mở trong ChatGPT",
+      "open_claude": "Mở trong Claude",
+      "prompt": "Hãy đọc tài liệu về {title} tại {url} để tôi có thể đặt câu hỏi về nội dung này."
+    },
+    "saved": {
+      "label": "Đã lưu",
+      "title": "Trang đã lưu",
+      "description": "Lưu những trang tài liệu hữu ích ngay trong trình duyệt này.",
+      "empty_title": "Chưa có trang đã lưu",
+      "empty_description": "Chọn Lưu trên một trang tài liệu để tìm lại trang đó tại đây.",
+      "browse": "Xem tài liệu",
+      "remove": "Bỏ lưu trang {title}"
+    },
     "page_navigation": "Điều hướng trang",
     "search_tabs": "Tìm thẻ...",
     "no_tab": "Không tìm thấy thẻ.",
+    "example_preview": "Xem trước",
+    "example_code": "Mã nguồn",
+    "expand_section": "Mở rộng mục",
+    "collapse_section": "Thu gọn mục",
     "copy_code": "Sao chép mã",
+    "source_code": "Mã nguồn",
+    "show_all_code_lines": "Hiện tất cả {count} dòng",
+    "show_fewer_code_lines": "Hiện ít dòng hơn",
     "banner_welcome": "Chào mừng đến với **{site}**",
     "playground": "Môi trường thử nghiệm"
   },
@@ -43,7 +84,19 @@
     "view_all": "Xem tất cả"
   },
   "search": {
-    "document": "Tìm kiếm tài liệu..."
+    "document": "Tìm kiếm tài liệu...",
+    "document_label": "Tìm kiếm tài liệu",
+    "description": "Tìm trong tài liệu hoặc chọn giao diện.",
+    "options": "Tùy chọn tìm kiếm",
+    "results": "Kết quả tìm kiếm",
+    "result_count": "{count} kết quả",
+    "loading": "Đang tìm kiếm…",
+    "unavailable": "Không thể tìm kiếm",
+    "try_again": "Đóng và mở lại để thử lại.",
+    "no_results_description": "Thử từ khóa ngắn hơn hoặc dùng từ khóa khác.",
+    "navigate": "Di chuyển",
+    "open": "Mở",
+    "clear": "Xóa"
   },
   "nav": {
     "docs": "Tài liệu",

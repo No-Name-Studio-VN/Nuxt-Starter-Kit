@@ -12,10 +12,51 @@
     "issuelink": {
       "title": "Create an issue"
     },
+    "actions": {
+      "save": "Save",
+      "saved": "Saved",
+      "save_page": "Save page",
+      "page_actions": "Page actions",
+      "more": "More page actions",
+      "copy_page": "Copy page",
+      "copied": "Copied",
+      "copy_failed": "Copy failed",
+      "copy_markdown": "Copy page as Markdown",
+      "copy_markdown_hint": "For LLMs and notes",
+      "view_markdown": "View as Markdown",
+      "view_markdown_hint": "Plain text reference",
+      "copy": "Copy",
+      "markdown_source_description": "The original Markdown source for this page.",
+      "markdown_source_loading": "Loading Markdown source…",
+      "markdown_source_error": "Couldn’t load the Markdown source. Close and reopen this dialog to try again.",
+      "copy_link": "Copy page link",
+      "copy_install": "Copy install command",
+      "ask_component": "Ask about this component",
+      "ask_page": "Ask about this page",
+      "open_chatgpt": "Open in ChatGPT",
+      "open_claude": "Open in Claude",
+      "prompt": "Read the documentation for {title} at {url} so I can ask you questions about it."
+    },
+    "saved": {
+      "label": "Saved",
+      "title": "Saved pages",
+      "description": "Keep useful docs handy on this browser.",
+      "empty_title": "No saved pages yet",
+      "empty_description": "Select Save on any docs page to find it here later.",
+      "browse": "Browse docs",
+      "remove": "Remove {title} from saved pages"
+    },
     "page_navigation": "Page navigation",
     "search_tabs": "Search Tab...",
     "no_tab": "No tab found.",
+    "example_preview": "Preview",
+    "example_code": "Code",
+    "expand_section": "Expand section",
+    "collapse_section": "Collapse section",
     "copy_code": "Copy code",
+    "source_code": "Source code",
+    "show_all_code_lines": "Show all {count} lines",
+    "show_fewer_code_lines": "Show fewer lines",
     "banner_welcome": "Welcome to **{site}**",
     "playground": "Playground"
   },
@@ -43,7 +84,19 @@
     "view_all": "View all"
   },
   "search": {
-    "document": "Search documentation..."
+    "document": "Search documentation...",
+    "document_label": "Search documentation",
+    "description": "Search the documentation or choose a theme.",
+    "options": "Search options",
+    "results": "Search results",
+    "result_count": "No results | One result | {count} results",
+    "loading": "Searching…",
+    "unavailable": "Search is unavailable",
+    "try_again": "Close and reopen search to try again.",
+    "no_results_description": "Try a shorter query or a different keyword.",
+    "navigate": "Navigate",
+    "open": "Open",
+    "clear": "Clear"
   },
   "nav": {
     "docs": "Docs",

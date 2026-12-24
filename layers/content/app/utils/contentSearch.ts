@@ -1,4 +1,16 @@
+import type { SearchHighlightPart } from '#layers/content/types/search-palette';
 import { hasContentLocalePrefix, stripContentLocalePrefix } from './contentPaths';
+
+export function createSearchHighlighter(query: string): (text: string) => SearchHighlightPart[] {
+  const terms = query.trim().split(/\s+/).filter(Boolean);
+  if (!terms.length) return (text) => [{ text, matched: false }];
+
+  const escaped = terms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  // The capture group keeps matches at odd indices; callers render all parts as text.
+  const pattern = new RegExp(`(${escaped.join('|')})`, 'gi');
+  return (text) =>
+    text.split(pattern).map((part, index) => ({ text: part, matched: index % 2 === 1 }));
+}
 
 export function localizeSearchSections<T extends { id: string }>(
   sections: T[],
