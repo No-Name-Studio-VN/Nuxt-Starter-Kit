@@ -6,9 +6,10 @@ export function readValidatedRequestBody<T>(
   validate: (body: unknown) => z.ZodSafeParseResult<T>,
 ) {
   const cloudflare: unknown = event.context.cloudflare;
-  const request = typeof cloudflare === 'object' && cloudflare !== null && 'request' in cloudflare
-    ? cloudflare.request
-    : undefined;
+  const request =
+    typeof cloudflare === 'object' && cloudflare !== null && 'request' in cloudflare
+      ? cloudflare.request
+      : undefined;
 
   // Nitro only forwards POST, PUT and PATCH bodies on Cloudflare. Give H3 the
   // original Worker request for DELETE so its normal parsing and validation still apply.

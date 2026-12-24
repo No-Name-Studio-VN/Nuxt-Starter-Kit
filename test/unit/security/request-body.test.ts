@@ -45,14 +45,18 @@ describe('readValidatedRequestBody', () => {
 
   it('returns validation failures for an invalid Worker DELETE body', async () => {
     const event = eventWithBody('DELETE', '{}', true);
-    await expect(readValidatedRequestBody(event, disableTotpSchema.safeParse)).resolves.toMatchObject({
+    await expect(
+      readValidatedRequestBody(event, disableTotpSchema.safeParse),
+    ).resolves.toMatchObject({
       success: false,
     });
   });
 
   it('keeps the usual H3 error for malformed Worker DELETE JSON', async () => {
     const event = eventWithBody('DELETE', '{', true);
-    await expect(readValidatedRequestBody(event, disableTotpSchema.safeParse)).rejects.toMatchObject({
+    await expect(
+      readValidatedRequestBody(event, disableTotpSchema.safeParse),
+    ).rejects.toMatchObject({
       statusCode: 400,
     });
   });
@@ -60,14 +64,18 @@ describe('readValidatedRequestBody', () => {
   it('keeps reading the forwarded H3 body for POST on a Worker', async () => {
     const event = eventWithBody('POST', validBody);
     event.context.cloudflare = { request: new Request(url, { method: 'POST' }) };
-    await expect(readValidatedRequestBody(event, disableTotpSchema.safeParse)).resolves.toMatchObject({
+    await expect(
+      readValidatedRequestBody(event, disableTotpSchema.safeParse),
+    ).resolves.toMatchObject({
       success: true,
     });
   });
 
   it('keeps reading the H3 body outside Workers', async () => {
     const event = eventWithBody('DELETE', validBody);
-    await expect(readValidatedRequestBody(event, disableTotpSchema.safeParse)).resolves.toMatchObject({
+    await expect(
+      readValidatedRequestBody(event, disableTotpSchema.safeParse),
+    ).resolves.toMatchObject({
       success: true,
     });
   });
