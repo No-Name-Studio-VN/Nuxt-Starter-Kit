@@ -37,7 +37,11 @@ const submit = handleSubmit(async ({ password }) => {
             @update:model-value="field.onChange"
             @blur="field.onBlur"
           />
-          <FieldError v-if="errors.length" :id="`${inputId}-error`" :errors="errors.map((key) => t(key))" />
+          <FieldError
+            v-if="errors.length"
+            :id="`${inputId}-error`"
+            :errors="errors.map((key) => t(key))"
+          />
         </Field>
       </VeeField>
     </FieldGroup>

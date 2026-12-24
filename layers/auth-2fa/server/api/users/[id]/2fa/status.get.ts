@@ -11,8 +11,8 @@ export default defineEventHandler(async (event) => {
   const response: TwoFactorStatusPayload = {
     enabled: twoFactor?.enabled ?? false,
     // Only successful setup verification updates this field. Legacy rows retain their original setup date.
-    enabledAt: twoFactor?.enabled ? twoFactor.updatedAt?.toISOString() ?? null : null,
-    backupCodesRemaining: twoFactor?.enabled ? twoFactor.backupCodes?.length ?? 0 : 0,
+    enabledAt: twoFactor?.enabled ? (twoFactor.updatedAt?.toISOString() ?? null) : null,
+    backupCodesRemaining: twoFactor?.enabled ? (twoFactor.backupCodes?.length ?? 0) : 0,
     backupCodesTotal: twoFactor?.enabled ? BACKUP_CODE_COUNT : 0,
   };
   return success(response);

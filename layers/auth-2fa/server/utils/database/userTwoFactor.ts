@@ -49,7 +49,9 @@ class UserTwoFactorService extends IDatabaseService<DBTwoFactor> {
   /**
    * Update a user's 2FA settings
    */
-  async update(data: Pick<UserTwoFactorUpdateInput, 'userId' | 'secret' | 'enabled' | 'backupCodes'>) {
+  async update(
+    data: Pick<UserTwoFactorUpdateInput, 'userId' | 'secret' | 'enabled' | 'backupCodes'>,
+  ) {
     return this.db
       .update(tables.userTwoFactor)
       .set({ secret: data.secret, enabled: data.enabled, backupCodes: data.backupCodes })
@@ -72,7 +74,12 @@ class UserTwoFactorService extends IDatabaseService<DBTwoFactor> {
     return result !== undefined;
   }
 
-  async enable(userId: number, secret: string, backupCodes: string[], enabledAt: Date): Promise<boolean> {
+  async enable(
+    userId: number,
+    secret: string,
+    backupCodes: string[],
+    enabledAt: Date,
+  ): Promise<boolean> {
     const result = await this.db
       .update(tables.userTwoFactor)
       .set({ enabled: true, backupCodes, updatedAt: enabledAt })
@@ -156,7 +163,9 @@ class UserTwoFactorService extends IDatabaseService<DBTwoFactor> {
   async bulkDelete(userIds: number[]): Promise<void> {
     if (userIds.length === 0) return;
 
-    await this.db.delete(tables.userTwoFactor).where(inArray(tables.userTwoFactor.userId, databaseValues(userIds)));
+    await this.db
+      .delete(tables.userTwoFactor)
+      .where(inArray(tables.userTwoFactor.userId, databaseValues(userIds)));
   }
 }
 

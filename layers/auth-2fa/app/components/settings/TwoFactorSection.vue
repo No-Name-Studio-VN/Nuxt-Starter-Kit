@@ -21,7 +21,10 @@ const section = useTemplateRef('section');
 const { data, status, refresh } = useLazyAsyncData(
   () => `settings:two-factor:${props.profile.id}`,
   async (_nuxtApp, { signal }) => {
-    const response = await apiRequest<ApiResponse<TwoFactorStatusPayload>>(twoFactorRoutes.MY_2FA_STATUS, { signal });
+    const response = await apiRequest<ApiResponse<TwoFactorStatusPayload>>(
+      twoFactorRoutes.MY_2FA_STATUS,
+      { signal },
+    );
     if (!response.success) throw response;
     return response.data;
   },
@@ -36,9 +39,11 @@ const statusLabel = computed(() => {
 
 const authenticatorDescription = computed(() => {
   if (!data.value?.enabled) {
-    return t(hasPassword.value
-      ? 'settings.two_factor.authenticator_examples'
-      : 'settings.two_factor.password_required');
+    return t(
+      hasPassword.value
+        ? 'settings.two_factor.authenticator_examples'
+        : 'settings.two_factor.password_required',
+    );
   }
   const date = formatDate(data.value.enabledAt, locale.value);
   return date ? t('settings.two_factor.authenticator_added', { date }) : undefined;
@@ -54,7 +59,7 @@ const backupCodesDescription = computed(() => {
 
 const backupCodesProgress = computed(() => {
   if (!data.value?.backupCodesTotal) return 0;
-  return Math.min(100, data.value.backupCodesRemaining / data.value.backupCodesTotal * 100);
+  return Math.min(100, (data.value.backupCodesRemaining / data.value.backupCodesTotal) * 100);
 });
 
 async function updateStatus() {
@@ -101,7 +106,9 @@ async function updateStatus() {
           <template #icon><Smartphone aria-hidden="true" /></template>
           <template #actions>
             <template v-if="data.enabled">
-              <SecurityStatusPill positive>{{ t('settings.two_factor.active') }}</SecurityStatusPill>
+              <SecurityStatusPill positive>{{
+                t('settings.two_factor.active')
+              }}</SecurityStatusPill>
               <TwoFactorDisableDialog @disabled="updateStatus" />
             </template>
             <TwoFactorSetupDialog
@@ -123,7 +130,7 @@ async function updateStatus() {
               :model-value="backupCodesProgress"
               :get-value-label="() => t('settings.two_factor.backup_codes')"
               :get-value-text="() => backupCodesDescription"
-              class="mt-1 h-1.5 w-30 max-w-full bg-muted [&_[data-slot=progress-indicator]]:bg-green-700 motion-reduce:[&_[data-slot=progress-indicator]]:transition-none"
+              class="mt-1 h-1.5 w-30 max-w-full bg-muted **:data-[slot=progress-indicator]:bg-green-700"
             />
           </template>
           <template v-if="data.enabled" #actions>

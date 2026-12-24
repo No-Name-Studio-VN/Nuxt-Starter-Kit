@@ -19,7 +19,9 @@ async function copyCodes() {
 
 <template>
   <ul class="grid grid-cols-2 gap-2 rounded-md border bg-muted p-3 text-center" role="list">
-    <li v-for="code in backupCodes" :key="code"><code class="font-mono text-sm select-all">{{ code }}</code></li>
+    <li v-for="code in backupCodes" :key="code">
+      <code class="font-mono text-sm select-all">{{ code }}</code>
+    </li>
   </ul>
   <DialogFooter>
     <Button type="button" variant="outline" @click="copyCodes">

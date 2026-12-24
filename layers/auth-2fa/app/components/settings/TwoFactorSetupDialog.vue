@@ -12,7 +12,10 @@ import { TOTP_LENGTH } from '#layers/auth-2fa/shared/constants/totp';
 import { verifyTotpSchema } from '#layers/auth-2fa/shared/schemas/twoFactorSchema';
 import type { VerifyTotpInput } from '#layers/auth-2fa/shared/schemas/twoFactorSchema';
 import { twoFactorRoutes } from '#layers/auth-2fa/shared/twoFactorRoutes';
-import type { TwoFactorSetupPayload, TwoFactorBackupCodesPayload } from '#layers/auth-2fa/types/twoFactor';
+import type {
+  TwoFactorSetupPayload,
+  TwoFactorBackupCodesPayload,
+} from '#layers/auth-2fa/types/twoFactor';
 import { apiRequest } from '#layers/server-core/app/utils/apiRequest';
 import { parseApiError } from '#layers/server-core/app/utils/apiError';
 import type { ApiResponse } from '#layers/server-core/types/api';
@@ -27,7 +30,7 @@ const setup = shallowRef<TwoFactorSetupPayload>();
 const backupCodes = shallowRef<string[]>();
 const stepHeading = useTemplateRef('step-heading');
 const codeId = useId();
-const step = computed(() => backupCodes.value ? 'backup' : setup.value ? 'verify' : 'password');
+const step = computed(() => (backupCodes.value ? 'backup' : setup.value ? 'verify' : 'password'));
 const qrSrc = computed(() => {
   if (!setup.value) return undefined;
   try {
@@ -64,10 +67,13 @@ async function startSetup(password: string) {
   if (busy.value) return;
   busy.value = true;
   try {
-    const response = await apiRequest<ApiResponse<TwoFactorSetupPayload>>(twoFactorRoutes.MY_2FA_SETUP, {
-      method: 'POST',
-      body: { password },
-    });
+    const response = await apiRequest<ApiResponse<TwoFactorSetupPayload>>(
+      twoFactorRoutes.MY_2FA_SETUP,
+      {
+        method: 'POST',
+        body: { password },
+      },
+    );
     if (!response.success) throw response;
     setup.value = response.data;
   } catch (error) {
@@ -90,10 +96,13 @@ const verifyCode = handleSubmit(async ({ code }) => {
   if (!setup.value || busy.value) return;
   busy.value = true;
   try {
-    const response = await apiRequest<ApiResponse<TwoFactorBackupCodesPayload>>(twoFactorRoutes.MY_2FA_VERIFY, {
-      method: 'POST',
-      body: { code },
-    });
+    const response = await apiRequest<ApiResponse<TwoFactorBackupCodesPayload>>(
+      twoFactorRoutes.MY_2FA_VERIFY,
+      {
+        method: 'POST',
+        body: { code },
+      },
+    );
     if (!response.success) throw response;
     backupCodes.value = response.data.backupCodes;
     setup.value = undefined;
@@ -102,10 +111,17 @@ const verifyCode = handleSubmit(async ({ code }) => {
     const parsed = parseApiError(error);
     if (parsed.code === 'INVALID_TWO_FACTOR_CODE') {
       setFieldError('code', 'settings.two_factor.invalid_code');
-    } else if (parsed.code === 'TWO_FACTOR_ALREADY_ENABLED' || parsed.code === 'TWO_FACTOR_CHANGED') {
-      toast.info(t(parsed.code === 'TWO_FACTOR_ALREADY_ENABLED'
-        ? 'settings.two_factor.already_enabled'
-        : 'settings.two_factor.setup_expired'));
+    } else if (
+      parsed.code === 'TWO_FACTOR_ALREADY_ENABLED' ||
+      parsed.code === 'TWO_FACTOR_CHANGED'
+    ) {
+      toast.info(
+        t(
+          parsed.code === 'TWO_FACTOR_ALREADY_ENABLED'
+            ? 'settings.two_factor.already_enabled'
+            : 'settings.two_factor.setup_expired',
+        ),
+      );
       open.value = false;
       clearSetup();
       emit('status-stale');
@@ -147,11 +163,23 @@ function finish() {
     <DialogContent
       :show-close-button="false"
       class="max-h-[calc(100dvh-2rem)] min-w-0 overflow-y-auto sm:max-w-md"
-      @escape-key-down="(event) => { if (busy || backupCodes) event.preventDefault(); }"
-      @interact-outside="(event) => { if (busy || backupCodes) event.preventDefault(); }"
+      @escape-key-down="
+        (event) => {
+          if (busy || backupCodes) event.preventDefault();
+        }
+      "
+      @interact-outside="
+        (event) => {
+          if (busy || backupCodes) event.preventDefault();
+        }
+      "
     >
       <DialogHeader>
-        <DialogTitle><span ref="step-heading" class="outline-none" tabindex="-1">{{ t(`settings.two_factor.${step}_title`) }}</span></DialogTitle>
+        <DialogTitle
+          ><span ref="step-heading" class="outline-none" tabindex="-1">{{
+            t(`settings.two_factor.${step}_title`)
+          }}</span></DialogTitle
+        >
         <DialogDescription>{{ t(`settings.two_factor.${step}_description`) }}</DialogDescription>
       </DialogHeader>
       <TwoFactorPasswordForm
@@ -175,8 +203,12 @@ function finish() {
         />
         <div class="flex min-w-0 flex-col gap-1.5">
           <p class="text-sm font-medium">{{ t('settings.two_factor.manual_key') }}</p>
-          <div class="flex min-w-0 items-center justify-between gap-2 rounded-md border bg-muted p-2">
-            <code class="min-w-0 font-mono text-sm wrap-anywhere select-all">{{ setup.secret }}</code>
+          <div
+            class="flex min-w-0 items-center justify-between gap-2 rounded-md border bg-muted p-2"
+          >
+            <code class="min-w-0 font-mono text-sm wrap-anywhere select-all">{{
+              setup.secret
+            }}</code>
             <Button
               type="button"
               variant="ghost"
@@ -207,16 +239,33 @@ function finish() {
                   @blur="field.onBlur"
                 >
                   <InputOTPGroup>
-                    <InputOTPSlot v-for="(_, index) in TOTP_LENGTH" :key="index" :index="index" class="size-8 sm:size-9" />
+                    <InputOTPSlot
+                      v-for="(_, index) in TOTP_LENGTH"
+                      :key="index"
+                      :index="index"
+                      class="size-8 sm:size-9"
+                    />
                   </InputOTPGroup>
                 </InputOTP>
-                <FieldError v-if="errors.length" :id="`${codeId}-error`" :errors="[t(errors[0] === 'settings.two_factor.invalid_code' ? errors[0] : 'settings.two_factor.code_format')]" />
+                <FieldError
+                  v-if="errors.length"
+                  :id="`${codeId}-error`"
+                  :errors="[
+                    t(
+                      errors[0] === 'settings.two_factor.invalid_code'
+                        ? errors[0]
+                        : 'settings.two_factor.code_format',
+                    ),
+                  ]"
+                />
               </Field>
             </VeeField>
           </FieldGroup>
           <DialogFooter>
             <DialogClose as-child>
-              <Button type="button" variant="outline" :disabled="busy">{{ t('settings.cancel') }}</Button>
+              <Button type="button" variant="outline" :disabled="busy">{{
+                t('settings.cancel')
+              }}</Button>
             </DialogClose>
             <Button type="submit" :disabled="busy || !meta.valid">
               <Spinner v-if="busy" data-icon="inline-start" aria-hidden="true" />

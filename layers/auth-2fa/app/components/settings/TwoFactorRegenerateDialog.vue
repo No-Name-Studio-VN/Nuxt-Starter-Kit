@@ -24,10 +24,13 @@ async function regenerate(password: string) {
   if (busy.value) return;
   busy.value = true;
   try {
-    const response = await apiRequest<ApiResponse<TwoFactorBackupCodesPayload>>(twoFactorRoutes.MY_2FA_BACKUP_CODES, {
-      method: 'POST',
-      body: { password },
-    });
+    const response = await apiRequest<ApiResponse<TwoFactorBackupCodesPayload>>(
+      twoFactorRoutes.MY_2FA_BACKUP_CODES,
+      {
+        method: 'POST',
+        body: { password },
+      },
+    );
     if (!response.success) throw response;
     backupCodes.value = response.data.backupCodes;
     await nextTick();
@@ -62,17 +65,37 @@ function finish() {
     <DialogContent
       :show-close-button="false"
       class="max-h-[calc(100dvh-2rem)] min-w-0 overflow-y-auto sm:max-w-md"
-      @escape-key-down="(event) => { if (busy || backupCodes) event.preventDefault(); }"
-      @interact-outside="(event) => { if (busy || backupCodes) event.preventDefault(); }"
+      @escape-key-down="
+        (event) => {
+          if (busy || backupCodes) event.preventDefault();
+        }
+      "
+      @interact-outside="
+        (event) => {
+          if (busy || backupCodes) event.preventDefault();
+        }
+      "
     >
       <DialogHeader>
         <DialogTitle>
           <span ref="heading" class="outline-none" tabindex="-1">
-            {{ t(backupCodes ? 'settings.two_factor.backup_title' : 'settings.two_factor.regenerate_title') }}
+            {{
+              t(
+                backupCodes
+                  ? 'settings.two_factor.backup_title'
+                  : 'settings.two_factor.regenerate_title',
+              )
+            }}
           </span>
         </DialogTitle>
         <DialogDescription>
-          {{ t(backupCodes ? 'settings.two_factor.backup_description' : 'settings.two_factor.regenerate_description') }}
+          {{
+            t(
+              backupCodes
+                ? 'settings.two_factor.backup_description'
+                : 'settings.two_factor.regenerate_description',
+            )
+          }}
         </DialogDescription>
       </DialogHeader>
       <TwoFactorBackupCodes v-if="backupCodes" :backup-codes="backupCodes" @done="finish" />

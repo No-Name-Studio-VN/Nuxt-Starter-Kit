@@ -24,7 +24,9 @@ const db = drizzle(client);
 const secret = 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ';
 const originalEnabledAt = new Date('2026-10-21T10:00:00.000Z');
 const setResponseHeader = vi.fn();
-const verifyPassword = vi.fn(async (hash: string, password: string) => hash === `hashed:${password}`);
+const verifyPassword = vi.fn(
+  async (hash: string, password: string) => hash === `hashed:${password}`,
+);
 let body: { code: string } | { password: string } = { code: '' };
 
 const event = { context: {} };
@@ -176,7 +178,12 @@ it('does not enable a stale setup or reissue codes from verification after enabl
   expect(await userTwoFactorService.startSetup(1, 'NEW_SECRET')).toBe(true);
   expect((await userTwoFactorService.getById(1))?.updatedAt).toEqual(originalEnabledAt);
   expect(await userTwoFactorService.enable(1, secret, ['23456789'], new Date())).toBe(false);
-  await userTwoFactorService.update({ userId: 1, secret, enabled: true, backupCodes: ['AB12CD34'] });
+  await userTwoFactorService.update({
+    userId: 1,
+    secret,
+    enabled: true,
+    backupCodes: ['AB12CD34'],
+  });
   expect(await userTwoFactorService.startSetup(1, 'NEW_SECRET')).toBe(false);
   body = { code: '287082' };
   await import('../../../layers/auth-2fa/server/api/users/[id]/2fa/verify.post');
@@ -243,19 +250,28 @@ describe('backup-code regeneration', () => {
     await expect(userTwoFactorService.consumeBackupCode(1, code)).resolves.toBe(false);
   });
 
-  it.each([{ backupCodes: [] }, { backupCodes: null }])('regenerates even when no codes remain ($backupCodes)', async ({ backupCodes }) => {
-    await userTwoFactorService.update({ userId: 1, backupCodes });
-    await expect(regenerate('Secret#123')).resolves.toMatchObject({ success: true });
-    expect((await userTwoFactorService.getById(1))?.backupCodes).toHaveLength(10);
-  });
+  it.each([{ backupCodes: [] }, { backupCodes: null }])(
+    'regenerates even when no codes remain ($backupCodes)',
+    async ({ backupCodes }) => {
+      await userTwoFactorService.update({ userId: 1, backupCodes });
+      await expect(regenerate('Secret#123')).resolves.toMatchObject({ success: true });
+      expect((await userTwoFactorService.getById(1))?.backupCodes).toHaveLength(10);
+    },
+  );
 
   it('does not overwrite a newer batch or a disabled account using an old snapshot', async () => {
     const previous = ['AB12CD34', 'EF56GH78'];
-    expect(await userTwoFactorService.replaceBackupCodes(1, secret, previous, ['NEWCODE1'])).toBe(true);
-    expect(await userTwoFactorService.replaceBackupCodes(1, secret, previous, ['NEWCODE2'])).toBe(false);
+    expect(await userTwoFactorService.replaceBackupCodes(1, secret, previous, ['NEWCODE1'])).toBe(
+      true,
+    );
+    expect(await userTwoFactorService.replaceBackupCodes(1, secret, previous, ['NEWCODE2'])).toBe(
+      false,
+    );
     expect((await userTwoFactorService.getById(1))?.backupCodes).toEqual(['NEWCODE1']);
     await userTwoFactorService.update({ userId: 1, enabled: false });
-    expect(await userTwoFactorService.replaceBackupCodes(1, secret, ['NEWCODE1'], ['NEWCODE2'])).toBe(false);
+    expect(
+      await userTwoFactorService.replaceBackupCodes(1, secret, ['NEWCODE1'], ['NEWCODE2']),
+    ).toBe(false);
   });
 });
 
@@ -358,24 +374,21 @@ for (const route of ['login', 'unlock']) {
       if (route === 'login') {
         expect((await db.select().from(users).get())?.lastLoginAt).toBeInstanceOf(Date);
         expect(setUserSession).toHaveBeenCalledOnce();
-        expect(setUserSession).toHaveBeenCalledWith(
-          event,
-          {
-            user: {
-              id: 1,
-              username: 'member',
-              name: 'Member',
-              isAdmin: false,
-              onboardingPending: true,
-              skipLockOnInit: true,
-              avatarUrl: '',
-            },
-            loginMethod: 'password',
-            loginProvider: '',
-            signedInAt: 59_000,
-            loginMethodAt: 59_000,
+        expect(setUserSession).toHaveBeenCalledWith(event, {
+          user: {
+            id: 1,
+            username: 'member',
+            name: 'Member',
+            isAdmin: false,
+            onboardingPending: true,
+            skipLockOnInit: true,
+            avatarUrl: '',
           },
-        );
+          loginMethod: 'password',
+          loginProvider: '',
+          signedInAt: 59_000,
+          loginMethodAt: 59_000,
+        });
       }
       expect((await userTwoFactorService.getById(1))?.backupCodes).toEqual(['EF56GH78']);
       await expect(verify('AB12CD34')).rejects.toMatchObject({

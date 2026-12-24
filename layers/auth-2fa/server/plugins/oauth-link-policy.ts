@@ -7,8 +7,12 @@ export default defineNitroPlugin(() => {
     id: 'two-factor',
     order: 200,
     allowWrite(userId) {
-      const row = useDB().select({ found: sql`1` }).from(tables.userTwoFactor)
-        .where(and(eq(tables.userTwoFactor.userId, userId), eq(tables.userTwoFactor.enabled, true)));
+      const row = useDB()
+        .select({ found: sql`1` })
+        .from(tables.userTwoFactor)
+        .where(
+          and(eq(tables.userTwoFactor.userId, userId), eq(tables.userTwoFactor.enabled, true)),
+        );
       return notExists(row);
     },
     async run({ user }) {

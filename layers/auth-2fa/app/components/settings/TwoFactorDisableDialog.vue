@@ -21,10 +21,13 @@ async function disable(password: string) {
   busy.value = true;
 
   try {
-    const response = await apiRequest<ApiResponse<PasswordUpdatePayload>>(twoFactorRoutes.MY_2FA_DISABLE, {
-      method: 'DELETE',
-      body: { password },
-    });
+    const response = await apiRequest<ApiResponse<PasswordUpdatePayload>>(
+      twoFactorRoutes.MY_2FA_DISABLE,
+      {
+        method: 'DELETE',
+        body: { password },
+      },
+    );
     if (!response.success) throw response;
     open.value = false;
     toast.success(t('settings.two_factor.disabled_toast'));
@@ -49,7 +52,9 @@ async function disable(password: string) {
     <AlertDialogContent class="max-h-[calc(100dvh-2rem)] overflow-y-auto">
       <AlertDialogHeader>
         <AlertDialogTitle>{{ t('settings.two_factor.disable_title') }}</AlertDialogTitle>
-        <AlertDialogDescription>{{ t('settings.two_factor.disable_description') }}</AlertDialogDescription>
+        <AlertDialogDescription>{{
+          t('settings.two_factor.disable_description')
+        }}</AlertDialogDescription>
       </AlertDialogHeader>
       <TwoFactorPasswordForm
         :action-label="t('settings.two_factor.disable')"

@@ -23,7 +23,8 @@ export default defineNitroPlugin(() => {
         kind: 'respond',
         async respond() {
           await setUserSession(event, { secure: { pending2faUserId: user.id } });
-          const path = authRoutes.AUTH_LOGIN + `?step=2fa&redirectTo=${encodeURIComponent(redirectTo)}`;
+          const path =
+            authRoutes.AUTH_LOGIN + `?step=2fa&redirectTo=${encodeURIComponent(redirectTo)}`;
           return 'url' in event ? sendNuxtRedirect(event, path) : sendRedirect(event, path);
         },
       };

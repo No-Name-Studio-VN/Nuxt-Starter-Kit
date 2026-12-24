@@ -1,12 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { getTwoFactor, getUser } = vi.hoisted(() => ({
-  getTwoFactor: vi.fn<(userId: number) => Promise<{
-    enabled: boolean;
-    secret: string;
-    backupCodes: string[] | null;
-    updatedAt: Date | null;
-  } | undefined>>(),
+  getTwoFactor: vi.fn<
+    (userId: number) => Promise<
+      | {
+          enabled: boolean;
+          secret: string;
+          backupCodes: string[] | null;
+          updatedAt: Date | null;
+        }
+      | undefined
+    >
+  >(),
   getUser: vi.fn(async () => ({ id: 7, isAdmin: false })),
 }));
 
@@ -78,21 +83,29 @@ describe('GET 2FA status', () => {
     { backupCodes: ['ABCDEFGH', 'IJKLMNOP'], remaining: 2 },
     { backupCodes: [], remaining: 0 },
     { backupCodes: null, remaining: 0 },
-  ])('counts only unspent codes without returning credentials: $backupCodes', async ({ backupCodes, remaining }) => {
-    const updatedAt = new Date('2026-11-20T10:00:00.000Z');
-    getTwoFactor.mockResolvedValue({ enabled: true, secret: 'SECRET', backupCodes, updatedAt });
-    const response = await getStatus();
-    expect(response).toHaveProperty('success', true);
-    expect(response).toHaveProperty('data', {
-      enabled: true,
-      enabledAt: updatedAt.toISOString(),
-      backupCodesRemaining: remaining,
-      backupCodesTotal: 10,
-    });
-  });
+  ])(
+    'counts only unspent codes without returning credentials: $backupCodes',
+    async ({ backupCodes, remaining }) => {
+      const updatedAt = new Date('2026-11-20T10:00:00.000Z');
+      getTwoFactor.mockResolvedValue({ enabled: true, secret: 'SECRET', backupCodes, updatedAt });
+      const response = await getStatus();
+      expect(response).toHaveProperty('success', true);
+      expect(response).toHaveProperty('data', {
+        enabled: true,
+        enabledAt: updatedAt.toISOString(),
+        backupCodesRemaining: remaining,
+        backupCodesTotal: 10,
+      });
+    },
+  );
 
   it('supports an enabled legacy row with an unknown date', async () => {
-    getTwoFactor.mockResolvedValue({ enabled: true, secret: 'SECRET', backupCodes: [], updatedAt: null });
+    getTwoFactor.mockResolvedValue({
+      enabled: true,
+      secret: 'SECRET',
+      backupCodes: [],
+      updatedAt: null,
+    });
     expect(await getStatus()).toHaveProperty('data.enabledAt', null);
   });
 

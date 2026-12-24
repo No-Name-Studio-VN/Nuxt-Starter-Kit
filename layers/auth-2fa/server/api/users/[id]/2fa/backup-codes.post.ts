@@ -14,7 +14,9 @@ import type { TwoFactorBackupCodesPayload } from '#layers/auth-2fa/types/twoFact
 export default defineEventHandler(async (event) => {
   const userId = await getAuthorizedUserId(event);
   setResponseHeader(event, 'Cache-Control', 'private, no-store');
-  const result = await readValidatedBody(event, (body) => regenerateBackupCodesSchema.safeParse(body));
+  const result = await readValidatedBody(event, (body) =>
+    regenerateBackupCodesSchema.safeParse(body),
+  );
   if (!result.success) {
     throw apiError({
       status: 400,
