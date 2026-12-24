@@ -19,9 +19,10 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   if (redirect) {
     // The locale middleware may not have switched to the incoming route's locale yet.
-    const targetLocale = to.meta.localeIndependent === true
-      ? nuxtApp.$i18n.locale.value
-      : getOnboardingRouteLocale(to.path);
+    const targetLocale =
+      to.meta.localeIndependent === true
+        ? nuxtApp.$i18n.locale.value
+        : getOnboardingRouteLocale(to.path);
     const destination = localePath(redirect, targetLocale);
     return nuxtApp.runWithContext(() => navigateTo(destination, { replace: true }));
   }

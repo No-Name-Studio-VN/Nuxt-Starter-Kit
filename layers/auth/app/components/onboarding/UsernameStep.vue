@@ -84,7 +84,7 @@ const submit = handleSubmit(async ({ username }) => {
       <h1 class="text-3xl font-semibold tracking-tight outline-none sm:text-4xl" tabindex="-1">
         {{ t('onboarding.username.title') }}
       </h1>
-      <p class="text-sm leading-relaxed text-pretty text-muted-foreground">
+      <p class="text-sm/relaxed text-pretty text-muted-foreground">
         {{ t('onboarding.username.description') }}
       </p>
     </header>

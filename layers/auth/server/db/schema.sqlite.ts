@@ -6,22 +6,26 @@ const timestampColumns = {
   updatedAt: integer('updated_at', { mode: 'timestamp' }).$defaultFn(() => new Date()), // Auto-set on create (needs trigger or manual update for 'on update')
 };
 
-export const users = sqliteTable('users', {
-  id: integer('id').primaryKey({ autoIncrement: true }),
-  username: text('username').notNull().unique(),
-  name: text('name').notNull(),
-  email: text('email').notNull().unique(),
-  emailVerified: integer('email_verified', { mode: 'boolean' }).notNull().default(false),
-  isAdmin: integer('is_admin', { mode: 'boolean' }).notNull().default(false),
-  isLocked: integer('is_locked', { mode: 'boolean' }).notNull().default(false),
-  onboardingPending: integer('onboarding_pending', { mode: 'boolean' }).notNull().default(false),
-  onboardingCompletedSteps: text('onboarding_completed_steps', { mode: 'json' })
-    .$type<string[]>()
-    .notNull()
-    .default([]),
-  lastLoginAt: integer('last_login_at', { mode: 'timestamp' }), // Can be null if never logged in
-  ...timestampColumns,
-}, (table) => [index('users_email_lower_idx').on(sql`lower(${table.email})`)]);
+export const users = sqliteTable(
+  'users',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    username: text('username').notNull().unique(),
+    name: text('name').notNull(),
+    email: text('email').notNull().unique(),
+    emailVerified: integer('email_verified', { mode: 'boolean' }).notNull().default(false),
+    isAdmin: integer('is_admin', { mode: 'boolean' }).notNull().default(false),
+    isLocked: integer('is_locked', { mode: 'boolean' }).notNull().default(false),
+    onboardingPending: integer('onboarding_pending', { mode: 'boolean' }).notNull().default(false),
+    onboardingCompletedSteps: text('onboarding_completed_steps', { mode: 'json' })
+      .$type<string[]>()
+      .notNull()
+      .default([]),
+    lastLoginAt: integer('last_login_at', { mode: 'timestamp' }), // Can be null if never logged in
+    ...timestampColumns,
+  },
+  (table) => [index('users_email_lower_idx').on(sql`lower(${table.email})`)],
+);
 
 export const userLockScreen = sqliteTable('user_lock_screen', {
   userId: integer('user_id')

@@ -5,7 +5,8 @@ export default defineNitroPlugin(() => {
   registerOnboardingStep({
     id: 'username',
     order: 100,
-    isApplicable: async (user) => (await getSignInMethod('password')?.countCredentials(user.id) ?? 0) === 0,
+    isApplicable: async (user) =>
+      ((await getSignInMethod('password')?.countCredentials(user.id)) ?? 0) === 0,
   });
 
   registerOnboardingStep({

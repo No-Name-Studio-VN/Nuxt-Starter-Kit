@@ -8,7 +8,11 @@ export const userIdSchema = z.coerce.number().int().positive('validation.user_id
 /**
  * Username validation schema
  */
-export const signInUsernameSchema = z.string().trim().toLowerCase().min(1, 'validation.username_required');
+export const signInUsernameSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .min(1, 'validation.username_required');
 
 export const MAX_USER_NAME_LENGTH = 256;
 export const MAX_USERNAME_LENGTH = 50;
@@ -23,8 +27,10 @@ export const usernameSchema = z
 
 export const updateUsernameSchema = z.object({ username: usernameSchema });
 
-export const userNameSchema = requiredStringSchema('validation.name_required')
-  .max(MAX_USER_NAME_LENGTH, 'validation.name_max');
+export const userNameSchema = requiredStringSchema('validation.name_required').max(
+  MAX_USER_NAME_LENGTH,
+  'validation.name_max',
+);
 
 /**
  * Email validation schema

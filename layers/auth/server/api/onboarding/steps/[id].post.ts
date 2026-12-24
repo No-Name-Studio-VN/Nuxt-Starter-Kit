@@ -1,6 +1,12 @@
 import userService from '#layers/auth/server/utils/database/user';
-import { isOnboardingStepApplicable, resolveOnboardingSteps } from '#layers/auth/server/utils/onboardingSteps';
-import { onboardingUserNotFoundError, requireOnboardingUser } from '#layers/auth/server/utils/onboardingUser';
+import {
+  isOnboardingStepApplicable,
+  resolveOnboardingSteps,
+} from '#layers/auth/server/utils/onboardingSteps';
+import {
+  onboardingUserNotFoundError,
+  requireOnboardingUser,
+} from '#layers/auth/server/utils/onboardingUser';
 import { onboardingStepIdSchema } from '#layers/auth/shared/schemas/onboardingSchema';
 import type { OnboardingStepsData } from '#layers/auth/types/onboarding';
 import { apiError, success } from '#layers/server-core/server/utils/apiResponse';

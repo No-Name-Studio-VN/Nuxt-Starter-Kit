@@ -16,38 +16,45 @@ export function useUsernameAvailability(username: () => string, savedUsername: (
     retryCount.value++;
   }
 
-  watch([candidate, savedUsername, retryCount], ([username, saved], _, onCleanup) => {
-    if (!username) {
-      availability.value = 'invalid';
-      return;
-    }
-    if (username === saved) {
-      availability.value = 'available';
-      return;
-    }
-
-    availability.value = 'checking';
-    const controller = new AbortController();
-    const timeout = setTimeout(async () => {
-      try {
-        const response = await apiRequest<ApiResponse<UsernameAvailabilityData>>(authRoutes.USERNAME_AVAILABILITY, {
-          query: { username },
-          signal: controller.signal,
-        });
-        if (!response.success) throw response;
-        if (!controller.signal.aborted) {
-          availability.value = response.data.available ? 'available' : 'taken';
-        }
-      } catch {
-        if (!controller.signal.aborted) availability.value = 'failed';
+  watch(
+    [candidate, savedUsername, retryCount],
+    ([username, saved], _, onCleanup) => {
+      if (!username) {
+        availability.value = 'invalid';
+        return;
       }
-    }, 300);
+      if (username === saved) {
+        availability.value = 'available';
+        return;
+      }
 
-    onCleanup(() => {
-      clearTimeout(timeout);
-      controller.abort();
-    });
-  }, { immediate: true, flush: 'sync' });
+      availability.value = 'checking';
+      const controller = new AbortController();
+      const timeout = setTimeout(async () => {
+        try {
+          const response = await apiRequest<ApiResponse<UsernameAvailabilityData>>(
+            authRoutes.USERNAME_AVAILABILITY,
+            {
+              query: { username },
+              signal: controller.signal,
+            },
+          );
+          if (!response.success) throw response;
+          if (!controller.signal.aborted) {
+            availability.value = response.data.available ? 'available' : 'taken';
+          }
+        } catch {
+          if (!controller.signal.aborted) availability.value = 'failed';
+        }
+      }, 300);
+
+      onCleanup(() => {
+        clearTimeout(timeout);
+        controller.abort();
+      });
+    },
+    { immediate: true, flush: 'sync' },
+  );
 
   return { candidate, availability, retry };
 }

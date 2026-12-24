@@ -25,14 +25,23 @@ const actions = [
   },
 ];
 const displayName = computed(() => props.user.name.trim() || props.user.username);
-const initials = computed(() => displayName.value.split(/\s+/).slice(0, 2)
-  .map((word) => Array.from(word)[0] ?? '').join('').toLocaleUpperCase());
+const initials = computed(() =>
+  displayName.value
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0] ?? '')
+    .join('')
+    .toLocaleUpperCase(),
+);
 </script>
 
 <template>
   <div class="flex flex-col gap-7">
     <div class="flex flex-col items-center gap-4 text-center">
-      <div class="relative mb-1 grid size-28 place-items-center rounded-full border border-dashed border-border" aria-hidden="true">
+      <div
+        class="relative mb-1 grid size-28 place-items-center rounded-full border border-dashed border-border"
+        aria-hidden="true"
+      >
         <div class="grid size-23 place-items-center rounded-full border bg-muted/40">
           <Avatar class="size-18">
             <AvatarFallback class="bg-primary/12 text-2xl font-semibold text-foreground">
@@ -61,11 +70,20 @@ const initials = computed(() => displayName.value.split(/\s+/).slice(0, 2)
         </motion.div>
       </div>
       <div class="flex w-full flex-col gap-2">
-        <h1 class="text-3xl font-semibold tracking-tight break-words outline-none sm:text-4xl" tabindex="-1">
+        <h1
+          class="text-3xl font-semibold tracking-tight wrap-break-word outline-none sm:text-4xl"
+          tabindex="-1"
+        >
           {{ t('onboarding.welcome.title', { name: displayName }) }}
         </h1>
-        <p class="mx-auto max-w-84 text-sm leading-relaxed text-pretty text-muted-foreground">
-          {{ t(dashboardAvailable ? 'onboarding.welcome.description' : 'onboarding.welcome.description_without_dashboard') }}
+        <p class="mx-auto max-w-84 text-sm/relaxed text-pretty text-muted-foreground">
+          {{
+            t(
+              dashboardAvailable
+                ? 'onboarding.welcome.description'
+                : 'onboarding.welcome.description_without_dashboard',
+            )
+          }}
         </p>
       </div>
     </div>

@@ -17,7 +17,7 @@ export async function resolveOnboardingSteps(user: User): Promise<string[]> {
   const remaining: string[] = [];
 
   for (const step of steps) {
-    if (!user.onboardingCompletedSteps.includes(step.id) && await step.isApplicable(user)) {
+    if (!user.onboardingCompletedSteps.includes(step.id) && (await step.isApplicable(user))) {
       remaining.push(step.id);
     }
   }

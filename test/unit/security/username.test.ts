@@ -24,7 +24,11 @@ const db = drizzle(client);
 const defineHandler = vi.fn((handler: (event: RequestEvent) => Promise<unknown>) => handler);
 let session: UserSession;
 
-function createEvent(path: string, params: Record<string, string> = {}, init?: RequestInit): RequestEvent {
+function createEvent(
+  path: string,
+  params: Record<string, string> = {},
+  init?: RequestInit,
+): RequestEvent {
   const url = new URL(path, 'https://example.test');
   return { url, req: new Request(url, init), res: { headers: new Headers() }, context: { params } };
 }
@@ -37,16 +41,24 @@ function callHandler(event: RequestEvent) {
 
 async function checkAvailability(username: string) {
   await import('../../../layers/auth/server/api/users/username-availability.get');
-  return callHandler(createEvent(`/api/users/username-availability?${new URLSearchParams({ username })}`));
+  return callHandler(
+    createEvent(`/api/users/username-availability?${new URLSearchParams({ username })}`),
+  );
 }
 
 async function patchUsername(username: string, id = 'me') {
   await import('../../../layers/auth/server/api/users/[id]/username.patch');
-  return callHandler(createEvent(`/api/users/${id}/username`, { id }, {
-    method: 'PATCH',
-    body: JSON.stringify({ username }),
-    headers: { 'Content-Type': 'application/json' },
-  }));
+  return callHandler(
+    createEvent(
+      `/api/users/${id}/username`,
+      { id },
+      {
+        method: 'PATCH',
+        body: JSON.stringify({ username }),
+        headers: { 'Content-Type': 'application/json' },
+      },
+    ),
+  );
 }
 
 beforeEach(async () => {
@@ -66,14 +78,25 @@ beforeEach(async () => {
     );
   `);
   await db.insert(users).values([
-    { id: 1, username: 'john_doe', name: 'John', email: 'john@example.test', onboardingPending: true },
+    {
+      id: 1,
+      username: 'john_doe',
+      name: 'John',
+      email: 'john@example.test',
+      onboardingPending: true,
+    },
     { id: 2, username: 'other', name: 'Other', email: 'other@example.test' },
   ]);
   session = {
     id: 'session-id',
     user: {
-      id: 1, username: 'john_doe', name: 'John', isAdmin: false,
-      onboardingPending: true, skipLockOnInit: true, avatarUrl: 'https://example.test/avatar.png',
+      id: 1,
+      username: 'john_doe',
+      name: 'John',
+      isAdmin: false,
+      onboardingPending: true,
+      skipLockOnInit: true,
+      avatarUrl: 'https://example.test/avatar.png',
     },
     loggedInAt: new Date('2026-11-20T12:00:00Z'),
     secure: { marker: 'keep' },
@@ -120,25 +143,38 @@ describe('username sign-in', () => {
   it('accepts a mixed-case username after normalized password registration', async () => {
     const password = 'ValidPassword1!';
     const credentials = { username: '  Jane_Doe ', password };
-    const post = (path: string, body: Record<string, string>) => callHandler(createEvent(path, {}, {
-      method: 'POST',
-      body: new URLSearchParams(body),
-    }));
+    const post = (path: string, body: Record<string, string>) =>
+      callHandler(
+        createEvent(
+          path,
+          {},
+          {
+            method: 'POST',
+            body: new URLSearchParams(body),
+          },
+        ),
+      );
     session = { id: 'anonymous' };
     vi.stubGlobal('getRequestURL', getRequestURL);
     vi.stubGlobal('sendRedirect', (_event: RequestEvent, target: string) => target);
     vi.stubGlobal('hashPassword', async () => 'test-hash');
-    vi.stubGlobal('verifyPassword', async (hash: string, input: string) =>
-      hash === 'test-hash' && input === password);
+    vi.stubGlobal(
+      'verifyPassword',
+      async (hash: string, input: string) => hash === 'test-hash' && input === password,
+    );
 
     await import('../../../layers/auth-password/server/api/auth/register-password.post');
-    expect(await post('/api/auth/register-password', {
-      ...credentials,
-      name: 'Jane',
-      email: 'jane@example.test',
-      'confirm-password': password,
-    })).toBe('/auth/login?redirectTo=%2F');
-    expect(await userService.getByEmail('jane@example.test')).toMatchObject({ username: 'jane_doe' });
+    expect(
+      await post('/api/auth/register-password', {
+        ...credentials,
+        name: 'Jane',
+        email: 'jane@example.test',
+        'confirm-password': password,
+      }),
+    ).toBe('/auth/login?redirectTo=%2F');
+    expect(await userService.getByEmail('jane@example.test')).toMatchObject({
+      username: 'jane_doe',
+    });
 
     await import('../../../layers/auth-password/server/api/auth/login-password.post');
     expect(await post('/api/auth/login-password', credentials)).toBe('/');
@@ -157,7 +193,8 @@ describe('username availability', () => {
 
   it.each(['john.doe', 'ab'])('returns a validation error for %s', async (username) => {
     await expect(checkAvailability(username)).rejects.toMatchObject({
-      statusCode: 400, data: { error: { code: 'VALIDATION_ERROR' } },
+      statusCode: 400,
+      data: { error: { code: 'VALIDATION_ERROR' } },
     });
   });
 
@@ -170,13 +207,15 @@ describe('username availability', () => {
 describe('username change', () => {
   it.each(['john.doe', 'ab'])('returns a validation error for %s', async (username) => {
     await expect(patchUsername(username)).rejects.toMatchObject({
-      statusCode: 400, data: { error: { code: 'VALIDATION_ERROR' } },
+      statusCode: 400,
+      data: { error: { code: 'VALIDATION_ERROR' } },
     });
   });
 
   it('returns a conflict for a name owned by another user', async () => {
     await expect(patchUsername('  Other ')).rejects.toMatchObject({
-      statusCode: 409, data: { error: { code: 'USERNAME_TAKEN' } },
+      statusCode: 409,
+      data: { error: { code: 'USERNAME_TAKEN' } },
     });
     expect(await userService.getById(1)).toMatchObject({ username: 'john_doe' });
     expect(session.user?.username).toBe('john_doe');
@@ -187,13 +226,17 @@ describe('username change', () => {
     const update = service.update.bind(service);
     vi.spyOn(service, 'update').mockImplementationOnce(async (data) => {
       await db.insert(users).values({
-        id: 3, username: 'claimed_name', name: 'Racing User', email: 'race@example.test',
+        id: 3,
+        username: 'claimed_name',
+        name: 'Racing User',
+        email: 'race@example.test',
       });
       return update(data);
     });
 
     await expect(patchUsername('claimed_name')).rejects.toMatchObject({
-      statusCode: 409, data: { error: { code: 'USERNAME_TAKEN' } },
+      statusCode: 409,
+      data: { error: { code: 'USERNAME_TAKEN' } },
     });
     expect(await userService.getByUsername('claimed_name')).toMatchObject({ id: 3 });
     expect(await userService.getById(1)).toMatchObject({ username: 'john_doe' });
@@ -210,8 +253,13 @@ describe('username change', () => {
     expect(session).toStrictEqual({
       ...previousSession,
       user: {
-        id: 1, username: 'new_name', name: 'John', isAdmin: false,
-        onboardingPending: true, skipLockOnInit: true, avatarUrl: 'https://example.test/avatar.png',
+        id: 1,
+        username: 'new_name',
+        name: 'John',
+        isAdmin: false,
+        onboardingPending: true,
+        skipLockOnInit: true,
+        avatarUrl: 'https://example.test/avatar.png',
       },
     });
   });
@@ -228,7 +276,8 @@ describe('username change', () => {
     const previousSession = structuredClone(session);
 
     expect(await patchUsername('new_name', '2')).toMatchObject({
-      success: true, data: { id: 2, username: 'new_name' },
+      success: true,
+      data: { id: 2, username: 'new_name' },
     });
     expect(await userService.getById(2)).toMatchObject({ username: 'new_name' });
     expect(session).toStrictEqual(previousSession);

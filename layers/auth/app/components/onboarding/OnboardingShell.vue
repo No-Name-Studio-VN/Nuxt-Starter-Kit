@@ -11,7 +11,9 @@ const localePath = useLocalePath();
 
 <template>
   <div class="flex min-h-dvh flex-col bg-background text-foreground">
-    <header class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-6">
+    <header
+      class="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 p-4 sm:px-8 sm:py-6"
+    >
       <AuthBrand :to="localePath('/')" size="sm" class="min-w-0 self-center wrap-anywhere" />
       <Button
         type="button"
@@ -27,7 +29,9 @@ const localePath = useLocalePath();
       </Button>
     </header>
 
-    <main class="flex flex-1 justify-center overflow-x-clip px-4 pt-[clamp(2rem,10svh,7rem)] pb-12 sm:pb-20">
+    <main
+      class="flex flex-1 justify-center overflow-x-clip px-4 pt-[clamp(2rem,10svh,7rem)] pb-12 sm:pb-20"
+    >
       <div class="w-full min-w-0 max-w-120">
         <slot />
       </div>

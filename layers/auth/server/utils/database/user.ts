@@ -119,11 +119,15 @@ class UserService extends IDatabaseService<SafeUser> {
     // Append in SQL so concurrent requests cannot overwrite or duplicate progress.
     const updatedUser = await this.db
       .update(tables.users)
-      .set({ onboardingCompletedSteps: sql`json_insert(${onboardingCompletedSteps}, '$[#]', ${stepId})` })
-      .where(and(
-        eq(tables.users.id, id),
-        sql`not exists (select 1 from json_each(${onboardingCompletedSteps}) where value = ${stepId})`,
-      ))
+      .set({
+        onboardingCompletedSteps: sql`json_insert(${onboardingCompletedSteps}, '$[#]', ${stepId})`,
+      })
+      .where(
+        and(
+          eq(tables.users.id, id),
+          sql`not exists (select 1 from json_each(${onboardingCompletedSteps}) where value = ${stepId})`,
+        ),
+      )
       .returning()
       .get();
 

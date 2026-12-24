@@ -21,7 +21,11 @@ export async function requireOnboardingUser(event: H3Event) {
   return { user, sessionUser };
 }
 
-export async function refreshOnboardingSession(event: H3Event, user: User, sessionUser: SessionUser) {
+export async function refreshOnboardingSession(
+  event: H3Event,
+  user: User,
+  sessionUser: SessionUser,
+) {
   if (sessionUser.onboardingPending !== user.onboardingPending) {
     await refreshSessionUser(event, user, sessionUser);
   }
