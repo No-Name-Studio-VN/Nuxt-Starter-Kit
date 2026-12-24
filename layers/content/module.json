@@ -126,7 +126,6 @@
         "layers/content/app/components/content/CtTabsInner.vue",
         "layers/content/app/components/layout/Banner.vue",
         "layers/content/app/components/layout/DocsFooter.vue",
-        "layers/content/app/components/layout/Footer.vue",
         "layers/content/app/components/layout/Header.vue",
         "layers/content/app/components/layout/PrevNext.vue",
         "layers/content/app/components/layout/SearchButton.vue",

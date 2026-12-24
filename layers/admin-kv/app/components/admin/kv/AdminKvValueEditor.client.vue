@@ -170,8 +170,7 @@ function parseJson(value: string): { success: true; value: unknown } | { success
 }
 
 :deep(.cm-scroller) {
-  font-family:
-    ui-monospace, SFMono-Regular, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
   font-size: 0.875rem;
   line-height: 1.5;
 }

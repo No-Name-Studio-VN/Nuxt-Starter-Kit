@@ -11,8 +11,8 @@ export default defineNuxtPlugin(() => {
   registerExtension('sidebar:footer', {
     id: 'pwa-install',
     order: 100,
-    component: defineAsyncComponent(
-      () => import('../components/InstallPrompter.vue').then((module) => module.default),
+    component: defineAsyncComponent(() =>
+      import('../components/InstallPrompter.vue').then((module) => module.default),
     ),
   });
 });

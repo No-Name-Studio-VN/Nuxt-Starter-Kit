@@ -99,7 +99,9 @@ class FeatureFlagService extends IDatabaseService<DBFeatureFlag> {
   async bulkDelete(keys: string[]): Promise<void> {
     if (keys.length === 0) return;
 
-    await this.db.delete(tables.featureFlags).where(inArray(tables.featureFlags.key, databaseValues(keys)));
+    await this.db
+      .delete(tables.featureFlags)
+      .where(inArray(tables.featureFlags.key, databaseValues(keys)));
 
     await this.syncToKV();
   }

@@ -3,10 +3,7 @@ import type { NavigationItem } from '#layers/content/types';
 /**
  * Recursively find a navigation item matching the given path.
  */
-function findInNavigation(
-  items: NavigationItem[],
-  path: string,
-): NavigationItem | null {
+function findInNavigation(items: NavigationItem[], path: string): NavigationItem | null {
   for (const item of items) {
     if (item.path === path) return item;
     if (item.children) {

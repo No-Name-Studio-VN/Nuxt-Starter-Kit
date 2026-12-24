@@ -6,7 +6,11 @@ export function useAppLocalePath() {
 
   return (path: string, locale?: Locale) => {
     // Nuxt i18n 10.6 only resolves localized names, even for disabled routes.
-    if (path.startsWith('/') && !path.startsWith('//') && router.resolve(path).meta.localeIndependent === true) {
+    if (
+      path.startsWith('/') &&
+      !path.startsWith('//') &&
+      router.resolve(path).meta.localeIndependent === true
+    ) {
       return path;
     }
     return localePath(path, locale);

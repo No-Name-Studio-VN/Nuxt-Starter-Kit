@@ -24,9 +24,10 @@ export function useSidebarContext() {
     }
 
     const path = route.path;
-    const matches = (match: string) => [match, localePath(match)].some(
-      (prefix) => prefix && (path === prefix || path.startsWith(`${prefix}/`)),
-    );
+    const matches = (match: string) =>
+      [match, localePath(match)].some(
+        (prefix) => prefix && (path === prefix || path.startsWith(`${prefix}/`)),
+      );
     return (
       contexts.value.find((ctx) => {
         if (ctx.match !== '/' && !matches(ctx.match)) return false;
