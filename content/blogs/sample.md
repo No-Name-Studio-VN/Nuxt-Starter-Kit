@@ -133,7 +133,7 @@ We believe the best tools are shared tools. If this kit saves you even a few hou
 ::ct-card
 ---
 
-icon: lucide:github
+icon: brand:github
 target: _blank
 title: View on GitHub
 to: https://github.com/No-Name-Studio-VN/Nuxt-Starter-Kit

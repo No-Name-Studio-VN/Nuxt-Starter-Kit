@@ -17,7 +17,6 @@ import {
   Newspaper,
   SearchXIcon,
 } from '@lucide/vue';
-import { FacebookIcon, XIcon } from 'vue3-simple-icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -161,12 +160,12 @@ const { copy, copied } = useClipboard({ copiedDuring: 2000 });
 const shareLinks = computed(() => [
   {
     label: 'Facebook',
-    icon: FacebookIcon,
+    icon: 'brand:facebook',
     href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl.value)}`,
   },
   {
     label: 'X',
-    icon: XIcon,
+    icon: 'brand:x',
     href: `https://x.com/intent/post?url=${encodeURIComponent(shareUrl.value)}&text=${encodeURIComponent(post.value?.title ?? '')}`,
   },
 ]);
@@ -330,7 +329,7 @@ useSeo({
               </SheetTrigger>
               <SheetContent
                 :aria-describedby="undefined"
-                class="motion-reduce:animate-none motion-reduce:transition-none"
+                class="motion-reduce:animate-none"
                 @close-auto-focus="afterContentsClose"
               >
                 <SheetHeader class="pr-12">
@@ -339,6 +338,7 @@ useSeo({
                 <div class="min-h-0 overflow-y-auto px-4 pb-6">
                   <AnimatedToc
                     v-model="tocActiveIndex"
+                    :select-on-click="false"
                     :items="tocItems"
                     title=""
                     :aria-label="$t('blog.on_this_page')"
@@ -399,7 +399,7 @@ useSeo({
                     rel="noopener noreferrer"
                     :aria-label="link.label"
                   >
-                    <component :is="link.icon" class="size-4" />
+                    <SiteIcon :name="link.icon" class="size-4" />
                   </a>
                 </Button>
                 <Button
@@ -423,6 +423,7 @@ useSeo({
               </p>
               <AnimatedToc
                 v-model="tocActiveIndex"
+                :select-on-click="false"
                 :items="tocItems"
                 title=""
                 :aria-label="$t('blog.on_this_page')"

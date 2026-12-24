@@ -39,9 +39,10 @@ const props = defineProps<{
   description: string;
 }>();
 
-const { logo, title: siteTitle, showTitle } = useDocsConfig().value.header;
+const config = useDocsConfig();
+const { logo, title: siteTitle, showTitle } = config.value.header;
 
 const colorMode = computed(() => {
-  return props.colorMode || useDocsConfig().value.site.ogImageColor || 'light';
+  return props.colorMode || config.value.site.ogImageColor || 'light';
 });
 </script>
