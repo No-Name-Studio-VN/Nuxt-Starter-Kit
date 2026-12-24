@@ -5,7 +5,11 @@ import type { DiscordOAuthResult } from '../../../types/providerResults';
 export default defineOAuthProvider({
   id: 'discord',
   createHandler: ({ onSuccess, onError }) =>
-    defineOAuthDiscordEventHandler({ config: { scope: ['identify', 'email'], emailRequired: false }, onSuccess, onError }),
+    defineOAuthDiscordEventHandler({
+      config: { scope: ['identify', 'email'], emailRequired: false },
+      onSuccess,
+      onError,
+    }),
   toAccount: ({ user }: DiscordOAuthResult) => ({
     providerAccountId: user.id,
     email: emailFieldSchema().safeParse(user.email).data,

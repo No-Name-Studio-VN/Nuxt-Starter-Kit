@@ -11,11 +11,17 @@ const props = defineProps<RememberedSignInProps>();
 const emit = defineEmits<RememberedSignInEmits>();
 const { providers, status } = useReadyOAuthProviderList();
 const { open, activeProvider } = useOAuthSignInPopup(emit);
-const provider = computed(() => providers.value.find((id) => props.record.method === 'oauth' && id === props.record.provider));
+const provider = computed(() =>
+  providers.value.find((id) => props.record.method === 'oauth' && id === props.record.provider),
+);
 
-watch([provider, status], ([id, state]) => {
-  if (!id && (state === 'success' || state === 'error')) emit('unavailable');
-}, { immediate: true });
+watch(
+  [provider, status],
+  ([id, state]) => {
+    if (!id && (state === 'success' || state === 'error')) emit('unavailable');
+  },
+  { immediate: true },
+);
 
 function continueSignIn() {
   if (!props.pending && provider.value) void open(provider.value, props.redirectTo);

@@ -11,10 +11,12 @@ vi.mock('#layers/server-core/app/utils/apiRequest', () => ({ apiRequest }));
 function completePopup(path: string, params: Record<string, string>) {
   const target = new URL(path, window.location.origin);
   target.search = new URLSearchParams(params).toString();
-  window.dispatchEvent(new MessageEvent('message', {
-    origin: window.location.origin,
-    data: { type: 'oauth:complete', url: target.href },
-  }));
+  window.dispatchEvent(
+    new MessageEvent('message', {
+      origin: window.location.origin,
+      data: { type: 'oauth:complete', url: target.href },
+    }),
+  );
   return flushPromises();
 }
 
@@ -23,17 +25,28 @@ it('links back to settings, refreshes on success, and shows conflict and provide
   const accounts = vi.fn(() => ({ success: true, data: [] }));
   apiRequest.mockImplementation(async (path: string) => {
     if (path === oauthRoutes.ACCOUNTS) return accounts();
-    if (path === oauthRoutes.URL) return { success: true, data: { url: oauthRoutes.provider('google') } };
+    if (path === oauthRoutes.URL)
+      return { success: true, data: { url: oauthRoutes.provider('google') } };
     throw new Error(`Unexpected API request: ${path}`);
   });
   const popup = { closed: false, location: { replace: vi.fn() }, focus: vi.fn(), close: vi.fn() };
-  vi.stubGlobal('open', vi.fn(() => popup));
+  vi.stubGlobal(
+    'open',
+    vi.fn(() => popup),
+  );
   const refresh = vi.fn(async () => {});
   const wrapper = await mountSuspended(ConnectedAccountsCard, {
     props: {
       profile: {
-        id: 1, username: 'member', name: 'Member', email: 'member@example.test', emailVerified: true,
-        isAdmin: false, createdAt: new Date(), lastLoginAt: new Date(), signInMethods: { password: 1 },
+        id: 1,
+        username: 'member',
+        name: 'Member',
+        email: 'member@example.test',
+        emailVerified: true,
+        isAdmin: false,
+        createdAt: new Date(),
+        lastLoginAt: new Date(),
+        signInMethods: { password: 1 },
       },
       refresh,
     },
@@ -48,14 +61,20 @@ it('links back to settings, refreshes on success, and shows conflict and provide
       method: 'POST',
       body: { action: 'link', provider: 'google', redirectTo: authRoutes.SETTINGS_SECURITY },
     });
-    await completePopup(authRoutes.SETTINGS_SECURITY, { provider: 'google', success: 'oauth-linked' });
+    await completePopup(authRoutes.SETTINGS_SECURITY, {
+      provider: 'google',
+      success: 'oauth-linked',
+    });
     expect(wrapper.text()).toContain('Account connected');
     expect(refresh).toHaveBeenCalledTimes(1);
     expect(accounts).toHaveBeenCalledTimes(2);
 
     await wrapper.get(link).trigger('click');
     await vi.waitFor(() => expect(popup.location.replace).toHaveBeenCalledTimes(2));
-    await completePopup(authRoutes.SETTINGS_SECURITY, { provider: 'google', error: 'oauth-already-linked' });
+    await completePopup(authRoutes.SETTINGS_SECURITY, {
+      provider: 'google',
+      error: 'oauth-already-linked',
+    });
     expect(wrapper.text()).toContain('This provider account is already linked to another user.');
     expect(refresh).toHaveBeenCalledTimes(1);
 

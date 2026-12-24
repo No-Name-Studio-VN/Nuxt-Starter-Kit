@@ -8,12 +8,13 @@ export function googleProfile(user: GoogleOAuthResult['user']) {
   return {
     providerAccountId: user.sub,
     email,
-    name: typeof user.name === 'string' ? user.name : email ?? '',
+    name: typeof user.name === 'string' ? user.name : (email ?? ''),
     avatarUrl: typeof user.picture === 'string' ? user.picture : undefined,
     emailVerified,
-    emailAuthoritative: emailVerified && (
-      Boolean(email?.endsWith('@gmail.com')) || (typeof user.hd === 'string' && Boolean(user.hd.trim()))
-    ),
+    emailAuthoritative:
+      emailVerified &&
+      (Boolean(email?.endsWith('@gmail.com')) ||
+        (typeof user.hd === 'string' && Boolean(user.hd.trim()))),
   };
 }
 

@@ -30,7 +30,11 @@ export default defineNitroPlugin(() => {
   registerSignInMethod({
     id: 'oauth',
     countCredentialsQuery: (userId, exclude) =>
-      oauthAccountService.countCredentialsQuery(userId, getOAuthReadiness(useRuntimeConfig()).ready, exclude),
+      oauthAccountService.countCredentialsQuery(
+        userId,
+        getOAuthReadiness(useRuntimeConfig()).ready,
+        exclude,
+      ),
     buildUnverifiedEmailResetCleanup: (userId, redeemable) =>
       oauthAccountService.buildUnverifiedEmailResetCleanup(userId, redeemable),
     async resolveSessionPresentation(evidence) {
@@ -38,7 +42,11 @@ export default defineNitroPlugin(() => {
         return { provider: evidence.oauth?.provider, avatarUrl: evidence.oauth?.avatarUrl };
       }
       const accounts = await oauthAccountService.getByUserId(evidence.user.id);
-      return { avatarUrl: accounts.find((account) => signInAvatarUrlSchema.safeParse(account.avatarUrl).success)?.avatarUrl };
+      return {
+        avatarUrl: accounts.find(
+          (account) => signInAvatarUrlSchema.safeParse(account.avatarUrl).success,
+        )?.avatarUrl,
+      };
     },
     countCredentials: (userId) =>
       oauthAccountService.countByUserId(userId, getOAuthReadiness(useRuntimeConfig()).ready),

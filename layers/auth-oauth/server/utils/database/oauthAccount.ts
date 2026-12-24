@@ -88,20 +88,26 @@ class OAuthAccountService {
   async linkVerifiedEmail(user: User, data: Omit<OAuthLinkInput, 'userId'>) {
     // Recheck verification and admin status at write time in case either changed during policy checks.
     const duplicate = alias(tables.users, 'duplicate_mailbox');
-    const ambiguous = this.db.select({ id: duplicate.id }).from(duplicate).where(and(
-      ne(duplicate.id, user.id),
-      sql`lower(${duplicate.email}) = lower(${user.email})`,
-    ));
-    const matchedUserId = this.db.select({ id: tables.users.id }).from(tables.users)
-      .where(and(
-        eq(tables.users.id, user.id),
-        eq(tables.users.email, user.email),
-        eq(tables.users.emailVerified, true),
-        eq(tables.users.isAdmin, false),
-        notExists(ambiguous),
-        oauthLinkPolicyWritePredicate(user.id),
-      ));
-    return this.linkQuery(data, sql`(${matchedUserId})`).returning().get();
+    const ambiguous = this.db
+      .select({ id: duplicate.id })
+      .from(duplicate)
+      .where(and(ne(duplicate.id, user.id), sql`lower(${duplicate.email}) = lower(${user.email})`));
+    const matchedUserId = this.db
+      .select({ id: tables.users.id })
+      .from(tables.users)
+      .where(
+        and(
+          eq(tables.users.id, user.id),
+          eq(tables.users.email, user.email),
+          eq(tables.users.emailVerified, true),
+          eq(tables.users.isAdmin, false),
+          notExists(ambiguous),
+          oauthLinkPolicyWritePredicate(user.id),
+        ),
+      );
+    return this.linkQuery(data, sql`(${matchedUserId})`)
+      .returning()
+      .get();
   }
 
   async createUserWithLink(
@@ -111,7 +117,9 @@ class OAuthAccountService {
     const db = this.db;
     const insertUser = db.insert(tables.users).values(user).returning();
     // The username can only resolve to the user inserted by the first statement of this batch.
-    const insertedUserId = db.select({ id: tables.users.id }).from(tables.users)
+    const insertedUserId = db
+      .select({ id: tables.users.id })
+      .from(tables.users)
       .where(eq(tables.users.username, user.username));
     const [[createdUser]] = await db.batch([
       insertUser,
@@ -121,33 +129,51 @@ class OAuthAccountService {
   }
 
   async updateDisplay(id: number, data: Pick<OAuthLinkInput, 'email' | 'name' | 'avatarUrl'>) {
-    await this.db.update(tables.oauthAccounts).set({
-      email: data.email ?? null,
-      name: data.name ?? null,
-      avatarUrl: data.avatarUrl ?? null,
-      updatedAt: new Date(),
-    }).where(eq(tables.oauthAccounts.id, id));
+    await this.db
+      .update(tables.oauthAccounts)
+      .set({
+        email: data.email ?? null,
+        name: data.name ?? null,
+        avatarUrl: data.avatarUrl ?? null,
+        updatedAt: new Date(),
+      })
+      .where(eq(tables.oauthAccounts.id, id));
   }
 
   async unlink(userId: number, provider: string, requireOtherMethod = true) {
     const { oauthAccounts } = tables;
-    return this.db.delete(oauthAccounts).where(and(
-      eq(oauthAccounts.userId, userId),
-      eq(oauthAccounts.provider, provider),
-      requireOtherMethod ? hasOtherSignInMethod(userId, { methodId: 'oauth', credentialId: provider }) : undefined,
-    )).returning({ id: oauthAccounts.id }).get();
+    return this.db
+      .delete(oauthAccounts)
+      .where(
+        and(
+          eq(oauthAccounts.userId, userId),
+          eq(oauthAccounts.provider, provider),
+          requireOtherMethod
+            ? hasOtherSignInMethod(userId, { methodId: 'oauth', credentialId: provider })
+            : undefined,
+        ),
+      )
+      .returning({ id: oauthAccounts.id })
+      .get();
   }
   private countQuery(userId: number, readyProviders: string[], excludeProvider?: string) {
     const { oauthAccounts } = tables;
-    return this.db.select({ count: count() }).from(oauthAccounts).where(and(
-      eq(oauthAccounts.userId, userId),
-      inArray(oauthAccounts.provider, readyProviders),
-      excludeProvider === undefined ? undefined : ne(oauthAccounts.provider, excludeProvider),
-    ));
+    return this.db
+      .select({ count: count() })
+      .from(oauthAccounts)
+      .where(
+        and(
+          eq(oauthAccounts.userId, userId),
+          inArray(oauthAccounts.provider, readyProviders),
+          excludeProvider === undefined ? undefined : ne(oauthAccounts.provider, excludeProvider),
+        ),
+      );
   }
 
   countCredentialsQuery(userId: number, readyProviders: string[], excludeProvider?: string) {
-    return readyProviders.length ? sql<number>`${this.countQuery(userId, readyProviders, excludeProvider)}` : sql<number>`0`;
+    return readyProviders.length
+      ? sql<number>`${this.countQuery(userId, readyProviders, excludeProvider)}`
+      : sql<number>`0`;
   }
 
   async countByUserId(userId: number, readyProviders: string[]): Promise<number> {
@@ -157,9 +183,12 @@ class OAuthAccountService {
 
   buildUnverifiedEmailResetCleanup(userId: number, redeemable: SQL) {
     const { oauthAccounts, users } = tables;
-    const unverifiedUser = this.db.select({ id: users.id }).from(users)
+    const unverifiedUser = this.db
+      .select({ id: users.id })
+      .from(users)
       .where(and(eq(users.id, userId), eq(users.emailVerified, false)));
-    return this.db.delete(oauthAccounts)
+    return this.db
+      .delete(oauthAccounts)
       .where(and(eq(oauthAccounts.userId, userId), exists(unverifiedUser), redeemable))
       .returning({ id: oauthAccounts.id });
   }

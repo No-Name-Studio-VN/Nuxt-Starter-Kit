@@ -24,14 +24,20 @@ export interface OAuthHandlerCallbacks<Result> {
 export interface OAuthProvider<Id extends OAuthProviderId> {
   id: Id;
   credentialsSchema: ZodType;
-  createHandler: (callbacks: OAuthHandlerCallbacks<OAuthProfile>) => (event: RequestEvent) => unknown;
+  createHandler: (
+    callbacks: OAuthHandlerCallbacks<OAuthProfile>,
+  ) => (event: RequestEvent) => unknown;
 }
 
 export interface OAuthProviderDefinition<Id extends OAuthProviderId, Result> {
   id: Id;
   credentialsSchema?: ZodType;
   createHandler: (callbacks: OAuthHandlerCallbacks<Result>) => (event: RequestEvent) => unknown;
-  toAccount: (result: Result) => Partial<Record<keyof OAuthProfile, unknown>> | Promise<Partial<Record<keyof OAuthProfile, unknown>>>;
+  toAccount: (
+    result: Result,
+  ) =>
+    | Partial<Record<keyof OAuthProfile, unknown>>
+    | Promise<Partial<Record<keyof OAuthProfile, unknown>>>;
 }
 
 export interface OAuthReadiness {

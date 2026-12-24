@@ -1,7 +1,17 @@
-import { deleteCookie as deleteNuxtCookie, getCookie as getNuxtCookie, getQuery, sendRedirect, setCookie } from 'nuxt/server';
+import {
+  deleteCookie as deleteNuxtCookie,
+  getCookie as getNuxtCookie,
+  getQuery,
+  sendRedirect,
+  setCookie,
+} from 'nuxt/server';
 import type { RequestEvent } from 'nuxt/server';
 import type { H3Event } from 'h3';
-import type { OAuthLinkRefusalCode, OAuthLoginCompletionResult, OAuthSignInEvidence } from '#layers/auth-oauth/types/oauth';
+import type {
+  OAuthLinkRefusalCode,
+  OAuthLoginCompletionResult,
+  OAuthSignInEvidence,
+} from '#layers/auth-oauth/types/oauth';
 import type { OAuthProfile, OAuthProviderId } from '#layers/auth-oauth/types/providers';
 import { oauthRoutes } from '#layers/auth-oauth/shared/oauthRoutes';
 import { authRoutes } from '#layers/auth/shared/authRoutes';
@@ -13,8 +23,10 @@ import { loginErrorPath } from '#layers/auth/server/utils/loginErrorPath';
 import { isConstraintFailure } from '#layers/auth/server/utils/database/isConstraintFailure';
 import { runOAuthLinkPolicies } from '#layers/auth/server/utils/oauthLinkPolicies';
 
-const userProviderConflict = 'UNIQUE constraint failed: oauth_accounts.user_id, oauth_accounts.provider';
-const identityConflict = 'UNIQUE constraint failed: oauth_accounts.provider, oauth_accounts.provider_account_id';
+const userProviderConflict =
+  'UNIQUE constraint failed: oauth_accounts.user_id, oauth_accounts.provider';
+const identityConflict =
+  'UNIQUE constraint failed: oauth_accounts.provider, oauth_accounts.provider_account_id';
 
 class OAuthLinkRefusal extends Error {
   constructor(readonly code: OAuthLinkRefusalCode) {
@@ -45,7 +57,10 @@ export function rememberOAuthRequest(event: RequestEvent) {
 }
 
 function getOAuthRedirectTo(event: H3Event | RequestEvent) {
-  const redirect = 'url' in event ? getNuxtCookie(event, 'oauth_redirect_to') : getCookie(event, 'oauth_redirect_to');
+  const redirect =
+    'url' in event
+      ? getNuxtCookie(event, 'oauth_redirect_to')
+      : getCookie(event, 'oauth_redirect_to');
   return safeRedirectPath(event, redirect);
 }
 
@@ -156,8 +171,12 @@ export async function handleOAuthSuccess(
         return sendLinkRedirect(event, provider, 'error', 'oauth-already-connected');
       }
       if (isConstraintFailure(error, identityConflict)) {
-        const winner = await oauthAccountService.getByProviderAccount(provider, profile.providerAccountId);
-        const code = winner?.userId === currentUserId ? 'oauth-already-connected' : 'oauth-already-linked';
+        const winner = await oauthAccountService.getByProviderAccount(
+          provider,
+          profile.providerAccountId,
+        );
+        const code =
+          winner?.userId === currentUserId ? 'oauth-already-connected' : 'oauth-already-linked';
         return sendLinkRedirect(event, provider, 'error', code);
       }
       throw error;
@@ -183,7 +202,10 @@ export async function handleOAuthSuccess(
     return sendOAuthRedirect(event, loginErrorPath(outcome.error, 'oauth-error'));
   }
 
-  return sendOAuthRedirect(event, completion.status === 'created' ? authRoutes.ONBOARDING : getOAuthRedirectTo(event));
+  return sendOAuthRedirect(
+    event,
+    completion.status === 'created' ? authRoutes.ONBOARDING : getOAuthRedirectTo(event),
+  );
 }
 
 export async function completeOAuthLogin(
@@ -201,7 +223,10 @@ export async function completeOAuthLogin(
   const oauth: OAuthSignInEvidence = link;
   const options = { method: 'oauth', redirectTo: getOAuthRedirectTo(event), oauth };
 
-  const linked = await oauthAccountService.getByProviderAccount(provider, profile.providerAccountId);
+  const linked = await oauthAccountService.getByProviderAccount(
+    provider,
+    profile.providerAccountId,
+  );
   if (linked) {
     const user = await userService.getById(linked.userId);
     if (!user) return { status: 'missing-user' };
@@ -226,7 +251,10 @@ export async function completeOAuthLogin(
     if (await oauthAccountService.getByUserAndProvider(matchedUser.id, provider)) {
       return { status: 'refused', code: 'oauth-provider-conflict' };
     }
-    if (!matchedUser.emailVerified || !(await runOAuthLinkPolicies({ user: matchedUser, provider }))) {
+    if (
+      !matchedUser.emailVerified ||
+      !(await runOAuthLinkPolicies({ user: matchedUser, provider }))
+    ) {
       return { status: 'refused', code: 'oauth-email-in-use' };
     }
 
@@ -240,8 +268,10 @@ export async function completeOAuthLogin(
             if (isConstraintFailure(error, userProviderConflict)) {
               throw new OAuthLinkRefusal('oauth-provider-conflict');
             }
-            if (isConstraintFailure(error, identityConflict) ||
-                isConstraintFailure(error, 'NOT NULL constraint failed: oauth_accounts.user_id')) {
+            if (
+              isConstraintFailure(error, identityConflict) ||
+              isConstraintFailure(error, 'NOT NULL constraint failed: oauth_accounts.user_id')
+            ) {
               throw new OAuthLinkRefusal('oauth-email-in-use');
             }
             throw error;
@@ -259,18 +289,23 @@ export async function completeOAuthLogin(
     const username = await generateUniqueUsername(email);
     let user: Awaited<ReturnType<typeof oauthAccountService.createUserWithLink>>;
     try {
-      user = await oauthAccountService.createUserWithLink({
-        username,
-        name: profile.name || username,
-        email,
-        emailVerified: provider === 'oidc' ? profile.emailVerified : trusted,
-        isAdmin: false,
-        onboardingPending: true,
-      }, link);
+      user = await oauthAccountService.createUserWithLink(
+        {
+          username,
+          name: profile.name || username,
+          email,
+          emailVerified: provider === 'oidc' ? profile.emailVerified : trusted,
+          isAdmin: false,
+          onboardingPending: true,
+        },
+        link,
+      );
     } catch (error) {
       if (isConstraintFailure(error, 'UNIQUE constraint failed: users.username')) continue;
-      if (isConstraintFailure(error, 'UNIQUE constraint failed: users.email') ||
-          isConstraintFailure(error, identityConflict)) {
+      if (
+        isConstraintFailure(error, 'UNIQUE constraint failed: users.email') ||
+        isConstraintFailure(error, identityConflict)
+      ) {
         return { status: 'refused', code: 'oauth-email-in-use' };
       }
       throw error;

@@ -14,6 +14,10 @@ export default defineNuxtPlugin(() => {
     },
   };
   registerExtension('auth:login:methods', entry);
-  registerExtension('auth:login:remembered', { id: 'oauth', order: 100, component: RememberedOAuthSignIn });
+  registerExtension('auth:login:remembered', {
+    id: 'oauth',
+    order: 100,
+    component: RememberedOAuthSignIn,
+  });
   registerExtension('auth:register:methods', entry);
 });

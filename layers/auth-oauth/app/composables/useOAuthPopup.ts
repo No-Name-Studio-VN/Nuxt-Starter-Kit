@@ -37,7 +37,11 @@ export function useOAuthPopup(options: OAuthPopupOptions) {
     let target: URL;
     try {
       target = new URL(url);
-      if (target.origin !== window.location.origin || target.protocol !== window.location.protocol || target.pathname.startsWith('//')) {
+      if (
+        target.origin !== window.location.origin ||
+        target.protocol !== window.location.protocol ||
+        target.pathname.startsWith('//')
+      ) {
         throw new Error('Unexpected OAuth callback URL');
       }
     } catch {
@@ -64,8 +68,11 @@ export function useOAuthPopup(options: OAuthPopupOptions) {
     const height = Math.max(1, Math.min(720, window.outerHeight - 80));
     const left = window.screenX + Math.max(0, (window.outerWidth - width) / 2);
     const top = window.screenY + Math.max(0, (window.outerHeight - height) / 2);
-    const popup = window.open('about:blank', `oauth-${provider}`,
-      `popup,width=${width},height=${height},left=${left},top=${top}`);
+    const popup = window.open(
+      'about:blank',
+      `oauth-${provider}`,
+      `popup,width=${width},height=${height},left=${left},top=${top}`,
+    );
     if (!popup) {
       options.onBlocked?.();
       return;
@@ -100,8 +107,11 @@ export function useOAuthPopup(options: OAuthPopupOptions) {
         cancel();
         return;
       }
-      if (url.origin !== window.location.origin || url.protocol !== window.location.protocol ||
-        url.pathname !== oauthRoutes.provider(provider)) {
+      if (
+        url.origin !== window.location.origin ||
+        url.protocol !== window.location.protocol ||
+        url.pathname !== oauthRoutes.provider(provider)
+      ) {
         throw new Error('auth_oauth.invalid_response');
       }
       current.completionDeadline = Date.now() + OAUTH_POPUP_TIMEOUT;

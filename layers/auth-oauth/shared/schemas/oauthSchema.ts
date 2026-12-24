@@ -39,11 +39,13 @@ export const oauthProfileSchema = z.object({
   avatarUrl: z.string().nullish(),
 });
 
-export const githubEmailsSchema = z.array(z.object({
-  email: emailFieldSchema(),
-  primary: z.boolean(),
-  verified: z.boolean(),
-}));
+export const githubEmailsSchema = z.array(
+  z.object({
+    email: emailFieldSchema(),
+    primary: z.boolean(),
+    verified: z.boolean(),
+  }),
+);
 
 export const linkedAccountSchema = z.object({
   provider: z.string(),

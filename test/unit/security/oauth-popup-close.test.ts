@@ -51,10 +51,12 @@ function mockPopup() {
 }
 
 function dispatchCompletion(url: string) {
-  window.dispatchEvent(new MessageEvent('message', {
-    origin: window.location.origin,
-    data: { type: 'oauth:complete', url },
-  }));
+  window.dispatchEvent(
+    new MessageEvent('message', {
+      origin: window.location.origin,
+      data: { type: 'oauth:complete', url },
+    }),
+  );
 }
 
 describe('OAuth popup lifecycle', () => {
@@ -74,7 +76,9 @@ describe('OAuth popup lifecycle', () => {
     });
     response.resolve(urlResponse);
     await pending;
-    expect(popup.location.replace).toHaveBeenCalledWith(`${window.location.origin}/api/auth/github`);
+    expect(popup.location.replace).toHaveBeenCalledWith(
+      `${window.location.origin}/api/auth/github`,
+    );
   });
 
   it('clears busy state when isolated but still accepts one valid completion before its deadline', async () => {
@@ -160,12 +164,15 @@ describe('OAuth popup close monitor', () => {
     let closed = false;
     let inaccessible = false;
     const onClosed = vi.fn();
-    watchOAuthPopupClosed({
-      get closed() {
-        if (inaccessible) throw new Error('The popup is inaccessible');
-        return closed;
+    watchOAuthPopupClosed(
+      {
+        get closed() {
+          if (inaccessible) throw new Error('The popup is inaccessible');
+          return closed;
+        },
       },
-    }, onClosed);
+      onClosed,
+    );
 
     vi.advanceTimersByTime(500);
     inaccessible = true;

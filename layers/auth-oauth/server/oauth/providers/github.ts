@@ -16,7 +16,9 @@ async function getGitHubPrimaryEmail(accessToken: string) {
     if (!response.ok) return undefined;
 
     const result = githubEmailsSchema.safeParse(await response.json());
-    return result.success ? result.data.find((email) => email.primary && email.verified) : undefined;
+    return result.success
+      ? result.data.find((email) => email.primary && email.verified)
+      : undefined;
   } catch {
     // A missing email must not prevent sign-in by an existing provider account ID.
     return undefined;
@@ -26,7 +28,11 @@ async function getGitHubPrimaryEmail(accessToken: string) {
 export default defineOAuthProvider({
   id: 'github',
   createHandler: ({ onSuccess, onError }) =>
-    defineOAuthGitHubEventHandler({ config: { scope: ['user:email'], emailRequired: false }, onSuccess, onError }),
+    defineOAuthGitHubEventHandler({
+      config: { scope: ['user:email'], emailRequired: false },
+      onSuccess,
+      onError,
+    }),
   async toAccount({ user, tokens }: GitHubOAuthResult) {
     const primaryEmail = await getGitHubPrimaryEmail(tokens.access_token);
     return {

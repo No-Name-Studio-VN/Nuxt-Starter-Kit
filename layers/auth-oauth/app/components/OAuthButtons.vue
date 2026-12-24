@@ -26,7 +26,11 @@ function signInWithProvider(provider: OAuthProviderId) {
         {{ $t('settings.retry') }}
       </Button>
     </div>
-    <Skeleton v-else-if="status === 'pending' || status === 'idle'" class="h-10" aria-hidden="true" />
+    <Skeleton
+      v-else-if="status === 'pending' || status === 'idle'"
+      class="h-10"
+      aria-hidden="true"
+    />
     <Button
       v-for="provider in providers"
       :key="provider"

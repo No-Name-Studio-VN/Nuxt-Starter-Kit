@@ -42,7 +42,10 @@ export type GoogleOneTapStatus = 'signed-in' | 'created' | 'linked';
 
 export type LinkedAccount = z.infer<typeof linkedAccountSchema>;
 
-export type OAuthLinkRefusalCode = 'oauth-email-in-use' | 'oauth-provider-conflict' | 'oauth-email-missing';
+export type OAuthLinkRefusalCode =
+  | 'oauth-email-in-use'
+  | 'oauth-provider-conflict'
+  | 'oauth-email-missing';
 
 export interface GoogleOneTapPayload {
   authenticated: true;

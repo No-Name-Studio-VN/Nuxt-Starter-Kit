@@ -9,7 +9,10 @@ import {
 import { clearOAuthRequest, completeOAuthLogin } from '#layers/auth-oauth/server/utils/oauth';
 import { verifyGoogleIdToken } from '#layers/auth-oauth/server/utils/googleIdentity';
 import { OAUTH_ERROR_MESSAGES } from '#layers/auth-oauth/shared/constants/oauthMessages';
-import { googleOneTapBodySchema, oauthProfileSchema } from '#layers/auth-oauth/shared/schemas/oauthSchema';
+import {
+  googleOneTapBodySchema,
+  oauthProfileSchema,
+} from '#layers/auth-oauth/shared/schemas/oauthSchema';
 
 async function signInWithGoogleOneTap(event: H3Event) {
   const session = await getUserSession(event);
@@ -55,14 +58,16 @@ async function signInWithGoogleOneTap(event: H3Event) {
     });
   }
 
-  const profile = oauthProfileSchema.safeParse(googleProfile({
-    sub: googlePayload.subject,
-    email: googlePayload.email,
-    email_verified: googlePayload.emailVerified,
-    name: googlePayload.name,
-    picture: googlePayload.picture,
-    hd: googlePayload.hd,
-  }));
+  const profile = oauthProfileSchema.safeParse(
+    googleProfile({
+      sub: googlePayload.subject,
+      email: googlePayload.email,
+      email_verified: googlePayload.emailVerified,
+      name: googlePayload.name,
+      picture: googlePayload.picture,
+      hd: googlePayload.hd,
+    }),
+  );
   if (!profile.success) {
     throw apiError({
       status: 401,

@@ -14,7 +14,14 @@ export interface OidcOAuthResult {
 }
 
 export interface GoogleOAuthResult {
-  user: { sub?: unknown; email?: unknown; email_verified?: unknown; hd?: unknown; name?: unknown; picture?: unknown };
+  user: {
+    sub?: unknown;
+    email?: unknown;
+    email_verified?: unknown;
+    hd?: unknown;
+    name?: unknown;
+    picture?: unknown;
+  };
 }
 
 export interface DiscordOAuthResult {

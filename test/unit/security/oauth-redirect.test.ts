@@ -16,8 +16,9 @@ function createOAuthEvent(cookie: string): RequestEvent {
 describe('server redirect paths', () => {
   it('uses the forwarded protocol when validating the public origin', () => {
     const event = createOAuthEvent('');
-    expect(safeRedirectPath(event, 'https://example.com/account?tab=security#details', '/fallback'))
-      .toBe('/account?tab=security#details');
+    expect(
+      safeRedirectPath(event, 'https://example.com/account?tab=security#details', '/fallback'),
+    ).toBe('/account?tab=security#details');
     expect(safeRedirectPath(event, 'https://other.example/account', '/fallback')).toBe('/fallback');
     const sameOriginURL = new URL('https://example.com');
     sameOriginURL.pathname = '//account';
