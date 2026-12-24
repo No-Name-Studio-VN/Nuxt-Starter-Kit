@@ -33,7 +33,7 @@
           v-for="(slot, i) in tabNodes"
           :key="`${i}${label(slot.props)}`"
           :value="i"
-          class="text-muted-foreground data-[state=active]:border-b-primary data-[state=active]:text-foreground relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-4 pb-3 pt-2 font-semibold shadow-none transition-none data-[state=active]:shadow-none"
+          variant="line"
         >
           <CtIcon :name="icon(slot?.props)!" class="mr-1.5 self-center" />
           {{ label(slot.props) }}
