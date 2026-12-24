@@ -14,3 +14,7 @@ export function normalizeContentPath(path: string, locale: string, defaultLocale
 export function isContentPathWithin(path: string, parent: string): boolean {
   return path === parent || path.startsWith(`${parent}/`);
 }
+
+export function toDocsRawMarkdownPath(path: string): string {
+  return `${path.replace(/\/+$/, '')}.raw.md`;
+}
