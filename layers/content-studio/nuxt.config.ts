@@ -15,9 +15,18 @@ export default defineNuxtConfig({
     '/admin/studio/**': { ssr: true, headers: { 'X-Robots-Tag': 'noindex' } },
   },
   componentMeta: {
+    globalsOnly: true,
+    include: [resolve('../content/app/components/content')],
     // Exclude problematic paths that cause Windows path resolution issues
     exclude: [/node_modules/, /\.nuxt/, /\.output/, /dist/, /\.component-meta/],
     componentDirs: [{ path: resolve('../content/app/components/content') }],
+    metaFields: {
+      type: true,
+      props: true,
+      slots: true,
+      events: true,
+      exposed: false,
+    },
   },
   studio: {
     route: '/admin/studio',
