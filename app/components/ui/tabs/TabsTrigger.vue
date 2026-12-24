@@ -9,8 +9,8 @@ import { TabsTrigger, injectTabsRootContext, useForwardProps } from 'reka-ui'
 import { cn } from '@/lib/utils'
 
 const SEGMENT_SPRING = {
-  bounce: 0.05,
-  duration: 0.25,
+  bounce: 0,
+  duration: 0.3,
   type: 'spring',
 } satisfies Transition
 
@@ -33,7 +33,7 @@ const indicatorTransition = computed(() =>
     data-slot="tabs-trigger"
     v-bind="forwardedProps"
     :class="cn(
-      'relative dark:data-[state=active]:text-foreground focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-foreground dark:text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4',
+      'relative focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:outline-ring text-muted-foreground inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap transition-colors duration-150 focus-visible:ring-[3px] focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 not-disabled:not-data-[disabled]:cursor-pointer data-[state=active]:text-foreground data-[state=inactive]:not-disabled:not-data-[disabled]:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-4',
       isSlotted && 'data-[state=active]:bg-background data-[state=active]:shadow-sm dark:data-[state=active]:border-input dark:data-[state=active]:bg-input/30',
       props.class,
     )"

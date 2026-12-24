@@ -2,6 +2,10 @@
 icon: lucide:sigma
 title: Math Equations
 description: Write LaTeX in Nuxt Starter Kit.
+installCommand:
+  kind: install
+  name: remark-math rehype-katex
+  saveDev: true
 ---
 
 ::ct-tabs{variant="line"}

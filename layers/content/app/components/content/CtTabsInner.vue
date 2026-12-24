@@ -53,39 +53,34 @@
 
   <Card
     v-else-if="variant === 'card'"
-    class="py-0 gap-0 rounded-lg bg-card shadow-xs not-first:mt-5"
+    class="py-0 not-first:mt-5"
     :class="[inStack && 'mb-0 rounded-none border-none shadow-none']"
   >
-    <ScrollArea>
-      <div class="relative flex overflow-x-auto border-b p-0.5 text-sm">
-        <div class="flex p-1">
-          <div
-            v-for="(slot, i) in tabNodes"
-            :key="`${i}${label(slot.props)}`"
-            :value="label(slot.props)"
-            class="text-muted-foreground flex cursor-pointer rounded-md px-3 py-1.5 transition-all duration-75"
-            :class="[activeTabIndex === i && 'bg-muted text-primary']"
-            @mousedown.left="activeTabIndex = i"
-          >
-            <CtIcon :name="icon(slot?.props)" class="mr-1.5 self-center" />
-            {{ label(slot.props) }}
-          </div>
+    <Tabs v-model="activeTabIndex" class="gap-0">
+      <ScrollArea>
+        <div class="flex items-center gap-2 border-b p-1">
+          <TabsList class="shrink-0">
+            <TabsTrigger v-for="(slot, i) in tabNodes" :key="`${i}${label(slot.props)}`" :value="i">
+              <CtIcon :name="icon(slot.props)" />
+              {{ label(slot.props) }}
+            </TabsTrigger>
+          </TabsList>
+          <CtCodeCopy v-if="activeTabCode" class="ml-auto shrink-0" :code="activeTabCode" />
         </div>
-        <CtCodeCopy v-if="activeTabCode" class="ml-auto mr-2 self-center" :code="activeTabCode" />
-      </div>
-      <ScrollBar orientation="horizontal" />
-    </ScrollArea>
+        <ScrollBar orientation="horizontal" />
+      </ScrollArea>
 
-    <div
-      v-for="(slot, i) in tabNodes"
-      v-show="activeTabIndex === i"
-      :key="`${i}${label(slot.props)}`"
-      :value="label(slot.props)"
-      class="mt-0"
-      :class="[padded && !isPreTab(activeTab) && 'p-3']"
-    >
-      <component :is="slot" :in-group="true" />
-    </div>
+      <TabsContent
+        v-for="(slot, i) in tabNodes"
+        :key="`${i}${label(slot.props)}`"
+        :value="i"
+        force-mount
+        class="min-w-0 focus-visible:ring-ring/50 focus-visible:ring-2 focus-visible:ring-inset data-[state=inactive]:hidden"
+        :class="[padded && !isPreTab(activeTab) && 'p-3']"
+      >
+        <component :is="slot" :in-group="true" />
+      </TabsContent>
+    </Tabs>
   </Card>
 
   <div v-else-if="variant === 'combobox'">
@@ -127,7 +122,10 @@
                   }
                 "
               >
-                <CtIcon :name="slot.props?.icon" class="min-w-4 max-w-5.5 mr-1.5 self-center" />
+                <CtIcon
+                  :name="tabProps(slot.props).icon"
+                  class="min-w-4 max-w-5.5 mr-1.5 self-center"
+                />
                 {{ label(slot.props) }}
                 <CheckIcon
                   :class="cn('ml-auto size-4', activeTabIndex === i ? 'opacity-100' : 'opacity-0')"
@@ -229,7 +227,7 @@ function tabProps(props?: Record<string, unknown> | null): TabSlotProps {
   return {
     label: text('label'),
     filename: text('filename'),
-    icon: text('icon'),
+    icon: text('icon') || text('meta')?.match(/(?:^|\s)icon=(\S+)/)?.[1],
     language: text('language'),
     code: text('code'),
   };
