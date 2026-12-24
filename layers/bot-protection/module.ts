@@ -1,4 +1,11 @@
-import { addPlugin, createResolver, defineNuxtModule, extendRouteRules, installModule, useLogger } from '@nuxt/kit';
+import {
+  addPlugin,
+  createResolver,
+  defineNuxtModule,
+  extendRouteRules,
+  installModule,
+  useLogger,
+} from '@nuxt/kit';
 import { TURNSTILE_TEST_SITE_KEY } from './shared/constants/turnstile';
 import type { BotProtectionOptions } from './types/botProtection';
 import type {} from '../../types/botProtection';
@@ -16,10 +23,13 @@ export default defineNuxtModule<BotProtectionOptions>({
     runtimeConfig.public.botProtection = { provider: options.provider, devTestKeys: false };
     if (options.provider !== 'turnstile') return;
 
-    const siteKey = process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || process.env.NUXT_TURNSTILE_SITE_KEY || '';
+    const siteKey =
+      process.env.NUXT_PUBLIC_TURNSTILE_SITE_KEY || process.env.NUXT_TURNSTILE_SITE_KEY || '';
     const devTestKeys = nuxt.options.dev && (!siteKey || !process.env.NUXT_TURNSTILE_SECRET_KEY);
     if (devTestKeys) {
-      useLogger('bot-protection').warn('Turnstile keys are incomplete; using the always-pass test pair in development.');
+      useLogger('bot-protection').warn(
+        'Turnstile keys are incomplete; using the always-pass test pair in development.',
+      );
     }
 
     runtimeConfig.public.botProtection.devTestKeys = devTestKeys;

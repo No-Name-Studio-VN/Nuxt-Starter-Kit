@@ -3,13 +3,8 @@
   "description": "Opt-in bot protection for public forms and API routes, with Cloudflare Turnstile by default.",
   "group": "Foundation",
   "requires": ["server-core"],
-  "dependencies": [
-    "@nuxtjs/turnstile"
-  ],
-  "env": [
-    "NUXT_TURNSTILE_SITE_KEY",
-    "NUXT_TURNSTILE_SECRET_KEY"
-  ],
+  "dependencies": ["@nuxtjs/turnstile"],
+  "env": ["NUXT_TURNSTILE_SITE_KEY", "NUXT_TURNSTILE_SECRET_KEY"],
   "changes": [
     {
       "id": "bot-protection.add",

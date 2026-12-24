@@ -46,9 +46,7 @@ Set `botProtection.provider` to the same ID in your config and both plugins belo
 import { verifyAcmeChallenge } from '../utils/acmeChallenge';
 
 export default defineNitroPlugin(() => {
-  registerBotProtectionProvider('acme', ({ token, event }) =>
-    verifyAcmeChallenge(token, event),
-  );
+  registerBotProtectionProvider('acme', ({ token, event }) => verifyAcmeChallenge(token, event));
 });
 ```
 

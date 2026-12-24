@@ -3,11 +3,25 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as H3 from 'h3';
 import { apiError } from '../../../layers/server-core/server/utils/apiResponse';
 import { parseApiError } from '../../../layers/server-core/app/utils/apiError';
-import { loginSchema, registerUserSchema } from '../../../layers/auth-password/shared/schemas/passwordSchema';
+import {
+  loginSchema,
+  registerUserSchema,
+} from '../../../layers/auth-password/shared/schemas/passwordSchema';
 
 const nuxtRequire = createRequire(import.meta.resolve('nuxt'));
 const nitroRequire = createRequire(nuxtRequire.resolve('@nuxt/nitro-server'));
-const { createApp, createError, defineEventHandler, getRequestHeader, getRequestIP, getRequestURL, readBody, readValidatedBody, sendRedirect, toWebHandler }: typeof H3 = await import(
+const {
+  createApp,
+  createError,
+  defineEventHandler,
+  getRequestHeader,
+  getRequestIP,
+  getRequestURL,
+  readBody,
+  readValidatedBody,
+  sendRedirect,
+  toWebHandler,
+}: typeof H3 = await import(
   createRequire(nitroRequire.resolve('nitropack/package.json')).resolve('h3')
 );
 
@@ -27,10 +41,15 @@ beforeEach(() => {
   vi.stubGlobal('createError', createError);
   vi.stubGlobal('apiError', apiError);
   vi.stubGlobal('useRuntimeConfig', () => ({
-    botProtection: { provider }, turnstile: { secretKey }, public: { botProtection: { devTestKeys } },
+    botProtection: { provider },
+    turnstile: { secretKey },
+    public: { botProtection: { devTestKeys } },
   }));
   vi.stubGlobal('getRouteRules', (event: H3.H3Event) => ({
-    botProtection: event.path === '/api/login' ? { redirect: '/auth/login?from=form' } : event.path === '/api/contact',
+    botProtection:
+      event.path === '/api/login'
+        ? { redirect: '/auth/login?from=form' }
+        : event.path === '/api/contact',
   }));
   vi.stubGlobal('getRequestHeader', getRequestHeader);
   vi.stubGlobal('getRequestIP', getRequestIP);
@@ -46,20 +65,25 @@ afterEach(() => {
 });
 
 async function request(path: string, method: string, token?: string, options?: RequestInit) {
-  const { default: middleware } = await import('../../../layers/bot-protection/server/middleware/botProtection');
+  const { default: middleware } =
+    await import('../../../layers/bot-protection/server/middleware/botProtection');
   const app = createApp({ debug: false });
-  app.use(defineEventHandler((event) => {
-    event.context.cloudflare = {};
-  }));
+  app.use(
+    defineEventHandler((event) => {
+      event.context.cloudflare = {};
+    }),
+  );
   app.use(middleware);
-  app.use(defineEventHandler(async (event) => {
-    handlerCalls += 1;
-    if (event.path === '/api/login') {
-      const result = await readValidatedBody(event, (value) => loginSchema.safeParse(value));
-      return result.success ? result.data : { handled: false };
-    }
-    return { handled: true };
-  }));
+  app.use(
+    defineEventHandler(async (event) => {
+      handlerCalls += 1;
+      if (event.path === '/api/login') {
+        const result = await readValidatedBody(event, (value) => loginSchema.safeParse(value));
+        return result.success ? result.data : { handled: false };
+      }
+      return { handled: true };
+    }),
+  );
   const headers = new Headers(options?.headers);
   headers.set('cf-connecting-ip', '192.0.2.10');
   headers.set('host', 'kit.test');
@@ -86,14 +110,25 @@ describe('bot protection', () => {
   it('accepts a native form token without consuming the body needed by the handler', async () => {
     siteverify.mockResolvedValue(Response.json({ success: true, hostname: 'kit.test' }));
     const response = await request('/api/login', 'POST', undefined, {
-      body: new URLSearchParams({ username: 'Alice', password: 'Secret#123', 'bot-protection-token': 'form-token' }),
+      body: new URLSearchParams({
+        username: 'Alice',
+        password: 'Secret#123',
+        'bot-protection-token': 'form-token',
+      }),
     });
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ username: 'alice', password: 'Secret#123' });
-    expect(siteverify).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({
-      body: new URLSearchParams({ secret: 'test-secret', response: 'form-token', remoteip: '192.0.2.10' }),
-    }));
+    expect(siteverify).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        body: new URLSearchParams({
+          secret: 'test-secret',
+          response: 'form-token',
+          remoteip: '192.0.2.10',
+        }),
+      }),
+    );
   });
 
   it('can verify an encoded body on a protected non-POST endpoint', async () => {
@@ -113,9 +148,16 @@ describe('bot protection', () => {
     });
 
     expect(response.status).toBe(302);
-    expect(siteverify).toHaveBeenCalledWith(expect.any(String), expect.objectContaining({
-      body: new URLSearchParams({ secret: 'test-secret', response: 'header-token', remoteip: '192.0.2.10' }),
-    }));
+    expect(siteverify).toHaveBeenCalledWith(
+      expect.any(String),
+      expect.objectContaining({
+        body: new URLSearchParams({
+          secret: 'test-secret',
+          response: 'header-token',
+          remoteip: '192.0.2.10',
+        }),
+      }),
+    );
   });
 
   it('redirects failed native form submissions to the configured page', async () => {
@@ -158,14 +200,25 @@ describe('bot protection', () => {
   });
 
   it('strips the challenge field from a validated registration', () => {
-    const registration = { username: 'alice', name: 'Alice', email: 'alice@example.com', password: 'Secret#123', 'confirm-password': 'Secret#123' };
-    expect(registerUserSchema.parse({ ...registration, 'bot-protection-token': 'form-token' })).toEqual(registration);
+    const registration = {
+      username: 'alice',
+      name: 'Alice',
+      email: 'alice@example.com',
+      password: 'Secret#123',
+      'confirm-password': 'Secret#123',
+    };
+    expect(
+      registerUserSchema.parse({ ...registration, 'bot-protection-token': 'form-token' }),
+    ).toEqual(registration);
   });
 
   it('rejects successful Siteverify responses for the wrong or missing hostname', async () => {
     siteverify.mockResolvedValueOnce(Response.json({ success: true, hostname: 'other.test' }));
     siteverify.mockResolvedValueOnce(Response.json({ success: true }));
-    for (const response of [await request('/api/contact', 'POST', 'valid'), await request('/api/contact', 'POST', 'valid')]) {
+    for (const response of [
+      await request('/api/contact', 'POST', 'valid'),
+      await request('/api/contact', 'POST', 'valid'),
+    ]) {
       expect(response.status).toBe(403);
       expect(parseApiError(await response.json()).details).toEqual({ reason: 'invalid-token' });
     }
@@ -176,10 +229,17 @@ describe('bot protection', () => {
     siteverify.mockResolvedValue(Response.json({ success: true, hostname: 'kit.test' }));
     expect((await request('/api/contact', 'POST', 'valid')).status).toBe(200);
     expect(handlerCalls).toBe(1);
-    expect(siteverify).toHaveBeenCalledWith('https://challenges.cloudflare.com/turnstile/v0/siteverify', expect.objectContaining({
-      method: 'POST',
-      body: new URLSearchParams({ secret: 'test-secret', response: 'valid', remoteip: '192.0.2.10' }),
-    }));
+    expect(siteverify).toHaveBeenCalledWith(
+      'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+      expect.objectContaining({
+        method: 'POST',
+        body: new URLSearchParams({
+          secret: 'test-secret',
+          response: 'valid',
+          remoteip: '192.0.2.10',
+        }),
+      }),
+    );
   });
 
   it('keeps the hostname check outside development even if the test pair flag is set', async () => {
@@ -197,13 +257,21 @@ describe('bot protection', () => {
   });
 
   it('uses a registered custom provider for both manual and automatic verification', async () => {
-    const { registerBotProtectionProvider, verifyBotProtection } = await import('../../../layers/bot-protection/server/utils/botProtection');
+    const { registerBotProtectionProvider, verifyBotProtection } =
+      await import('../../../layers/bot-protection/server/utils/botProtection');
     provider = 'fixture';
-    registerBotProtectionProvider('fixture', ({ token, event }) => token === `allow:${event.method}`);
+    registerBotProtectionProvider(
+      'fixture',
+      ({ token, event }) => token === `allow:${event.method}`,
+    );
     const app = createApp();
     app.use(defineEventHandler(verifyBotProtection));
     const handle = toWebHandler(app);
-    const result = await handle(new Request('https://kit.test/api/other', { headers: { 'x-bot-protection-token': 'allow:GET' } }));
+    const result = await handle(
+      new Request('https://kit.test/api/other', {
+        headers: { 'x-bot-protection-token': 'allow:GET' },
+      }),
+    );
     expect(await result.json()).toEqual({ ok: true });
     expect((await request('/api/contact', 'POST', 'allow:GET')).status).toBe(403);
     expect((await request('/api/contact', 'POST', 'allow:POST')).status).toBe(200);
