@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import type { Target } from "#layers/content/types";
+import type { Target } from '#layers/content/types';
 
 defineProps<{
   icon?: string;

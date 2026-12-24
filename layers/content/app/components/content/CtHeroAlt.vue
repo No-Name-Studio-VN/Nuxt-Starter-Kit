@@ -47,9 +47,9 @@
 </template>
 
 <script setup lang="ts">
-import CtIcon from "#layers/content/app/components/content/CtIcon.vue";
-import { ArrowRightIcon } from "@lucide/vue";
-import type { Target } from "#layers/content/types";
+import CtIcon from '#layers/content/app/components/content/CtIcon.vue';
+import { ArrowRightIcon } from '@lucide/vue';
+import type { Target } from '#layers/content/types';
 
 defineProps<{
   announcement?: {
@@ -63,12 +63,12 @@ defineProps<{
       name: string;
       leftIcon?: string;
       rightIcon?: string;
-      variant?: "default" | "link" | "destructive" | "outline" | "secondary" | "ghost";
+      variant?: 'default' | 'link' | 'destructive' | 'outline' | 'secondary' | 'ghost';
       to: string;
       target?: Target;
     },
   ];
-  mobileRight?: "top" | "bottom";
+  mobileRight?: 'top' | 'bottom';
 }>();
 defineSlots();
 </script>

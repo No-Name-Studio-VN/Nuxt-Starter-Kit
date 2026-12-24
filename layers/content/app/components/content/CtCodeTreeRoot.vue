@@ -1,13 +1,13 @@
 <template>
-  <ul class="flex flex-col gap-1 py-1" :class="[level > 0 && 'mx-3.5 border-l px-2']">
+  <SidebarTreeList :level="level">
     <template v-for="link in tree" :key="link.path">
       <CtCodeTreeItem :id :default-value :relaxed :tree="link" :level="level" />
     </template>
-  </ul>
+  </SidebarTreeList>
 </template>
 
 <script setup lang="ts">
-import type { FileTreeItem } from "#layers/content/types";
+import type { FileTreeItem } from '#layers/content/types';
 
 withDefaults(
   defineProps<{

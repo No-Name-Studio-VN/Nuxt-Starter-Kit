@@ -50,9 +50,9 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDownIcon } from "@lucide/vue";
-import type { FileTreeItem } from "#layers/content/types";
-import CtIcon from "./CtIcon.vue";
+import { ChevronDownIcon } from '@lucide/vue';
+import type { FileTreeItem } from '#layers/content/types';
+import CtIcon from './CtIcon.vue';
 
 defineProps<{
   showArrow: boolean;

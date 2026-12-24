@@ -6,7 +6,7 @@
 const {
   inStack = false,
   command,
-  sync = "_pm",
+  sync = '_pm',
   noSync,
 } = defineProps<{
   inStack?: boolean;
@@ -16,13 +16,13 @@ const {
 }>();
 
 const md = `
-::ct-code-group{${inStack ? "in-stack" : ""} ${noSync ? "" : `sync="${sync}"`}}
+::ct-code-group{${inStack ? 'in-stack' : ''} ${noSync ? '' : `sync="${sync}"`}}
 ${usePm()
   .packageManagers.value.map((pm) => {
     const code = `${pm.x}${command}`;
-    return `\`\`\`bash [${pm.name}]\n${code}\n\`\`\`\n`;
+    return `\`\`\`bash [${pm.name}] icon=brand:${pm.name}\n${code}\n\`\`\`\n`;
   })
-  .join("\n")}
+  .join('\n')}
 ::
 `;
 </script>

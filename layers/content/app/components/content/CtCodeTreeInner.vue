@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import type { FileTreeItem } from "#layers/content/types";
+import type { FileTreeItem } from '#layers/content/types';
 
 const props = defineProps<{
   tree: FileTreeItem[];

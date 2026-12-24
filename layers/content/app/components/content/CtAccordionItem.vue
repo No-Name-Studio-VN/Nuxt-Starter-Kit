@@ -12,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { useId } from "reka-ui";
+import { useId } from 'reka-ui';
 
 defineProps<{
   value?: string;

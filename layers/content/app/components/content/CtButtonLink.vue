@@ -9,13 +9,13 @@
 </template>
 
 <script setup lang="ts">
-import type { Target } from "#layers/content/types";
-import type { ButtonVariants } from "~/components/ui/button";
-import CtIcon from "./CtIcon.vue";
+import type { Target } from '#layers/content/types';
+import type { ButtonVariants } from '~/components/ui/button';
+import CtIcon from './CtIcon.vue';
 
 defineProps<{
-  variant?: ButtonVariants["variant"];
-  size?: ButtonVariants["size"];
+  variant?: ButtonVariants['variant'];
+  size?: ButtonVariants['size'];
   leftIcon?: string;
   rightIcon?: string;
   to?: string;

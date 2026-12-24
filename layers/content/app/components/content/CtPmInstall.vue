@@ -27,7 +27,7 @@ ${usePm()
     const code = props.name
       ? `${pm.command}${pm.install}${props.saveDev ? pm.saveDev : ''}${props.name}`
       : `${pm.command}${pm.installEmpty}`;
-    return `\`\`\`bash [${pm.name}]\n${code}\n\`\`\`\n`;
+    return `\`\`\`bash [${pm.name}] icon=brand:${pm.name}\n${code}\n\`\`\`\n`;
   })
   .join('\n')}
 ::

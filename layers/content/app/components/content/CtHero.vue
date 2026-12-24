@@ -44,9 +44,9 @@
 </template>
 
 <script setup lang="ts">
-import { ArrowRightIcon } from "@lucide/vue";
-import type { Target } from "#layers/content/types";
-import CtIcon from "./CtIcon.vue";
+import { ArrowRightIcon } from '@lucide/vue';
+import type { Target } from '#layers/content/types';
+import CtIcon from './CtIcon.vue';
 
 defineProps<{
   announcement?: {
@@ -59,7 +59,7 @@ defineProps<{
     name: string;
     leftIcon?: string;
     rightIcon?: string;
-    variant?: "default" | "link" | "destructive" | "outline" | "secondary" | "ghost";
+    variant?: 'default' | 'link' | 'destructive' | 'outline' | 'secondary' | 'ghost';
     to: string;
     target?: Target;
   }[];

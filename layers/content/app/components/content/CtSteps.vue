@@ -13,11 +13,11 @@ const { level = 3 } = defineProps<{
 }>();
 
 const levelClass = {
-  1: "[&>h1]:step",
-  2: "[&>h2]:step",
-  3: "[&>h3]:step",
-  4: "[&>h4]:step",
-  5: "[&>h5]:step",
-  6: "[&>h6]:step",
+  1: '[&>h1]:step',
+  2: '[&>h2]:step',
+  3: '[&>h3]:step',
+  4: '[&>h4]:step',
+  5: '[&>h5]:step',
+  6: '[&>h6]:step',
 };
 </script>
