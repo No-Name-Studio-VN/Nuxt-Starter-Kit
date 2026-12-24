@@ -6,11 +6,13 @@ import { render } from '../render/render';
 import { planTransition } from '../transition/plan';
 import { runTransition, type SafetyOptions, type TransitionReport } from '../transition/run';
 
-export async function runModuleChange(opts: SafetyOptions & {
-  add: string[];
-  remove: string[];
-  kit: KitSnapshot;
-}): Promise<TransitionReport> {
+export async function runModuleChange(
+  opts: SafetyOptions & {
+    add: string[];
+    remove: string[];
+    kit: KitSnapshot;
+  },
+): Promise<TransitionReport> {
   const state = await readState(opts.projectRoot);
   const unresolved = await unresolvedConflicts(opts.projectRoot, state);
   if (unresolved.length > 0) {
@@ -58,5 +60,15 @@ export async function runModuleChange(opts: SafetyOptions & {
   const base = await render(opts.kit, state.modules, state.identity);
   const target = await render(opts.kit, modules, state.identity);
   const plan = await planTransition(opts.projectRoot, base, target);
-  return runTransition(opts, opts.remove.length ? 'remove' : 'add', opts.kit, opts.kit, base, target, plan, state, { ...state, modules });
+  return runTransition(
+    opts,
+    opts.remove.length ? 'remove' : 'add',
+    opts.kit,
+    opts.kit,
+    base,
+    target,
+    plan,
+    state,
+    { ...state, modules },
+  );
 }

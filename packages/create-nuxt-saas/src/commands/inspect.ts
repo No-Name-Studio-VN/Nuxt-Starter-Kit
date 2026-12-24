@@ -112,16 +112,22 @@ export async function runInspect(opts: {
     }
   }
 
-  const edited = new Set(files.filter(({ status }) => status === 'edited' || status === 'deleted').map(({ path }) => path));
+  const edited = new Set(
+    files
+      .filter(({ status }) => status === 'edited' || status === 'deleted')
+      .map(({ path }) => path),
+  );
   const unresolvedPaths = new Set(unresolved);
   const declined = new Set(state.declined);
-  const missing = collectNotes(config.changes, kit.modules, state.modules).flatMap((note): JsonNoteReport[] => {
-    if (declined.has(note.id)) return [];
-    const affected = note.files.filter((path) => edited.has(path));
-    if (!affected.length) return [];
-    const outcome = affected.some((path) => unresolvedPaths.has(path)) ? 'conflict' : 'kept';
-    return [{ ...note, affected, outcome }];
-  });
+  const missing = collectNotes(config.changes, kit.modules, state.modules).flatMap(
+    (note): JsonNoteReport[] => {
+      if (declined.has(note.id)) return [];
+      const affected = note.files.filter((path) => edited.has(path));
+      if (!affected.length) return [];
+      const outcome = affected.some((path) => unresolvedPaths.has(path)) ? 'conflict' : 'kept';
+      return [{ ...note, affected, outcome }];
+    },
+  );
   const count = (status: InspectStatus) => files.filter((file) => file.status === status).length;
   const scored = files.filter(
     (file) => file.status !== 'added' && file.status !== 'protected' && !file.expected,

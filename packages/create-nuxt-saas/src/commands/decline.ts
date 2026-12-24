@@ -13,8 +13,12 @@ export async function declineCommand(args: ParsedArgs<typeof declineArgs>): Prom
   if (!ids.length) throw new CliError('Provide at least one change note id.');
   const state = await readState(projectRoot);
   const declined = updateDeclined(state.declined, ids, args.revert);
-  if (declined.join(',') !== state.declined.join(',')) await writeState(projectRoot, { ...state, declined });
+  if (declined.join(',') !== state.declined.join(','))
+    await writeState(projectRoot, { ...state, declined });
   if (args.json) printJson({ schema: JSON_SCHEMA, declined });
-  else console.log(declined.length ? `Declined changes: ${declined.join(', ')}` : 'No declined changes.');
+  else
+    console.log(
+      declined.length ? `Declined changes: ${declined.join(', ')}` : 'No declined changes.',
+    );
   return 0;
 }

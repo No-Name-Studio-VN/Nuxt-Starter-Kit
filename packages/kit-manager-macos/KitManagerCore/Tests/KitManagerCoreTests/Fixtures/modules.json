@@ -196,15 +196,10 @@
       "requiresOneOf": [],
       "requires": ["server-core"],
       "internal": false,
-      "dependencies": [
-        "@nuxtjs/turnstile"
-      ],
+      "dependencies": ["@nuxtjs/turnstile"],
       "devDependencies": [],
       "scripts": [],
-      "env": [
-        "NUXT_TURNSTILE_SITE_KEY",
-        "NUXT_TURNSTILE_SECRET_KEY"
-      ],
+      "env": ["NUXT_TURNSTILE_SITE_KEY", "NUXT_TURNSTILE_SECRET_KEY"],
       "bindings": [],
       "rootFiles": [],
       "changes": [
@@ -327,7 +322,13 @@
       "requiresOneOf": [],
       "requires": ["server-core"],
       "internal": false,
-      "dependencies": ["@libsql/client", "@nuxthub/core", "better-sqlite3", "drizzle-orm", "drizzle-zod"],
+      "dependencies": [
+        "@libsql/client",
+        "@nuxthub/core",
+        "better-sqlite3",
+        "drizzle-orm",
+        "drizzle-zod"
+      ],
       "devDependencies": ["@types/better-sqlite3", "drizzle-kit"],
       "scripts": ["db:generate", "deploy:db"],
       "env": [],

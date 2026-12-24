@@ -21,18 +21,24 @@ export function printUnsaved(unsaved: JsonUnsaved, force: boolean, backup: boole
   const { total, risky, touched, untouched } = unsaved;
   const affected = `${risky.length} unsaved ${risky.length === 1 ? 'file' : 'files'} can't be updated cleanly.`;
   if (force && risky.length) {
-    console.log(`${color('yellow', '!')} ${affected} ${backup ? 'Taking a backup first (--no-backup to skip).' : 'Continuing without a backup.'}`);
+    console.log(
+      `${color('yellow', '!')} ${affected} ${backup ? 'Taking a backup first (--no-backup to skip).' : 'Continuing without a backup.'}`,
+    );
     return;
   }
   const summary = `You have unsaved changes in ${total} ${total === 1 ? 'file' : 'files'}.`;
   if (risky.length === 0) {
-    console.log(`${color('green', '✓')} ${summary} None of them are at risk${touched.length ? ` (${touched.length} update cleanly)` : ''}.`);
+    console.log(
+      `${color('green', '✓')} ${summary} None of them are at risk${touched.length ? ` (${touched.length} update cleanly)` : ''}.`,
+    );
     return;
   }
   const conflicts = risky.filter(({ kind }) => kind === 'conflict').length;
   console.log(`${color('yellow', '▲')} ${summary}`);
   console.log(`    ${risky.length} can't be updated cleanly  risky`);
-  console.log(`       ${conflicts} conflict with the kit · ${risky.length - conflicts} will keep your version`);
+  console.log(
+    `       ${conflicts} conflict with the kit · ${risky.length - conflicts} will keep your version`,
+  );
   console.log(`    ${touched.length} will be updated cleanly  safe`);
   console.log(`    ${untouched} won't be touched  safe`);
   console.log('  Files at risk');
@@ -61,16 +67,27 @@ export function printTransitionReport(report: TransitionReport, check: boolean):
   if (check) console.log('Preview — nothing was written.');
   if (check && !report.preview && report.unsaved?.total) printUnsaved(report.unsaved, false, false);
   if (report.backup) console.log(`${color('green', '✓')} Backup saved  ${report.backup.ref}`);
-  if (report.applied) console.log(color('green', '✓') + ' ' + (report.upToDate === undefined ? 'Module change applied' : 'Upgrade applied'));
+  if (report.applied)
+    console.log(
+      color('green', '✓') +
+        ' ' +
+        (report.upToDate === undefined ? 'Module change applied' : 'Upgrade applied'),
+    );
   if (!report.changes.length) console.log('Already up to date.');
   else {
     const { automatic, conflicts, kept, created } = reportGroups(report);
     console.log(`  ${color('green', '✓ Applied automatically')}   ${fileCount(automatic)}`);
-    console.log(`  ${color('yellow', '⚠ Needs your decision')}      ${fileCount(conflicts.length)}`);
-    console.log(`  ${color('magenta', '↷ Kept your version')}        ${fileCount(kept.length)}${kept.length ? '  you may be missing kit changes' : ''}`);
+    console.log(
+      `  ${color('yellow', '⚠ Needs your decision')}      ${fileCount(conflicts.length)}`,
+    );
+    console.log(
+      `  ${color('magenta', '↷ Kept your version')}        ${fileCount(kept.length)}${kept.length ? '  you may be missing kit changes' : ''}`,
+    );
     console.log(`  ${color('cyan', '+ New files')}                ${created}`);
     if (kept.length) {
-      console.log("  ↷ Kept your version — you'd changed these, the kit changed them too, yours won");
+      console.log(
+        "  ↷ Kept your version — you'd changed these, the kit changed them too, yours won",
+      );
       printPaths(kept);
     }
     if (check && conflicts.length) {
@@ -81,11 +98,18 @@ export function printTransitionReport(report: TransitionReport, check: boolean):
   for (const note of missingNotes(report.notes, report.changes, false)) console.log(`  ${note}`);
   if (report.suggestions.length) {
     console.log('  Suggestions');
-    printPaths(report.suggestions.map(({ path, action, reason }) => `${path} — ${suggestionLabel(action)}. ${reason}`));
+    printPaths(
+      report.suggestions.map(
+        ({ path, action, reason }) => `${path} — ${suggestionLabel(action)}. ${reason}`,
+      ),
+    );
   }
   if (report.report) console.log(`  Report   ${report.report}`);
   if (report.applied && report.conflicts.length) {
-    const next = report.conflicts.length === 1 ? 'go through the decision' : `go through the ${report.conflicts.length} decisions`;
+    const next =
+      report.conflicts.length === 1
+        ? 'go through the decision'
+        : `go through the ${report.conflicts.length} decisions`;
     console.log(`  Next     nuxt-saas resolve   ${next}`);
   }
   if (report.backup) console.log('  Undo     nuxt-saas undo');
@@ -146,7 +170,8 @@ export function printInspect(report: InspectReport): void {
   }
   if (report.features.missing.length) {
     console.log('You may be missing:');
-    for (const note of report.features.missing) console.log(`  ${note.title} (${note.module}): ${note.affected.join(', ')}`);
+    for (const note of report.features.missing)
+      console.log(`  ${note.title} (${note.module}): ${note.affected.join(', ')}`);
   }
   if (report.features.declined.length) {
     console.log(`Declined changes: ${report.features.declined.join(', ')}`);
@@ -182,15 +207,19 @@ function describeLineChanges({ added, removed }: LineChanges): string {
 
 export function printResolveView({ decision, index, total, counts }: ResolveView): void {
   console.log(`\n[${index}/${total}] ${decision.path}   ${color('yellow', decision.kind)}`);
-  for (const { title, module, kind } of decision.notes) console.log(`  Kit change   ${title}  ${module} · ${kind}`);
+  for (const { title, module, kind } of decision.notes)
+    console.log(`  Kit change   ${title}  ${module} · ${kind}`);
   if (counts) {
     console.log(`  You          ${describeLineChanges(counts.yours)}`);
     console.log(`  Kit          ${describeLineChanges(counts.kit)}`);
   }
   if (decision.suggestion) {
     const { action, reason } = decision.suggestion;
-    const suggestion = action === 'take-kit' && decision.notes.some((note) => note.kind === 'security' && reason.includes(note.title))
-      ? 'Take the kit version, then re-apply your edits' : suggestionLabel(action);
+    const suggestion =
+      action === 'take-kit' &&
+      decision.notes.some((note) => note.kind === 'security' && reason.includes(note.title))
+        ? 'Take the kit version, then re-apply your edits'
+        : suggestionLabel(action);
     console.log(`\n  ${color('cyan', 'Suggestion')}   ${suggestion}. ${reason}`);
   }
 }

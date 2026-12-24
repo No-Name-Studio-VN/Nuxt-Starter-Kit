@@ -13,7 +13,9 @@ export async function undoCommand(args: UndoOptions): Promise<number> {
     const backups = await listBackups(projectRoot);
     if (args.json) printJson({ schema: JSON_SCHEMA, backups });
     else if (!backups.length) console.log('No backups found for this project.');
-    else for (const backup of backups) console.log(`${backup.name}  ${backup.status}  expires ${backup.expiresAt}`);
+    else
+      for (const backup of backups)
+        console.log(`${backup.name}  ${backup.status}  expires ${backup.expiresAt}`);
     return 0;
   }
   let { report, restore } = await checkUndo(projectRoot, args.backup);
@@ -27,7 +29,8 @@ export async function undoCommand(args: UndoOptions): Promise<number> {
     return 0;
   }
   if (!args.yes) {
-    if (!isInteractive(args.json)) throw new CliError('Use --yes to restore a backup without a prompt, or --check to preview.');
+    if (!isInteractive(args.json))
+      throw new CliError('Use --yes to restore a backup without a prompt, or --check to preview.');
     const backup = report.backup;
     if (!backup) throw new CliError('No backup was found for this project.');
     const choice = await promptUndo(projectRoot, backup, restore.paths);

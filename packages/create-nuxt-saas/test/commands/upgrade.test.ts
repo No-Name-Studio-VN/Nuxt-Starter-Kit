@@ -75,10 +75,11 @@ async function undo(...args: string[]): Promise<{ code: number; report: unknown 
   }
 }
 
-
 async function projectFiles(root: string, includeState = false): Promise<Map<string, Buffer>> {
   const paths = (await listFiles(root)).filter(
-    (path) => !path.startsWith('.git/') && (includeState || (path !== STATE_FILE && !path.startsWith('.nuxt-saas/'))),
+    (path) =>
+      !path.startsWith('.git/') &&
+      (includeState || (path !== STATE_FILE && !path.startsWith('.nuxt-saas/'))),
   );
   const files = new Map<string, Buffer>();
   for (const path of paths) files.set(path, await readFile(join(root, path)));
@@ -155,7 +156,9 @@ describe('runUpgrade', () => {
 
     const report = await upgrade();
 
-    expect(report).toMatchObject({ unsaved: { total: 1, risky: [], touched: [homePath], untouched: 0 } });
+    expect(report).toMatchObject({
+      unsaved: { total: 1, risky: [], touched: [homePath], untouched: 0 },
+    });
     expect(report.changes).toContainEqual(
       expect.objectContaining({ path: homePath, kind: 'merge' }),
     );
@@ -172,14 +175,32 @@ describe('runUpgrade', () => {
 
     const report = await upgrade(false, true);
 
-    expect(report).toMatchObject({ conflicts: [homePath], applied: true, upToDate: false, backup: { status: 'complete' } });
-    const saved: unknown = JSON.parse(await readFile(join(projectRoot, '.nuxt-saas/upgrade-report.json'), 'utf8'));
-    expect(saved).toMatchObject({
-      schema: 1, command: 'upgrade', from: fixture.v1, to: fixture.v2, fromVersion: '3.0.0', toVersion: '3.1.0',
-      conflicts: [homePath], report: '.nuxt-saas/upgrade-report.md', resolutions: [],
+    expect(report).toMatchObject({
+      conflicts: [homePath],
+      applied: true,
+      upToDate: false,
+      backup: { status: 'complete' },
     });
-    expect(await readFile(join(projectRoot, '.nuxt-saas/kit-versions', homePath), 'utf8')).toContain('Home v2');
-    expect(await readFile(join(projectRoot, '.nuxt-saas/upgrade-report.md'), 'utf8')).toContain('Needs your decision');
+    const saved: unknown = JSON.parse(
+      await readFile(join(projectRoot, '.nuxt-saas/upgrade-report.json'), 'utf8'),
+    );
+    expect(saved).toMatchObject({
+      schema: 1,
+      command: 'upgrade',
+      from: fixture.v1,
+      to: fixture.v2,
+      fromVersion: '3.0.0',
+      toVersion: '3.1.0',
+      conflicts: [homePath],
+      report: '.nuxt-saas/upgrade-report.md',
+      resolutions: [],
+    });
+    expect(
+      await readFile(join(projectRoot, '.nuxt-saas/kit-versions', homePath), 'utf8'),
+    ).toContain('Home v2');
+    expect(await readFile(join(projectRoot, '.nuxt-saas/upgrade-report.md'), 'utf8')).toContain(
+      'Needs your decision',
+    );
     expect(await git('status', '--porcelain')).not.toContain('.nuxt-saas/');
     expect(report.changes).toContainEqual(
       expect.objectContaining({ path: homePath, kind: 'conflict' }),
@@ -322,7 +343,10 @@ describe('runUpgrade', () => {
   it('applies a dirty but safe tree without --force', async () => {
     await init();
     await writeTextFile(join(projectRoot, 'user.txt'), 'dirty\n');
-    expect(await upgrade()).toMatchObject({ applied: true, unsaved: { total: 1, risky: [], touched: [], untouched: 1 } });
+    expect(await upgrade()).toMatchObject({
+      applied: true,
+      unsaved: { total: 1, risky: [], touched: [], untouched: 1 },
+    });
     expect(await readFile(join(projectRoot, 'user.txt'), 'utf8')).toBe('dirty\n');
   });
 
@@ -335,12 +359,17 @@ describe('runUpgrade', () => {
   });
 
   it.each(['continue', 'preview', 'cancel'] satisfies ('continue' | 'preview' | 'cancel')[])(
-    'honors an injected %s choice for risky work', async (choice) => {
+    'honors an injected %s choice for risky work',
+    async (choice) => {
       await init();
       await edit(homePath, 'Home v1', 'User home');
       const before = await projectFiles(projectRoot, true);
       const report = await runUpgrade({
-        projectRoot, from: v1, to: v2, check: false, force: false,
+        projectRoot,
+        from: v1,
+        to: v2,
+        check: false,
+        force: false,
         ...{ confirmRisk: async () => choice },
       });
       expect(report.applied).toBe(choice === 'continue');
@@ -357,7 +386,11 @@ describe('runUpgrade', () => {
     await expectRefused(() => upgrade(false, false, v2, v1, false), '--force');
     await expectRefused(() => upgrade(false, true), '--no-backup');
     expect(await upgrade(true)).toMatchObject({ applied: false, unsaved: null, backup: null });
-    expect(await upgrade(false, true, v2, v1, false)).toMatchObject({ applied: true, unsaved: null, backup: null });
+    expect(await upgrade(false, true, v2, v1, false)).toMatchObject({
+      applied: true,
+      unsaved: null,
+      backup: null,
+    });
   });
 
   it('restores an unborn project and leaves HEAD unborn', async () => {
@@ -389,39 +422,58 @@ describe('runUpgrade', () => {
     const index = await git('write-tree');
     const status = await git('status', '--porcelain=v1', '-z');
     expect(await upgrade(false, true)).toMatchObject({ backup: { status: 'complete' } });
-    expect(await readFile(join(projectRoot, 'public/logo.png'))).not.toEqual(before.get('public/logo.png'));
+    expect(await readFile(join(projectRoot, 'public/logo.png'))).not.toEqual(
+      before.get('public/logo.png'),
+    );
     expect(await pathExists(join(projectRoot, 'obsolete.txt'))).toBe(false);
-    expect(await undo('--check')).toMatchObject({ code: 0, report: { restorable: true, restored: false, blocked: null } });
-    expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true, backup: { status: 'restored' } } });
+    expect(await undo('--check')).toMatchObject({
+      code: 0,
+      report: { restorable: true, restored: false, blocked: null },
+    });
+    expect(await undo('--yes')).toMatchObject({
+      code: 0,
+      report: { restored: true, backup: { status: 'restored' } },
+    });
     expect(await projectFiles(projectRoot, true)).toEqual(before);
     expect(await git('write-tree')).toBe(index);
     expect(await git('status', '--porcelain=v1', '-z')).toBe(status);
-    expect(await undo('--check')).toMatchObject({ code: 0, report: { blocked: { reason: 'no-backup' } } });
+    expect(await undo('--check')).toMatchObject({
+      code: 0,
+      report: { blocked: { reason: 'no-backup' } },
+    });
     expect(await undo('--yes')).toMatchObject({ code: 1, report: { error: { kind: 'expected' } } });
-    expect(await undo('--list')).toMatchObject({ code: 0, report: { backups: [{ status: 'restored' }] } });
+    expect(await undo('--list')).toMatchObject({
+      code: 0,
+      report: { backups: [{ status: 'restored' }] },
+    });
   });
 
-  it.skipIf(process.platform === 'win32')('restores full file modes and blocks intervening chmods', async () => {
-    await init();
-    const home = join(projectRoot, homePath);
-    const obsolete = join(projectRoot, 'obsolete.txt');
-    await chmod(home, 0o640);
-    await chmod(obsolete, 0o751);
-    expect(await upgrade(false, true)).toMatchObject({ backup: { status: 'complete' } });
-    const upgradedMode = (await lstat(home)).mode & 0o7777;
-    await chmod(home, upgradedMode ^ 0o002);
-    expect(await undo('--check')).toMatchObject({ report: { blocked: { reason: 'changes', paths: [homePath] } } });
-    await chmod(home, upgradedMode);
+  it.skipIf(process.platform === 'win32')(
+    'restores full file modes and blocks intervening chmods',
+    async () => {
+      await init();
+      const home = join(projectRoot, homePath);
+      const obsolete = join(projectRoot, 'obsolete.txt');
+      await chmod(home, 0o640);
+      await chmod(obsolete, 0o751);
+      expect(await upgrade(false, true)).toMatchObject({ backup: { status: 'complete' } });
+      const upgradedMode = (await lstat(home)).mode & 0o7777;
+      await chmod(home, upgradedMode ^ 0o002);
+      expect(await undo('--check')).toMatchObject({
+        report: { blocked: { reason: 'changes', paths: [homePath] } },
+      });
+      await chmod(home, upgradedMode);
 
-    const umask = process.umask(0o077);
-    try {
-      expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
-    } finally {
-      process.umask(umask);
-    }
-    expect((await lstat(home)).mode & 0o7777).toBe(0o640);
-    expect((await lstat(obsolete)).mode & 0o7777).toBe(0o751);
-  });
+      const umask = process.umask(0o077);
+      try {
+        expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
+      } finally {
+        process.umask(umask);
+      }
+      expect((await lstat(home)).mode & 0o7777).toBe(0o640);
+      expect((await lstat(obsolete)).mode & 0o7777).toBe(0o751);
+    },
+  );
 
   it('only touches the project in a containing repository', async () => {
     await init(['beta'], false);
@@ -431,7 +483,9 @@ describe('runUpgrade', () => {
     await git('add', '--', '.', '../outside.txt');
     await git('commit', '-m', 'initial');
     await edit(homePath, 'Home v1', 'User home');
-    expect(await upgrade(true)).toMatchObject({ unsaved: { total: 1, risky: [{ path: homePath, kind: 'conflict' }] } });
+    expect(await upgrade(true)).toMatchObject({
+      unsaved: { total: 1, risky: [{ path: homePath, kind: 'conflict' }] },
+    });
     await upgrade(false, true);
     await writeTextFile(outside, 'staged since upgrade');
     await git('add', '--', '../outside.txt');
@@ -455,9 +509,17 @@ describe('runUpgrade', () => {
     await writeTextFile(join(projectRoot, homePath), 'staged only');
     await git('add', '--', homePath);
     await writeFile(join(projectRoot, homePath), after);
-    expect(await undo('--check')).toMatchObject({ code: 0, report: { restorable: false, blocked: { reason: 'changes', paths: [homePath, 'new-work.txt', 'obsolete.txt'] } } });
+    expect(await undo('--check')).toMatchObject({
+      code: 0,
+      report: {
+        restorable: false,
+        blocked: { reason: 'changes', paths: [homePath, 'new-work.txt', 'obsolete.txt'] },
+      },
+    });
     expect(await undo('--yes')).toMatchObject({ code: 1 });
-    expect(await readFile(join(projectRoot, 'obsolete.txt'), 'utf8')).toBe('recreated ignored file');
+    expect(await readFile(join(projectRoot, 'obsolete.txt'), 'utf8')).toBe(
+      'recreated ignored file',
+    );
   });
 
   it('allows a branch change at the same HEAD but blocks undo after a commit', async () => {
@@ -466,7 +528,10 @@ describe('runUpgrade', () => {
     await git('switch', '-c', 'upgrade-branch');
     expect(await undo('--check')).toMatchObject({ code: 0, report: { restorable: true } });
     await git('commit', '--allow-empty', '-m', 'commit after upgrade');
-    expect(await undo('--check')).toMatchObject({ code: 0, report: { blocked: { reason: 'moved-head', paths: [] } } });
+    expect(await undo('--check')).toMatchObject({
+      code: 0,
+      report: { blocked: { reason: 'moved-head', paths: [] } },
+    });
   });
 
   it('explains an interrupted before-only backup without suggesting a destructive checkout', async () => {
@@ -477,7 +542,11 @@ describe('runUpgrade', () => {
     await git('update-ref', backup.ref, `${head}^`, head);
     const { code, report } = await undo('--check', '--backup', backup.name);
     expect(code).toBe(0);
-    expect(report).toMatchObject({ backup: { status: 'pending' }, blocked: { reason: 'pending', paths: [] }, restorable: false });
+    expect(report).toMatchObject({
+      backup: { status: 'pending' },
+      blocked: { reason: 'pending', paths: [] },
+      restorable: false,
+    });
     expect(JSON.stringify(report)).toContain(backup.ref);
     expect(JSON.stringify(report)).not.toContain('checkout');
   });
@@ -489,11 +558,18 @@ describe('runUpgrade', () => {
       vi.setSystemTime(new Date('2026-11-21T09:12:42Z'));
       await upgrade();
       await upgrade(false, false, v1, v2);
-      expect(await undo('--list')).toMatchObject({ code: 0, report: { backups: [
-        { name: '2026-11-21T091242Z-2' }, { name: '2026-11-21T091242Z' },
-      ] } });
+      expect(await undo('--list')).toMatchObject({
+        code: 0,
+        report: { backups: [{ name: '2026-11-21T091242Z-2' }, { name: '2026-11-21T091242Z' }] },
+      });
       expect(await undo('--check', '--backup', '2026-11-21T091242Z')).toMatchObject({
-        code: 0, report: { backup: { name: '2026-11-21T091242Z' }, restorable: true, blocked: null, files: 0 },
+        code: 0,
+        report: {
+          backup: { name: '2026-11-21T091242Z' },
+          restorable: true,
+          blocked: null,
+          files: 0,
+        },
       });
     } finally {
       vi.useRealTimers();
@@ -510,8 +586,13 @@ describe('runUpgrade', () => {
       await upgrade();
       vi.setSystemTime(new Date('2020-01-16T00:00:00Z'));
       await upgrade(false, false, v1, v2);
-      expect(await undo('--list')).toMatchObject({ code: 0, report: { backups: [expect.objectContaining({ name: '2020-01-16T000000Z' })] } });
-      expect(await git('for-each-ref', '--format=%(refname)', 'refs/nuxt-saas')).toBe('refs/nuxt-saas/backups/2020-01-16T000000Z');
+      expect(await undo('--list')).toMatchObject({
+        code: 0,
+        report: { backups: [expect.objectContaining({ name: '2020-01-16T000000Z' })] },
+      });
+      expect(await git('for-each-ref', '--format=%(refname)', 'refs/nuxt-saas')).toBe(
+        'refs/nuxt-saas/backups/2020-01-16T000000Z',
+      );
     } finally {
       vi.useRealTimers();
     }
@@ -523,7 +604,11 @@ describe('runUpgrade', () => {
     await edit('obsolete.txt', 'Removed in v2', 'my work');
     const blocker = join(projectRoot, 'app/pages/new.vue');
     const options = {
-      projectRoot, from: v1, to: v2, check: false, force: false,
+      projectRoot,
+      from: v1,
+      to: v2,
+      check: false,
+      force: false,
       confirmRisk: async (): Promise<'continue'> => {
         await mkdir(blocker);
         return 'continue';
@@ -531,31 +616,44 @@ describe('runUpgrade', () => {
     };
     await expect(runUpgrade(options)).rejects.toThrow('nuxt-saas undo');
     expect(await readFile(join(projectRoot, homePath))).not.toEqual(before);
-    expect(await undo('--check')).toMatchObject({ code: 0, report: { restorable: true, backup: { status: 'failed' } } });
+    expect(await undo('--check')).toMatchObject({
+      code: 0,
+      report: { restorable: true, backup: { status: 'failed' } },
+    });
     expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
     expect(await readFile(join(projectRoot, homePath))).toEqual(before);
   });
 
-  it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)('resumes a partial undo without discarding already-restored files', async () => {
-    await init();
-    await edit(homePath, 'Fixture footer', 'My unsaved work');
-    const before = await projectFiles(projectRoot, true);
-    await upgrade();
-    const blockedDirectory = join(projectRoot, 'public');
-    await chmod(blockedDirectory, 0o555);
-    try {
-      expect(await undo('--yes')).toMatchObject({ code: 2 });
-      expect(await readFile(join(projectRoot, homePath))).toEqual(before.get(homePath));
-      expect(await pathExists(join(projectRoot, 'app/pages/new.vue'))).toBe(false);
-      expect(await readFile(join(projectRoot, 'obsolete.txt'))).toEqual(before.get('obsolete.txt'));
-      expect(await readFile(join(projectRoot, 'public/logo.png'))).not.toEqual(before.get('public/logo.png'));
-    } finally {
-      await chmod(blockedDirectory, 0o755);
-    }
-    expect(await undo('--check')).toMatchObject({ code: 0, report: { restorable: true, blocked: null } });
-    expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
-    expect(await projectFiles(projectRoot, true)).toEqual(before);
-  });
+  it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
+    'resumes a partial undo without discarding already-restored files',
+    async () => {
+      await init();
+      await edit(homePath, 'Fixture footer', 'My unsaved work');
+      const before = await projectFiles(projectRoot, true);
+      await upgrade();
+      const blockedDirectory = join(projectRoot, 'public');
+      await chmod(blockedDirectory, 0o555);
+      try {
+        expect(await undo('--yes')).toMatchObject({ code: 2 });
+        expect(await readFile(join(projectRoot, homePath))).toEqual(before.get(homePath));
+        expect(await pathExists(join(projectRoot, 'app/pages/new.vue'))).toBe(false);
+        expect(await readFile(join(projectRoot, 'obsolete.txt'))).toEqual(
+          before.get('obsolete.txt'),
+        );
+        expect(await readFile(join(projectRoot, 'public/logo.png'))).not.toEqual(
+          before.get('public/logo.png'),
+        );
+      } finally {
+        await chmod(blockedDirectory, 0o755);
+      }
+      expect(await undo('--check')).toMatchObject({
+        code: 0,
+        report: { restorable: true, blocked: null },
+      });
+      expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
+      expect(await projectFiles(projectRoot, true)).toEqual(before);
+    },
+  );
 
   it('keeps the completed upgrade successful if pruning cannot delete an expired ref', async () => {
     await init();
@@ -566,35 +664,57 @@ describe('runUpgrade', () => {
       if (!backup) throw new Error('Expected a backup');
       await writeFile(join(projectRoot, '.git', `${backup.ref}.lock`), '');
       vi.setSystemTime(new Date('2020-01-16T00:00:00Z'));
-      expect(await upgrade(false, false, v1, v2)).toMatchObject({ applied: true, backup: { status: 'complete' } });
+      expect(await upgrade(false, false, v1, v2)).toMatchObject({
+        applied: true,
+        backup: { status: 'complete' },
+      });
       expect((await readState(projectRoot)).commit).toBe(fixture.v1);
-      expect(await undo('--list')).toMatchObject({ report: { backups: [{ status: 'complete' }, { name: backup.name }] } });
+      expect(await undo('--list')).toMatchObject({
+        report: { backups: [{ status: 'complete' }, { name: backup.name }] },
+      });
     } finally {
       vi.useRealTimers();
     }
   });
 
-  it.skipIf(process.platform === 'win32' || process.getuid?.() === 0).each([false, true])('keeps the JSON backup and exit code when saving a report fails (conflict: %s)', async (conflict) => {
-    await init();
-    if (conflict) await edit(homePath, 'Home v1', 'My conflicting work');
-    const reportDirectory = join(projectRoot, '.nuxt-saas');
-    await mkdir(reportDirectory, { mode: 0o555 });
-    const output = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
-    const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    try {
-      const code = await main(['upgrade', '--dir', projectRoot, '--kit', fixture.root, '--force', '--json']);
-      const report: unknown = JSON.parse(output.mock.calls.map(([part]) => String(part)).join(''));
-      expect(code).toBe(conflict ? 3 : 0);
-      expect(report).toMatchObject({ applied: true, report: null, backup: { name: expect.any(String), status: 'complete' } });
-      expect(warnings.mock.calls.flat().join('')).toContain('could not be saved');
-      expect((await readState(projectRoot)).commit).toBe(fixture.v2);
-    } finally {
-      output.mockRestore();
-      warnings.mockRestore();
-      await chmod(reportDirectory, 0o755);
-    }
-    expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
-  });
+  it.skipIf(process.platform === 'win32' || process.getuid?.() === 0).each([false, true])(
+    'keeps the JSON backup and exit code when saving a report fails (conflict: %s)',
+    async (conflict) => {
+      await init();
+      if (conflict) await edit(homePath, 'Home v1', 'My conflicting work');
+      const reportDirectory = join(projectRoot, '.nuxt-saas');
+      await mkdir(reportDirectory, { mode: 0o555 });
+      const output = vi.spyOn(process.stdout, 'write').mockImplementation(() => true);
+      const warnings = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      try {
+        const code = await main([
+          'upgrade',
+          '--dir',
+          projectRoot,
+          '--kit',
+          fixture.root,
+          '--force',
+          '--json',
+        ]);
+        const report: unknown = JSON.parse(
+          output.mock.calls.map(([part]) => String(part)).join(''),
+        );
+        expect(code).toBe(conflict ? 3 : 0);
+        expect(report).toMatchObject({
+          applied: true,
+          report: null,
+          backup: { name: expect.any(String), status: 'complete' },
+        });
+        expect(warnings.mock.calls.flat().join('')).toContain('could not be saved');
+        expect((await readState(projectRoot)).commit).toBe(fixture.v2);
+      } finally {
+        output.mockRestore();
+        warnings.mockRestore();
+        await chmod(reportDirectory, 0o755);
+      }
+      expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
+    },
+  );
 
   it('isolates undo, list and pruning across linked worktrees', async () => {
     await init();
@@ -604,10 +724,20 @@ describe('runUpgrade', () => {
     try {
       vi.setSystemTime(new Date('2020-01-01T00:00:00Z'));
       const { backup: mainBackup } = await upgrade();
-      const { backup: linkedBackup } = await runUpgrade({ projectRoot: linked, from: v1, to: v2, check: false, force: false });
+      const { backup: linkedBackup } = await runUpgrade({
+        projectRoot: linked,
+        from: v1,
+        to: v2,
+        check: false,
+        force: false,
+      });
       if (!mainBackup || !linkedBackup) throw new Error('Expected both backups');
-      expect(await undo('--list')).toMatchObject({ report: { backups: [{ name: mainBackup.name }] } });
-      expect(await undo('--check', '--backup', linkedBackup.name)).toMatchObject({ report: { blocked: { reason: 'no-backup' } } });
+      expect(await undo('--list')).toMatchObject({
+        report: { backups: [{ name: mainBackup.name }] },
+      });
+      expect(await undo('--check', '--backup', linkedBackup.name)).toMatchObject({
+        report: { blocked: { reason: 'no-backup' } },
+      });
       vi.setSystemTime(new Date('2020-01-16T00:00:00Z'));
       await upgrade(false, false, v1, v2);
       expect(await git('for-each-ref', '--format=%(refname)', mainBackup.ref)).toBe('');
@@ -625,49 +755,86 @@ describe('runUpgrade', () => {
     const before = await projectFiles(projectRoot, true);
     const { backup } = await upgrade();
     if (!backup) throw new Error('Expected a backup');
-    const message = (await git('show', '-s', '--format=%B', backup.ref)).replace(/,"gitDir":"[^"]+"/, '');
+    const message = (await git('show', '-s', '--format=%B', backup.ref)).replace(
+      /,"gitDir":"[^"]+"/,
+      '',
+    );
     const parents = (await git('show', '-s', '--format=%P', backup.ref)).split(' ');
-    const legacy = await git('commit-tree', `${backup.ref}^{tree}`, ...parents.flatMap((parent) => ['-p', parent]), '-m', message);
+    const legacy = await git(
+      'commit-tree',
+      `${backup.ref}^{tree}`,
+      ...parents.flatMap((parent) => ['-p', parent]),
+      '-m',
+      message,
+    );
     await git('update-ref', backup.ref, legacy);
-    expect(await undo('--yes', '--backup', backup.name)).toMatchObject({ code: 0, report: { restored: true } });
+    expect(await undo('--yes', '--backup', backup.name)).toMatchObject({
+      code: 0,
+      report: { restored: true },
+    });
     expect(await projectFiles(projectRoot, true)).toEqual(before);
   });
 
-  it.skipIf(process.platform === 'win32')('marks a SIGTERM-interrupted CLI apply failed and restores the pre-upgrade files', async () => {
-    await init();
-    await edit(homePath, 'Fixture footer', 'My unsaved work');
-    const before = await projectFiles(projectRoot, true);
-    const { build } = await import('unbuild');
-    const packageRoot = fileURLToPath(new URL('../../', import.meta.url));
-    const outDir = join(parent, 'dist');
-    await build(packageRoot, false, { outDir });
-    const cli = join(outDir, 'cli.mjs');
-    const entry = join(parent, 'nuxt-saas.mjs');
-    await writeFile(entry, `import { runMain } from ${JSON.stringify(pathToFileURL(cli).href)}; await runMain();\n`);
-    const preload = fileURLToPath(new URL('../support/pauseApply.mjs', import.meta.url));
-    const child = spawn(process.execPath, ['--import', preload, entry, 'upgrade', '--dir', projectRoot, '--kit', fixture.root, '--json'], {
-      env: { ...process.env, TEST_APPLY_PATH: join(projectRoot, homePath) },
-      stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
-    });
-    let stderr = '';
-    child.stderr?.on('data', (chunk: Buffer) => { stderr += chunk.toString(); });
-    const timeout = AbortSignal.timeout(10_000);
-    const applying = once(child, 'message', { signal: timeout });
-    const exited = once(child, 'exit', { signal: timeout });
-    try {
-      const [event] = await Promise.race([applying, exited]);
-      expect(event, stderr).toBe('applying');
-      child.kill('SIGTERM');
-      expect(await exited, stderr).toEqual([143, null]);
-      expect(await undo('--check')).toMatchObject({ report: { restorable: true, backup: { status: 'failed' } } });
-      expect(await readFile(join(projectRoot, homePath), 'utf8')).toContain('Home v2');
-      expect(await pathExists(join(projectRoot, 'app/pages/new.vue'))).toBe(false);
-      expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
-      expect(await projectFiles(projectRoot, true)).toEqual(before);
-    } finally {
-      if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
-    }
-  }, 30_000);
+  it.skipIf(process.platform === 'win32')(
+    'marks a SIGTERM-interrupted CLI apply failed and restores the pre-upgrade files',
+    async () => {
+      await init();
+      await edit(homePath, 'Fixture footer', 'My unsaved work');
+      const before = await projectFiles(projectRoot, true);
+      const { build } = await import('unbuild');
+      const packageRoot = fileURLToPath(new URL('../../', import.meta.url));
+      const outDir = join(parent, 'dist');
+      await build(packageRoot, false, { outDir });
+      const cli = join(outDir, 'cli.mjs');
+      const entry = join(parent, 'nuxt-saas.mjs');
+      await writeFile(
+        entry,
+        `import { runMain } from ${JSON.stringify(pathToFileURL(cli).href)}; await runMain();\n`,
+      );
+      const preload = fileURLToPath(new URL('../support/pauseApply.mjs', import.meta.url));
+      const child = spawn(
+        process.execPath,
+        [
+          '--import',
+          preload,
+          entry,
+          'upgrade',
+          '--dir',
+          projectRoot,
+          '--kit',
+          fixture.root,
+          '--json',
+        ],
+        {
+          env: { ...process.env, TEST_APPLY_PATH: join(projectRoot, homePath) },
+          stdio: ['ignore', 'ignore', 'pipe', 'ipc'],
+        },
+      );
+      let stderr = '';
+      child.stderr?.on('data', (chunk: Buffer) => {
+        stderr += chunk.toString();
+      });
+      const timeout = AbortSignal.timeout(10_000);
+      const applying = once(child, 'message', { signal: timeout });
+      const exited = once(child, 'exit', { signal: timeout });
+      try {
+        const [event] = await Promise.race([applying, exited]);
+        expect(event, stderr).toBe('applying');
+        child.kill('SIGTERM');
+        expect(await exited, stderr).toEqual([143, null]);
+        expect(await undo('--check')).toMatchObject({
+          report: { restorable: true, backup: { status: 'failed' } },
+        });
+        expect(await readFile(join(projectRoot, homePath), 'utf8')).toContain('Home v2');
+        expect(await pathExists(join(projectRoot, 'app/pages/new.vue'))).toBe(false);
+        expect(await undo('--yes')).toMatchObject({ code: 0, report: { restored: true } });
+        expect(await projectFiles(projectRoot, true)).toEqual(before);
+      } finally {
+        if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
+      }
+    },
+    30_000,
+  );
 
   it('requires managed state before comparing commits', async () => {
     await expect(upgrade(true, true, v1)).rejects.toThrow('not a create-nuxt-saas project');

@@ -96,7 +96,9 @@ export function parseConflict(content: string, path: string) {
   let hunk: Hunk | null = null;
   let side: keyof Hunk = 'yours';
   function malformed(): never {
-    throw new CliError(`Conflict markers in ${path} are incomplete or malformed. Resolve them by hand.`);
+    throw new CliError(
+      `Conflict markers in ${path} are incomplete or malformed. Resolve them by hand.`,
+    );
   }
 
   // Keep each line's original terminator, including any CRLF outside the hunks.
@@ -122,11 +124,11 @@ export function parseConflict(content: string, path: string) {
   if (!hunks.length) throw new CliError(`${path} is already resolved.`);
 
   function sideContent(side: keyof Hunk): string {
-    return parts.map((part) => typeof part === 'string' ? part : part[side]).join('');
+    return parts.map((part) => (typeof part === 'string' ? part : part[side])).join('');
   }
   function resolve(action: JsonResolution['action']): string {
     if (action !== 'combine') return sideContent(action === 'keep-mine' ? 'yours' : 'kit');
-    return parts.map((part) => typeof part === 'string' ? part : combineHunk(part)).join('');
+    return parts.map((part) => (typeof part === 'string' ? part : combineHunk(part))).join('');
   }
   return { hunks, resolve };
 }

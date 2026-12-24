@@ -3,7 +3,10 @@ import type { JsonDecision, JsonResolution } from './json';
 import type { ParsedArgs } from 'citty';
 import type { initArgs, kitArgs, undoArgs } from '../arguments';
 
-export type KitOptions = Pick<ParsedArgs<typeof kitArgs>, 'kit' | 'allow-dirty-kit' | 'use-uncommitted-kit'>;
+export type KitOptions = Pick<
+  ParsedArgs<typeof kitArgs>,
+  'kit' | 'allow-dirty-kit' | 'use-uncommitted-kit'
+>;
 export type InitOptions = ParsedArgs<typeof initArgs>;
 export type UndoOptions = ParsedArgs<typeof undoArgs>;
 
@@ -12,7 +15,13 @@ export interface LineChanges {
   removed: number;
 }
 
-export type ResolveChoice = JsonResolution['action'] | 'show' | 'decline' | 'skip' | 'quit' | 'cancel';
+export type ResolveChoice =
+  | JsonResolution['action']
+  | 'show'
+  | 'decline'
+  | 'skip'
+  | 'quit'
+  | 'cancel';
 
 export interface ResolveView {
   decision: JsonDecision;
