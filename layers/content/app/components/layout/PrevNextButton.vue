@@ -1,16 +1,14 @@
 <template>
   <NuxtLinkLocale v-if="prevNext && prevNext.path" :to="prevNext.path" class="group flex-1 min-w-0">
     <div
-      class="relative h-full rounded-xl border border-border/60 bg-card/50 p-5 transition-all duration-300 ease-out hover:border-border hover:bg-accent/40 hover:shadow-sm"
+      class="relative h-full rounded-xl border border-border/40 bg-card/50 p-5 transition-all duration-300 ease-out hover:border-border hover:bg-accent/40"
     >
       <div
         class="flex items-center gap-4"
         :class="[side === 'right' ? 'flex-row-reverse' : 'flex-row']"
       >
         <!-- Arrow -->
-        <div
-          class="flex size-8 shrink-0 items-center justify-center rounded-full border border-border/50 bg-muted/30 transition-all duration-300 group-hover:border-primary/30 group-hover:bg-primary/10"
-        >
+        <div class="flex size-8 shrink-0 items-center justify-center transition-all duration-300">
           <component
             :is="side === 'left' ? ArrowLeftIcon : ArrowRightIcon"
             :size="14"
@@ -23,11 +21,11 @@
 
         <!-- Content -->
         <div class="min-w-0 space-y-1" :class="[side === 'right' ? 'text-right' : 'text-left']">
-          <div class="text-xs font-medium uppercase tracking-wider text-muted-foreground/70">
+          <div class="text-xs font-normal tracking-tight text-muted-foreground/70">
             {{ side === 'left' ? $t('nav.previous') : $t('nav.next') }}
           </div>
           <div
-            class="truncate text-sm font-semibold text-foreground/90 transition-colors duration-300 group-hover:text-foreground"
+            class="truncate text-sm font-medium text-foreground transition-colors duration-300 group-hover:text-foreground"
           >
             {{ prevNext.title }}
           </div>

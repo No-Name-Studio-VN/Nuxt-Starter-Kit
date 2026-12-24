@@ -9,8 +9,9 @@ import type { AnimatedTocProps } from './types';
 
 const props = withDefaults(defineProps<AnimatedTocProps>(), {
   rowHeight: 32,
-  indent: 24,
+  indent: 12,
   progressBar: true,
+  selectOnClick: true,
   class: '',
 });
 const { t } = useI18n();
@@ -123,7 +124,7 @@ watch(
 
 function select(index: number, event: MouseEvent) {
   if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  active.value = index;
+  if (props.selectOnClick) active.value = index;
   // Let consumers handle selection before the NuxtLink click listener runs.
   emit('select', index, event);
 }
@@ -172,10 +173,10 @@ const progressOffset = computed(() => Math.max(totalLen.value - dotLen.value, 0)
             :title="item.label"
             :aria-current="i === active ? 'location' : undefined"
             :class="cn(
-              'flex h-full min-w-0 cursor-pointer items-center text-sm transition-colors duration-300 motion-reduce:transition-none hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+              'flex h-full min-w-0 cursor-pointer items-center text-sm transition-colors duration-300 hover:text-primary focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
               i === active ? 'font-semibold text-primary' : 'text-muted-foreground',
             )"
-            :style="{ paddingLeft: `${16 + (item.depth ?? 0) * indent}px` }"
+            :style="{ paddingLeft: `${4 + (item.depth ?? 0) * indent}px` }"
             @click.capture="select(i, $event)"
           >
             <span class="min-w-0 truncate">{{ item.label }}</span>

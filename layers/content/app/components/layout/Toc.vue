@@ -21,29 +21,32 @@
         <AnimatedToc
           v-else
           v-model="activeIndex"
+          :select-on-click="false"
           :items="items"
           title=""
           :aria-label="$t(title)"
           :progress-bar="config.toc.progressBar"
-          :class="[(links.length || iconLinks?.length) && 'border-b pb-5']"
+          :class="[(linkRows.length || iconLinks?.length) && 'border-b pb-5']"
         />
       </div>
       <div
-        v-if="links.length"
-        class="text-muted-foreground"
+        v-if="linkRows.length"
+        class="flex flex-col gap-3 text-muted-foreground"
         :class="[iconLinks?.length && 'border-b pb-5']"
       >
-        <NuxtLinkLocale
-          v-for="(link, i) in links"
-          :key="i"
-          :to="link.to"
-          :target="link.target"
-          class="flex w-full gap-1 underline-offset-4 hover:underline not-first:pt-3"
-        >
-          <CtIcon v-if="link.icon" :name="link.icon" class="mr-1 self-center" />
-          {{ $t(link.title) }}
-          <ArrowUpRightIcon class="text-muted-foreground ml-auto self-center" :size="13" />
-        </NuxtLinkLocale>
+        <template v-for="(link, i) in linkRows" :key="i">
+          <NuxtLinkLocale
+            v-if="link"
+            :to="link.to"
+            :target="link.target"
+            class="flex w-full gap-1 underline-offset-4 hover:underline"
+          >
+            <CtIcon v-if="link.icon" :name="link.icon" class="mr-1 self-center" />
+            {{ $t(link.title) }}
+            <ArrowUpRightIcon class="text-muted-foreground ml-auto self-center" :size="13" />
+          </NuxtLinkLocale>
+          <ViewMarkdownDialog v-else-if="markdownSourcePath" :source-path="markdownSourcePath" />
+        </template>
       </div>
       <div v-if="iconLinks" class="text-muted-foreground">
         <NuxtLinkLocale v-for="(link, i) in iconLinks" :key="i" :to="link.to" :target="link.target">
@@ -73,6 +76,7 @@
       <AnimatedToc
         v-else
         v-model="activeIndex"
+        :select-on-click="false"
         :items="items"
         title=""
         :aria-label="$t(title)"
@@ -89,8 +93,9 @@ import { useContentToc } from '#layers/content/app/composables/useContentToc';
 import CtIcon from '#layers/content/app/components/content/CtIcon.vue';
 import { ArrowUpRightIcon, ChevronRightIcon } from '@lucide/vue';
 import { useDocsToc } from '#layers/content/app/composables/useDocsToc';
+import ViewMarkdownDialog from './ViewMarkdownDialog.vue';
 
-defineProps<{ isSmall: boolean }>();
+const props = defineProps<{ isSmall: boolean; markdownSourcePath?: string }>();
 const config = useDocsConfig();
 const { tocLinks, pending } = useDocsToc();
 const { items, activeIndex } = useContentToc(tocLinks);
@@ -119,5 +124,14 @@ const links = computed(() => {
     ]);
   }
   return configLinks;
+});
+const linkRows = computed(() => {
+  if (!props.markdownSourcePath) return links.value;
+  const issueIndex = links.value.findIndex(
+    (link) =>
+      link.title === 'docs.issuelink.title' || link.title === config.value.main.issueLink.text,
+  );
+  const insertAt = issueIndex === -1 ? links.value.length : issueIndex + 1;
+  return [...links.value.slice(0, insertAt), null, ...links.value.slice(insertAt)];
 });
 </script>

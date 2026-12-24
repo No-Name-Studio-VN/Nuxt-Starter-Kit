@@ -24,6 +24,16 @@ export default defineContentConfig({
         // Basic metadata
         title: z.string(),
         description: z.string().optional(),
+        installCommand: z
+          .discriminatedUnion('kind', [
+            z.object({ kind: z.literal('create'), name: z.string().min(1) }),
+            z.object({
+              kind: z.literal('install'),
+              name: z.string().min(1),
+              saveDev: z.boolean().optional(),
+            }),
+          ])
+          .optional(),
 
         // Date information
         publishedAt: z.string().optional(),
@@ -120,7 +130,6 @@ export default defineContentConfig({
         toc: z.union([z.boolean(), z.looseObject({})]).optional(),
         banner: z.looseObject({}).optional(),
         main: z.looseObject({}).optional(),
-        footer: z.looseObject({}).optional(),
         prev: z.string().optional(),
         next: z.string().optional(),
       }),

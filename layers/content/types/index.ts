@@ -1,5 +1,5 @@
 import type { Component } from 'vue';
-import type { Color, Target, SiteConfig } from '~~/types';
+import type { Target, SiteConfig } from '~~/types';
 export type { NavigationItem, Target } from '~~/types';
 
 export interface DocsConfig {
@@ -14,11 +14,6 @@ export interface DocsConfig {
       src: string;
       dataWebsiteId: string;
     };
-  };
-  theme: {
-    customizable: boolean;
-    color: Color;
-    radius: number;
   };
   banner: {
     enable: boolean;
@@ -61,16 +56,6 @@ export interface DocsConfig {
     backToTop: boolean;
     pm: ('npm' | 'pnpm' | 'bun' | 'yarn')[];
     imageZoom: boolean;
-  };
-  footer: {
-    credits: string;
-    border: boolean;
-    links: {
-      icon: string;
-      title: string;
-      to: string;
-      target: string;
-    }[];
   };
   toc: {
     enable: boolean;
@@ -139,4 +124,3 @@ export interface NavigationBadge {
   type?: string;
   size?: string;
 }
-

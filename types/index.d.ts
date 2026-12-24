@@ -26,11 +26,6 @@ export interface SiteConfig {
       dataWebsiteId: string;
     };
   };
-  theme: {
-    customizable: boolean;
-    color: Color;
-    radius: number;
-  };
   header: {
     showLoadingIndicator: boolean;
     title: string;
@@ -82,20 +77,6 @@ export interface AuthQuote {
   /** Attribution, or an i18n key. Omit to hide the attribution line. */
   author?: string;
 }
-
-export type Color =
-  | 'zinc'
-  | 'slate'
-  | 'stone'
-  | 'gray'
-  | 'neutral'
-  | 'red'
-  | 'rose'
-  | 'orange'
-  | 'green'
-  | 'blue'
-  | 'yellow'
-  | 'violet';
 
 export type Target = '_blank' | '_parent' | '_self' | '_top' | (string & object) | null | undefined;
 

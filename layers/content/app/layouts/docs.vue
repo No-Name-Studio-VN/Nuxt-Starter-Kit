@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="docs-layout">
     <LayoutBanner v-if="config.banner.enable" />
     <LayoutHeader ref="header" />
     <!--
@@ -8,14 +8,13 @@
     -->
     <div
       class="min-h-screen"
-      :class="{ 'border-b': showShell && config.footer.border }"
       :style="{ '--docs-header-height': headerHeight ? `${headerHeight}px` : undefined }"
     >
       <div
         :class="
           showShell && [
             'flex-1 items-start px-4 md:grid md:gap-6 md:px-8 lg:gap-10',
-            config.main.padded && 'container',
+            config.main.padded && 'container docs-container',
             showAside && 'md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[240px_minmax(0,1fr)]',
           ]
         "
@@ -35,7 +34,7 @@
       </div>
     </div>
     <BackToTop />
-    <LayoutFooter />
+    <SiteFooter />
   </div>
 </template>
 
@@ -49,6 +48,8 @@ import {
 } from '#layers/content/app/composables/usePageData';
 
 const route = useRoute();
+const routeBaseName = useRouteBaseName();
+const baseRouteName = computed(() => routeBaseName(route));
 const { page, navigation } = usePageData();
 
 // Seed page flags before the shell renders: the page's own fetch runs too late on
@@ -56,14 +57,12 @@ const { page, navigation } = usePageData();
 // per layout mount; on client navigation each page publishes its own content.
 // Do not watch the route here: refetching from the layout swaps the shared page
 // while <NuxtPage> is mid-transition and crashes the renderer.
-const pageRequest = useDocsPageContent(route.path);
+const pageRequest =
+  baseRouteName.value === 'docs-saved' ? undefined : useDocsPageContent(route.path);
 const navigationRequest = useDocsNavigation();
 // Resolve navigation in the layout too, so server and hydration can render the same tree.
-const [{ data: initialPage }, { data: navData }] = await Promise.all([
-  pageRequest,
-  navigationRequest,
-]);
-page.value = initialPage.value?.page ?? null;
+const [initialPage, { data: navData }] = await Promise.all([pageRequest, navigationRequest]);
+page.value = initialPage?.data.value?.page ?? null;
 watch(
   navData,
   (value) => {
@@ -76,20 +75,24 @@ const header = useTemplateRef<InstanceType<typeof LayoutHeader>>('header');
 const { height: headerHeight } = useElementSize(header, undefined, { box: 'border-box' });
 
 const config = useDocsConfig();
-const { themeClass, radius, setClassTheme } = useThemes();
 
-const baseRouteName = computed(() => useRouteBaseName()(route));
 const showShell = computed(() => !page.value?.fullpage && baseRouteName.value !== 'index');
 const showAside = computed(() => showShell.value && (page.value?.aside ?? true));
-
-useHead({
-  bodyAttrs: {
-    class: themeClass.value,
-    style: `--radius: ${radius.value}rem;`,
-  },
-});
-
-onMounted(() => {
-  setClassTheme();
-});
 </script>
+
+<style scoped>
+@media (width >= 64rem) {
+  .docs-layout :deep(.docs-container) {
+    max-width: 1600px;
+    padding-inline: clamp(2rem, 3vw, 3rem);
+  }
+
+  .docs-layout
+    :deep(
+      :is(.docs-content, .docs-content .docs-section-flow)
+        > p:not(:has(img, picture, svg, video, iframe, canvas))
+    ) {
+    max-inline-size: 78ch;
+  }
+}
+</style>

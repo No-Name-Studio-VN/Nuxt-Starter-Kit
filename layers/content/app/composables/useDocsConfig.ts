@@ -43,7 +43,6 @@ const OVERRIDE_SECTIONS = [
   'main',
   'aside',
   'toc',
-  'footer',
 ] satisfies readonly (keyof DocsConfig)[];
 
 const defaultConfig: DocsConfig = {
@@ -58,11 +57,6 @@ const defaultConfig: DocsConfig = {
       src: 'https://cloud.umami.is/script.js',
       dataWebsiteId: '',
     },
-  },
-  theme: {
-    customizable: true,
-    color: 'zinc',
-    radius: 0.5,
   },
   banner: {
     enable: false,
@@ -123,11 +117,6 @@ const defaultConfig: DocsConfig = {
     backToTop: true,
     pm: ['npm', 'pnpm', 'bun', 'yarn'],
     imageZoom: true,
-  },
-  footer: {
-    border: true,
-    credits: '',
-    links: [],
   },
   toc: {
     enable: true,

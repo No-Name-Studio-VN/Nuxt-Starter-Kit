@@ -51,27 +51,6 @@ export const DOCS_CONFIG = {
     },
     backToTop: true,
   },
-  footer: {
-    border: true,
-    credits: 'copyright',
-    links: [
-      {
-        icon: 'lucide:twitter',
-        to: 'https://x.com/nn_myt',
-        target: '_blank',
-      },
-      {
-        icon: 'lucide:github',
-        to: 'https://github.com/No-Name-Studio-VN/Homepage',
-        target: '_blank',
-      },
-      {
-        icon: 'lucide:mail',
-        to: 'mailto:contact@nnsvn.me',
-        target: '_blank',
-      },
-    ],
-  },
   toc: {
     enable: true,
     enableInMobile: true,
@@ -96,7 +75,7 @@ export const DOCS_CONFIG = {
     ],
     iconLinks: [
       {
-        icon: 'lucide:twitter',
+        icon: 'brand:x',
         to: 'https://x.com/nn_myt',
         target: '_blank',
       },

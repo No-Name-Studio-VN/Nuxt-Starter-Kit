@@ -47,25 +47,6 @@
     "notifications": "Thông báo",
     "email": "Email"
   },
-  "customizer": {
-    "radius": "Bán kính",
-    "title": "Tùy chỉnh",
-    "prompt": "Chọn phong cách và màu sắc cho trang web.",
-    "colors": {
-      "zinc": "Xám kẽm",
-      "slate": "Xám đá phiến",
-      "stone": "Xám đá",
-      "gray": "Xám",
-      "neutral": "Trung tính",
-      "red": "Đỏ",
-      "rose": "Hồng",
-      "orange": "Cam",
-      "green": "Xanh lá",
-      "blue": "Xanh dương",
-      "yellow": "Vàng",
-      "violet": "Tím"
-    }
-  },
   "cta": {
     "primary": "Bắt đầu ngay"
   },

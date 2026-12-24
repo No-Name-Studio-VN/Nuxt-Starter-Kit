@@ -12,9 +12,9 @@
         <LayoutAsideTree :links="link.children" :level="level" />
       </template>
       <template v-else>
-        <button
-          class="text-foreground/80 hover:bg-muted hover:text-primary flex w-full cursor-pointer items-center gap-2 rounded-md p-2 text-left text-sm"
-          :class="[link.navTruncate !== false && 'h-8']"
+        <SidebarTreeItem
+          :truncate="link.navTruncate !== false"
+          :aria-expanded="isOpen"
           @click="isOpen = !isOpen"
         >
           <ChevronDownIcon
@@ -30,24 +30,21 @@
             :class="[!isOpen && '-rotate-90']"
             :size="16"
           />
-        </button>
+        </SidebarTreeItem>
         <div v-show="isOpen">
           <LayoutAsideTree :links="link.children" :level="level + 1" />
         </div>
       </template>
     </div>
     <!-- Page -->
-    <NuxtLinkLocale
+    <SidebarTreeItem
       v-else
       :to="link.path"
-      class="text-foreground/80 hover:text-primary flex items-center gap-2 rounded-md p-2 text-sm"
-      :class="[
-        isActive ? 'bg-primary/10 text-primary! font-medium' : 'hover:bg-muted',
-        link.navTruncate !== false && 'h-8',
-      ]"
+      :active="isActive"
+      :truncate="link.navTruncate !== false"
     >
       <LayoutAsideTreeItemButton :link />
-    </NuxtLinkLocale>
+    </SidebarTreeItem>
   </li>
 </template>
 

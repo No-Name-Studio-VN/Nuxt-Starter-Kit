@@ -20,11 +20,6 @@ const defaultConfig: SiteConfig = {
       dataWebsiteId: '',
     },
   },
-  theme: {
-    customizable: true,
-    color: 'zinc',
-    radius: 0.5,
-  },
   header: {
     showLoadingIndicator: true,
     title: APP_MANIFEST.short_name,

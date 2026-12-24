@@ -1,9 +1,14 @@
 <template>
   <div class="mb-8">
-    <ProseH1>
-      {{ title }}
-    </ProseH1>
-    <CtMDC v-if="description" :value="description" class="text-muted-foreground pt-1 text-lg" />
+    <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+      <div class="min-w-0 basis-64 grow">
+        <ProseH1>{{ title }}</ProseH1>
+        <CtMDC v-if="description" :value="description" class="text-muted-foreground pt-1 text-lg" />
+      </div>
+      <div v-if="$slots.actions" class="ml-auto max-w-full min-w-0 shrink-0">
+        <slot name="actions" />
+      </div>
+    </div>
 
     <div v-if="badges" class="flex gap-2 pt-4">
       <template v-for="(badge, i) in badges" :key="i">

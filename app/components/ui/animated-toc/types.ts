@@ -22,5 +22,7 @@ export interface AnimatedTocProps {
   ariaLabel?: string;
   /** Show the SVG progress rail and dot. */
   progressBar?: boolean;
+  /** Update the active index on click. Disable when scroll tracking owns it. */
+  selectOnClick?: boolean;
   class?: HTMLAttributes['class'];
 }

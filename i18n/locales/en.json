@@ -47,25 +47,6 @@
     "notifications": "Notifications",
     "email": "Email"
   },
-  "customizer": {
-    "radius": "Radius",
-    "title": "Customize",
-    "prompt": "Pick a style and color for the site.",
-    "colors": {
-      "zinc": "Zinc",
-      "slate": "Slate",
-      "stone": "Stone",
-      "gray": "Gray",
-      "neutral": "Neutral",
-      "red": "Red",
-      "rose": "Rose",
-      "orange": "Orange",
-      "green": "Green",
-      "blue": "Blue",
-      "yellow": "Yellow",
-      "violet": "Violet"
-    }
-  },
   "cta": {
     "primary": "Get Started"
   },

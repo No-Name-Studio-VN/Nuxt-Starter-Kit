@@ -1,9 +1,9 @@
 <template>
   <!-- This marker reaches the viewport top when the breadcrumb reaches the header. -->
   <div class="relative h-0" aria-hidden="true">
-    <div ref="sentinel" class="absolute bottom-[var(--docs-header-height,3.5rem)] size-px" />
+    <div ref="sentinel" class="absolute bottom-(--docs-header-height,3.5rem) size-px" />
   </div>
-  <Breadcrumb class="sticky top-[var(--docs-header-height,3.5rem)] z-20 mb-2 pb-2">
+  <Breadcrumb class="sticky top-(--docs-header-height,3.5rem) z-20 mb-2 pb-2">
     <motion.div
       aria-hidden="true"
       class="bg-background/90 border-border/60 pointer-events-none absolute inset-y-0 -inset-x-2 -z-10 border-b backdrop-blur-sm"

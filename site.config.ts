@@ -11,11 +11,6 @@ export const SITE_CONFIG = {
       dataWebsiteId: '59f6944e-8a7c-463d-a01c-f5a255b3b26b',
     },
   },
-  theme: {
-    customizable: false,
-    color: 'zinc',
-    radius: 0.5,
-  },
   header: {
     title: APP_MANIFEST.name,
     showTitle: true,
@@ -34,7 +29,7 @@ export const SITE_CONFIG = {
     nav: [],
     links: [
       {
-        icon: 'lucide:github',
+        icon: 'brand:github',
         to: 'https://github.com/No-Name-Studio-VN/Homepage',
         target: '_blank',
       },

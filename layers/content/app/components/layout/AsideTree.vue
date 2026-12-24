@@ -1,9 +1,9 @@
 <template>
-  <ul class="flex flex-col gap-1 py-1" :class="[level > 0 && 'ml-3.5 border-l pl-2.5']">
+  <SidebarTreeList :level="level">
     <template v-for="link in links" :key="link.path">
       <LayoutAsideTreeItem :link="link" :level="level" />
     </template>
-  </ul>
+  </SidebarTreeList>
 </template>
 
 <script setup lang="ts">

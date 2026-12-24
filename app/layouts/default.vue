@@ -2,14 +2,14 @@
   <div class="min-h-screen bg-background text-foreground">
     <!-- Full-width header morphs into a floating pill on scroll. -->
     <div
-      class="fixed top-0 inset-x-0 z-50 flex justify-center motion-reduce:transition-none"
+      class="fixed top-0 inset-x-0 z-50 flex justify-center"
       :class="[
         isScrolled ? 'px-4 pt-4' : 'p-0',
         isHeaderReady ? 'transition-[padding] duration-800 ease-in-out' : 'transition-none',
       ]"
     >
       <header
-        class="w-full px-4 md:px-8 motion-reduce:transition-none"
+        class="w-full px-4 md:px-8"
         :class="[
           isScrolled
             ? 'max-w-5xl rounded-full border border-border/60 bg-background/60 py-3 shadow-lg shadow-foreground/5 backdrop-blur-xs'
@@ -23,7 +23,7 @@
           <!-- Logo -->
           <NuxtLink
             to="/"
-            class="flex shrink-0 items-center gap-2.5 group motion-reduce:transition-none"
+            class="flex shrink-0 items-center gap-2.5 group"
             :class="[
               isScrolled
                 ? 'scale-[0.97] border-r-0 pr-0 mr-0'
@@ -279,169 +279,7 @@
       <slot />
     </main>
 
-    <footer class="border-t border-border/40 bg-background">
-      <!-- Main Footer Content -->
-      <div class="mx-auto max-w-5xl px-6 pt-14 pb-10 lg:px-8 lg:pt-16 lg:pb-12">
-        <div class="lg:grid lg:grid-cols-12 lg:gap-12">
-          <!-- Brand -->
-          <div class="lg:col-span-5">
-            <NuxtLink to="/" class="inline-flex items-center gap-2.5">
-              <NuxtImg src="/favicon.svg" :alt="APP_MANIFEST.short_name" class="size-6" />
-              <span class="text-sm font-semibold tracking-tight text-foreground">
-                {{ APP_MANIFEST.short_name }}
-              </span>
-            </NuxtLink>
-            <p class="mt-4 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
-              {{ $t('footer.tagline') }}
-            </p>
-          </div>
-
-          <!-- Link Columns -->
-          <div class="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7 lg:mt-0">
-            <!-- Navigation -->
-            <div>
-              <h3 class="text-xs font-semibold uppercase tracking-widest text-foreground/80">
-                {{ $t('footer.navigation') }}
-              </h3>
-              <ul class="mt-4 space-y-3">
-                <li>
-                  <NuxtLink
-                    :to="localeSectionLink('about')"
-                    class="text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                  >
-                    {{ $t('footer.about_us') }}
-                  </NuxtLink>
-                </li>
-                <li>
-                  <NuxtLink
-                    :to="localeSectionLink('showcase')"
-                    class="text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                  >
-                    {{ $t('footer.our_work') }}
-                  </NuxtLink>
-                </li>
-                <li>
-                  <NuxtLink
-                    :to="localeSectionLink('faq')"
-                    class="text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                  >
-                    {{ $t('footer.faq') }}
-                  </NuxtLink>
-                </li>
-                <li>
-                  <NuxtLink
-                    :to="localeSectionLink('contact')"
-                    class="text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                  >
-                    {{ $t('footer.contact') }}
-                  </NuxtLink>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Services -->
-            <div>
-              <h3 class="text-xs font-semibold uppercase tracking-widest text-foreground/80">
-                {{ $t('footer.services') }}
-              </h3>
-              <ul class="mt-4 space-y-3">
-                <li>
-                  <span class="text-[13px] text-muted-foreground">
-                    {{ $t('footer.web_development') }}
-                  </span>
-                </li>
-                <li>
-                  <span class="text-[13px] text-muted-foreground">
-                    {{ $t('footer.consulting') }}
-                  </span>
-                </li>
-                <li>
-                  <span class="text-[13px] text-muted-foreground">
-                    {{ $t('footer.ui_design') }}
-                  </span>
-                </li>
-                <li>
-                  <span class="text-[13px] text-muted-foreground">
-                    {{ $t('footer.maintenance') }}
-                  </span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Connect -->
-            <div class="col-span-2 sm:col-span-1">
-              <h3 class="text-xs font-semibold uppercase tracking-widest text-foreground/80">
-                {{ $t('footer.connect') }}
-              </h3>
-              <ul class="mt-4 space-y-3">
-                <li>
-                  <a
-                    href="mailto:contact@nnsvn.me"
-                    class="text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                  >
-                    <MailIcon class="mr-2 inline-block size-4" />
-                    {{ $t('common.email') }}
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://github.com/No-Name-Studio-VN"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                  >
-                    <GitHubIcon class="mr-2 inline-block size-4" />
-                    GitHub
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://x.com/nn_myt"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-[13px] text-muted-foreground transition-colors duration-200 hover:text-foreground"
-                  >
-                    <XIcon class="mr-2 inline-block size-4" />
-                    X (Twitter)
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Legal Bar -->
-      <div class="border-t border-border/30">
-        <div class="mx-auto max-w-5xl px-6 py-5 lg:px-8">
-          <div class="flex flex-col-reverse items-center gap-4 sm:flex-row sm:justify-between">
-            <div class="flex flex-col items-center gap-0.5 sm:items-start">
-              <p class="text-xs text-muted-foreground/60">
-                {{ $t('footer.copyright', { year: new Date().getFullYear() }) }}
-              </p>
-              <p class="text-[11px] text-muted-foreground/40">
-                {{ $t('footer.made_in') }}
-              </p>
-            </div>
-            <div class="flex items-center gap-5">
-              <NuxtLink
-                to="/privacy"
-                class="text-xs text-muted-foreground/60 transition-colors duration-200 hover:text-foreground"
-              >
-                {{ $t('common.privacy') }}
-              </NuxtLink>
-              <span class="h-3 w-px bg-border/40" aria-hidden="true" />
-              <NuxtLink
-                to="/terms"
-                class="text-xs text-muted-foreground/60 transition-colors duration-200 hover:text-foreground"
-              >
-                {{ $t('common.terms') }}
-              </NuxtLink>
-            </div>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <BackToTop />
   </div>
@@ -458,17 +296,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import CtIcon from '@/components/SiteIcon.vue';
-import { GitHubIcon, XIcon } from 'vue3-simple-icons';
-import {
-  Menu,
-  X,
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  SunIcon,
-  MoonIcon,
-  MailIcon,
-} from '@lucide/vue';
+import { Menu, X, ChevronLeft, ChevronRight, ArrowRight, SunIcon, MoonIcon } from '@lucide/vue';
 import { Motion } from 'motion-v';
 import { APP_MANIFEST } from '#shared/constants/manifest';
 

@@ -6,7 +6,7 @@
     <div
       class="flex h-14 items-center justify-between gap-2 px-4 md:px-8"
       :class="{
-        'container max-w-screen-2xl': config.main.padded,
+        'container max-w-screen-2xl docs-container': config.main.padded,
       }"
     >
       <LayoutHeaderLogo class="hidden flex-1 md:flex" />
@@ -30,7 +30,6 @@
             :placeholder="config.search.placeholder"
           />
           <LangSwitcher v-if="i18nEnabled" />
-          <ThemePopover v-if="config.theme.customizable" />
           <DropdownMenu>
             <DropdownMenuTrigger as-child>
               <Button variant="ghost" size="icon">
@@ -64,7 +63,7 @@
       v-if="baseRouteName !== 'index' && config.aside.levelStyle === 'header'"
       class="md:mt-2 md:px-8"
       :class="{
-        'md:container md:max-w-screen-2xl': config.main.padded,
+        'md:container md:max-w-screen-2xl docs-container': config.main.padded,
       }"
     >
       <LayoutHeaderTopLevelNav />
@@ -82,10 +81,13 @@ import { SunIcon, MoonIcon } from '@lucide/vue';
 const config = useDocsConfig();
 const { i18nEnabled } = useI18nDocs();
 
-const showToc = computed(() => {
-  return config.value.toc.enable && config.value.toc.enableInMobile;
-});
-
 const route = useRoute();
-const baseRouteName = computed(() => useRouteBaseName()(route));
+const routeBaseName = useRouteBaseName();
+const baseRouteName = computed(() => routeBaseName(route));
+const showToc = computed(
+  () =>
+    baseRouteName.value !== 'docs-saved' &&
+    config.value.toc.enable &&
+    config.value.toc.enableInMobile,
+);
 </script>

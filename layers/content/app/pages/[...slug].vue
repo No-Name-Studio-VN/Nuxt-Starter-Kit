@@ -39,7 +39,7 @@
     <div
       v-if="page?.fullpage"
       class="px-4 py-6 md:px-8"
-      :class="[config.main.padded && 'container']"
+      :class="[config.main.padded && 'container docs-container']"
     >
       <LayoutTranslationNotice v-if="isFallback" class="mb-4" />
       <ContentRenderer :key="page.id" :value="page" :data="config.data" :lang="contentLocale" />
@@ -47,13 +47,9 @@
     <main
       v-else
       class="relative py-6"
-      :class="[
-        config.toc.enable &&
-          (page.toc ?? true) &&
-          'lg:grid lg:grid-cols-[1fr_220px] lg:gap-14 lg:py-8',
-      ]"
+      :class="[hasDesktopToc && 'lg:grid lg:grid-cols-[1fr_220px] lg:gap-14 lg:py-8']"
     >
-      <div class="mx-auto w-full min-w-0">
+      <div ref="article" class="mx-auto w-full min-w-0">
         <LayoutBreadcrumb
           v-if="page?.body && config.main.breadCrumb && (page.breadcrumb ?? true)"
         />
@@ -65,19 +61,32 @@
           :description="page?.description"
           :badges="page?.badges"
           :authors="page?.authors"
-        />
+        >
+          <template v-if="isSavableDocsPath(normalizedRoutePath)" #actions>
+            <LayoutPageActions
+              :path="normalizedRoutePath"
+              :route-path="routePath"
+              :title="page.title"
+              :install-command="page.installCommand"
+            />
+          </template>
+        </LayoutTitle>
 
         <ContentRenderer
           :key="page.id"
-          :value="page"
+          :value="renderPage ?? page"
           :data="config.data"
+          :components="docsComponents"
           :lang="contentLocale"
           class="docs-content"
         />
 
-        <LayoutDocsFooter />
+        <LayoutDocsFooter
+          :markdown-source-path="markdownSourcePath"
+          :has-desktop-toc="hasDesktopToc"
+        />
       </div>
-      <div v-if="config.toc.enable && (page.toc ?? true)" class="hidden text-sm lg:block">
+      <div v-if="hasDesktopToc" class="hidden text-sm lg:block">
         <div
           class="sticky"
           :class="[
@@ -86,7 +95,7 @@
               : 'md:top-33.25',
           ]"
         >
-          <LayoutToc :is-small="false" />
+          <LayoutToc :is-small="false" :markdown-source-path="markdownSourcePath" />
         </div>
       </div>
     </main>
@@ -96,8 +105,17 @@
 <script setup lang="ts">
 // import { findPageHeadline } from '@nuxt/content/utils'
 import { CircleXIcon, SearchIcon } from '@lucide/vue';
+import { joinURL } from 'ufo';
 import { useDocsPageContent, usePageData } from '#layers/content/app/composables/usePageData';
-import { normalizeContentPath } from '#layers/content/app/utils/contentPaths';
+import { isSavableDocsPath } from '#layers/content/app/composables/useSavedDocs';
+import DocsSection from '#layers/content/app/components/layout/DocsSection.vue';
+import { useDocsSections } from '#layers/content/app/composables/useDocsSections';
+import {
+  isContentPathWithin,
+  normalizeContentPath,
+  toDocsRawMarkdownPath,
+} from '#layers/content/app/utils/contentPaths';
+import { groupDocsSections } from '#layers/content/app/utils/docsSections';
 import { BLOG_CONTENT_PATH, parseBlogContentPath } from '#layers/content/app/utils/blogPaths';
 
 const route = useRoute();
@@ -115,6 +133,9 @@ if (
 }
 const localePath = useLocalePath();
 const normalizedRoutePath = normalizeContentPath(routePath, locale.value, defaultLocale);
+const markdownSourcePath = isSavableDocsPath(normalizedRoutePath)
+  ? joinURL(useRuntimeConfig().app.baseURL, toDocsRawMarkdownPath(routePath))
+  : undefined;
 
 // Step 1: This instance owns its content. It must not render from shared state:
 // while the next route resolves, shared state can still hold the previous page,
@@ -125,6 +146,17 @@ const isFallback = computed(() => pageData.value?.isFallback ?? false);
 const contentLocale = computed(() => (isFallback.value ? defaultLocale : locale.value));
 // Publish before rendering so the layout, toc, and edit link match this page.
 sharedPage.value = page.value;
+
+const article = useTemplateRef<HTMLElement>('article');
+const enhanceDocs = isContentPathWithin(normalizedRoutePath, '/docs') && !page.value?.fullpage;
+const docsComponents = enhanceDocs ? { 'docs-section': DocsSection } : undefined;
+const renderPage = computed(() => {
+  const document = page.value;
+  if (!enhanceDocs || !document?.body) return document;
+  // The renderer receives a display-only tree; shared content and its TOC are unchanged.
+  return { ...document, body: groupDocsSections(document.body) };
+});
+if (enhanceDocs) useDocsSections(article, routePath);
 
 // Unknown paths keep the not-found state below but answer 404, so crawlers drop
 // them and prerendering doesn't bake them into static 200 pages.
@@ -143,6 +175,7 @@ watch(
 );
 
 const config = useDocsConfig();
+const hasDesktopToc = computed(() => config.value.toc.enable && (page.value?.toc ?? true));
 
 const title = computed(() => page.value?.seo?.title || page.value?.title);
 const description = computed(() => page.value?.seo?.description || page.value?.description);

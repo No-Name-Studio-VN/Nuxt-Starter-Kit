@@ -54,10 +54,6 @@ body {
   transform: translateY(-4px);
 }
 
-.animateShake {
-  animation: shake 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.2s ease;

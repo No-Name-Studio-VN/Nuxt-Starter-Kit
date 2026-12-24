@@ -12,10 +12,12 @@ const { locale, defaultLocale } = useI18n();
     <LanguagesIcon aria-hidden="true" />
     <AlertDescription>
       <p>
-        {{ $t('docs.translation_fallback', {
-          requestedLanguage: languageNames[normalizeLocale(locale)],
-          fallbackLanguage: languageNames[normalizeLocale(defaultLocale)],
-        }) }}
+        {{
+          $t('docs.translation_fallback', {
+            requestedLanguage: languageNames[normalizeLocale(locale)],
+            fallbackLanguage: languageNames[normalizeLocale(defaultLocale)],
+          })
+        }}
       </p>
     </AlertDescription>
   </Alert>
