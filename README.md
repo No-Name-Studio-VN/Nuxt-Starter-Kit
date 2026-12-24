@@ -83,6 +83,10 @@ cp .env.example .env
 
 Fill in the required environment values, then run `pnpm db:generate` and `pnpm dev`. Issues and pull requests are welcome.
 
+### Lint and format
+
+Install the workspace-recommended VS Code extensions. An explicit save (Cmd+S or Ctrl+S) applies available lint fixes and then formats the whole file with Oxfmt. Run `pnpm check` for lint and format checks, or `pnpm fix` to apply fixes across the checkout. The pre-commit hook applies fixes and formatting to staged files only.
+
 ### Tests
 
 `pnpm test` runs the kit’s Vitest and standalone Node checks without a browser or a fixture server. CLI tests run separately with `pnpm --filter create-nuxt-saas test`.
