@@ -23,11 +23,16 @@ describe('cleanupOnTermination', () => {
 
   it('awaits preparation before discarding resources needed by it', async () => {
     const order: string[] = [];
-    cleanupOnTermination(async () => { order.push('remove resources'); });
     cleanupOnTermination(async () => {
-      await Promise.resolve();
-      order.push('finish snapshot');
-    }, { beforeOtherCleanups: true });
+      order.push('remove resources');
+    });
+    cleanupOnTermination(
+      async () => {
+        await Promise.resolve();
+        order.push('finish snapshot');
+      },
+      { beforeOtherCleanups: true },
+    );
 
     await runPendingCleanups();
 

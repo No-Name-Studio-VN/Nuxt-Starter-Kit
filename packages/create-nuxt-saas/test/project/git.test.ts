@@ -48,13 +48,23 @@ describe('assessUnsaved', () => {
     await writeTextFile(join(project, 'protected.txt'), 'dirty\n');
     await writeTextFile(join(project, 'ignored.txt'), 'ignore me\n');
     await writeTextFile(join(root, 'outside.txt'), 'outside\n');
-    expect(await assessUnsaved(project, [
-      { path: original, kind: 'keep-edited' },
-      { path: renamed, kind: 'conflict' },
-      { path: 'merge.txt', kind: 'merge' },
-      { path: 'protected.txt', kind: 'keep-protected' },
-      { path: 'ignored.txt', kind: 'conflict' },
-    ])).toEqual({ total: 4, risky: [{ path: renamed, kind: 'conflict' }, { path: original, kind: 'keep-edited' }], touched: ['merge.txt'], untouched: 1 });
+    expect(
+      await assessUnsaved(project, [
+        { path: original, kind: 'keep-edited' },
+        { path: renamed, kind: 'conflict' },
+        { path: 'merge.txt', kind: 'merge' },
+        { path: 'protected.txt', kind: 'keep-protected' },
+        { path: 'ignored.txt', kind: 'conflict' },
+      ]),
+    ).toEqual({
+      total: 4,
+      risky: [
+        { path: renamed, kind: 'conflict' },
+        { path: original, kind: 'keep-edited' },
+      ],
+      touched: ['merge.txt'],
+      untouched: 1,
+    });
   });
 });
 

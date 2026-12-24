@@ -112,7 +112,10 @@ describe('unresolvedConflicts', () => {
       'intro\n<<<<<<< yours\nlocal\n=======\nkit\n>>>>>>> kit\n',
     );
     await writeTextFile(join(root, 'crlf.txt'), 'intro\r\n<<<<<<< yours\r\n');
-    await writeTextFile(join(root, 'partial.txt'), 'intro\nlocal\n||||||| kit (old)\nbase\n=======\nkit\n>>>>>>> kit (new)\n');
+    await writeTextFile(
+      join(root, 'partial.txt'),
+      'intro\nlocal\n||||||| kit (old)\nbase\n=======\nkit\n>>>>>>> kit (new)\n',
+    );
     await writeTextFile(
       join(root, 'resolved.txt'),
       'text <<<<<<< inline\n <<<<<<< indented\n=======\n',

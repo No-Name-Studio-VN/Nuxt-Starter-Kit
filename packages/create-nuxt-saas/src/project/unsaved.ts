@@ -9,7 +9,14 @@ export async function assessUnsaved(
 ): Promise<JsonUnsaved | null> {
   const repo = repository === undefined ? await workTree(projectRoot) : repository;
   if (!repo) return null;
-  const status = await git(projectRoot, ['status', '--porcelain=v1', '-z', '--untracked-files=all', '--', '.']);
+  const status = await git(projectRoot, [
+    'status',
+    '--porcelain=v1',
+    '-z',
+    '--untracked-files=all',
+    '--',
+    '.',
+  ]);
   const entries = splitPaths(status);
   const paths = new Set<string>();
   for (let i = 0; i < entries.length; i++) {
@@ -30,7 +37,8 @@ export async function assessUnsaved(
     const relativePath = path.slice(repo.prefix.length);
     const kind = kinds.get(relativePath);
     unsaved.total++;
-    if (kind === 'conflict' || kind === 'keep-edited') unsaved.risky.push({ path: relativePath, kind });
+    if (kind === 'conflict' || kind === 'keep-edited')
+      unsaved.risky.push({ path: relativePath, kind });
     else if (kind && kind !== 'keep-protected') unsaved.touched.push(relativePath);
     else unsaved.untouched++;
   }

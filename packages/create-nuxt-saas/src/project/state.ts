@@ -39,7 +39,9 @@ function parseState(value: unknown) {
   return state;
 }
 
-export async function readState(projectRoot: string): Promise<ProjectState & { declined: string[] }> {
+export async function readState(
+  projectRoot: string,
+): Promise<ProjectState & { declined: string[] }> {
   const path = join(projectRoot, STATE_FILE);
   if (!(await pathExists(path))) {
     if (await pathExists(join(projectRoot, '.nuxt-saas/manifest.json'))) {

@@ -47,7 +47,10 @@ function uninstall(): void {
  * something is registered or running. Use beforeOtherCleanups when a cleanup still needs resources
  * registered for removal. Returns a function that unregisters the cleanup once it is no longer needed.
  */
-export function cleanupOnTermination(cleanup: Cleanup, { beforeOtherCleanups = false } = {}): () => void {
+export function cleanupOnTermination(
+  cleanup: Cleanup,
+  { beforeOtherCleanups = false } = {},
+): () => void {
   if (!draining && pending.size === 0) install();
   pending.set(cleanup, beforeOtherCleanups);
   return () => {

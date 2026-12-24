@@ -10,7 +10,15 @@ export async function listProjectFiles(projectRoot: string): Promise<string[]> {
     throw new CliError('Inspecting added files requires a git working tree.');
   }
   const stdout = await git(projectRoot, [
-    'ls-files', '-z', '-t', '--cached', '--others', '--exclude-standard', '--deleted', '--', '.',
+    'ls-files',
+    '-z',
+    '-t',
+    '--cached',
+    '--others',
+    '--exclude-standard',
+    '--deleted',
+    '--',
+    '.',
   ]);
   const files = new Set<string>();
   const deleted = new Set<string>();
