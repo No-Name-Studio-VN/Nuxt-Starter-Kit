@@ -9,7 +9,11 @@ import {
   syncLastSignIn,
 } from '#layers/auth/app/utils/lastSignIn';
 import { lastSignInSchema } from '#layers/auth/shared/schemas/lastSignInSchema';
-import type { LastSignInSession, LastSignInStorage, LastSignInViewOptions } from '#layers/auth/types/lastSignIn';
+import type {
+  LastSignInSession,
+  LastSignInStorage,
+  LastSignInViewOptions,
+} from '#layers/auth/types/lastSignIn';
 
 const avatarUrl = 'https://example.test/image.png';
 const cachedAvatar = 'data:image/webp;base64,YQ==';
@@ -27,8 +31,12 @@ function createStorage(): LastSignInStorage {
   const records = new Map<string, string>();
   return {
     getItem: (key) => records.get(key) ?? null,
-    setItem: (key, value) => { records.set(key, value); },
-    removeItem: (key) => { records.delete(key); },
+    setItem: (key, value) => {
+      records.set(key, value);
+    },
+    removeItem: (key) => {
+      records.delete(key);
+    },
   };
 }
 
@@ -57,8 +65,17 @@ function choose(options: Partial<LastSignInViewOptions>) {
 describe('last sign-in storage', () => {
   it('accepts password, passkey, and provider records with local or remote avatars', () => {
     expect(lastSignInSchema.safeParse(passwordRecord).success).toBe(true);
-    expect(lastSignInSchema.safeParse({ ...passwordRecord, method: 'passkey', avatar: avatarUrl, avatarUrl }).success).toBe(true);
-    expect(lastSignInSchema.safeParse({ ...oauthRecord, avatar: cachedAvatar, avatarUrl }).success).toBe(true);
+    expect(
+      lastSignInSchema.safeParse({
+        ...passwordRecord,
+        method: 'passkey',
+        avatar: avatarUrl,
+        avatarUrl,
+      }).success,
+    ).toBe(true);
+    expect(
+      lastSignInSchema.safeParse({ ...oauthRecord, avatar: cachedAvatar, avatarUrl }).success,
+    ).toBe(true);
   });
 
   it.each([
@@ -98,24 +115,31 @@ describe('last sign-in storage', () => {
     if (!record) throw new Error('Expected a remembered record');
     saveCachedSignInAvatar(storage, record, cachedAvatar);
 
-    expect(syncLastSignIn(storage, { ...session, user: { ...session.user, name: 'Updated' } }))
-      .toMatchObject({ avatar: cachedAvatar, name: 'Updated', savedAt: record.savedAt });
-    expect(syncLastSignIn(storage, { ...session, user: { ...session.user, avatarUrl: '' } }))
-      .toMatchObject({ avatar: null, avatarUrl: null, savedAt: record.savedAt });
+    expect(
+      syncLastSignIn(storage, { ...session, user: { ...session.user, name: 'Updated' } }),
+    ).toMatchObject({ avatar: cachedAvatar, name: 'Updated', savedAt: record.savedAt });
+    expect(
+      syncLastSignIn(storage, { ...session, user: { ...session.user, avatarUrl: '' } }),
+    ).toMatchObject({ avatar: null, avatarUrl: null, savedAt: record.savedAt });
     saveCachedSignInAvatar(storage, record, cachedAvatar);
     expect(readLastSignIn(storage)?.avatar).toBeNull();
   });
 
   it('forgets device identity without allowing an old session or in-flight avatar to recreate it', () => {
     const storage = createStorage();
-    const record = syncLastSignIn(storage, { ...passwordSession, user: { ...passwordSession.user, avatarUrl } });
+    const record = syncLastSignIn(storage, {
+      ...passwordSession,
+      user: { ...passwordSession.user, avatarUrl },
+    });
     if (!record) throw new Error('Expected a remembered record');
     forgetLastSignIn(storage);
     saveCachedSignInAvatar(storage, record, cachedAvatar);
     expect(syncLastSignIn(storage, passwordSession)).toBeNull();
     expect(readLastSignIn(storage)).toBeNull();
 
-    expect(syncLastSignIn(storage, { ...passwordSession, loginMethodAt: 43 })).toMatchObject({ savedAt: 43 });
+    expect(syncLastSignIn(storage, { ...passwordSession, loginMethodAt: 43 })).toMatchObject({
+      savedAt: 43,
+    });
     expect(syncLastSignIn(storage, passwordSession)).toBeNull();
     expect(readLastSignIn(storage)?.savedAt).toBe(43);
   });
@@ -124,8 +148,12 @@ describe('last sign-in storage', () => {
 describe('last sign-in view', () => {
   it('holds a neutral placeholder for hydration and while the remembered OAuth provider loads', () => {
     expect(choose({ mounted: false, record: null })).toBe('placeholder');
-    expect(choose({ record: oauthRecord, providerStatus: 'idle', providerEnabled: false })).toBe('placeholder');
-    expect(choose({ record: oauthRecord, providerStatus: 'pending', providerEnabled: false })).toBe('placeholder');
+    expect(choose({ record: oauthRecord, providerStatus: 'idle', providerEnabled: false })).toBe(
+      'placeholder',
+    );
+    expect(choose({ record: oauthRecord, providerStatus: 'pending', providerEnabled: false })).toBe(
+      'placeholder',
+    );
     expect(choose({ record: oauthRecord })).toBe('tile');
   });
 
@@ -137,19 +165,28 @@ describe('last sign-in view', () => {
     expect(choose({ mode: 'password' })).toBe('form');
     expect(choose({ record: null })).toBe('form');
     expect(choose({ record: oauthRecord, providerEnabled: false })).toBe('form');
-    expect(choose({ record: { ...passwordRecord, method: 'passkey' }, passkeyAvailable: false })).toBe('form');
+    expect(
+      choose({ record: { ...passwordRecord, method: 'passkey' }, passkeyAvailable: false }),
+    ).toBe('form');
   });
 });
 
 describe('passkey continuation', () => {
-  it.each([false, undefined])('does not treat %s as a successful verification', async (verified) => {
-    const authenticate = vi.fn(async () => verified);
-    expect(await authenticatePasskey(' member ', authenticate)).toBe(false);
-    expect(authenticate).toHaveBeenCalledWith('member');
-  });
+  it.each([false, undefined])(
+    'does not treat %s as a successful verification',
+    async (verified) => {
+      const authenticate = vi.fn(async () => verified);
+      expect(await authenticatePasskey(' member ', authenticate)).toBe(false);
+      expect(authenticate).toHaveBeenCalledWith('member');
+    },
+  );
 
   it('accepts explicit verification and lets errors fall through to the login error handler', async () => {
     expect(await authenticatePasskey('member', async () => true)).toBe(true);
-    await expect(authenticatePasskey('member', async () => { throw new Error('cancelled'); })).rejects.toThrow('cancelled');
+    await expect(
+      authenticatePasskey('member', async () => {
+        throw new Error('cancelled');
+      }),
+    ).rejects.toThrow('cancelled');
   });
 });

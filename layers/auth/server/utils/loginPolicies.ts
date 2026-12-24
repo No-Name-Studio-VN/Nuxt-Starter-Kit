@@ -20,7 +20,9 @@ export function registerLoginPolicy(policy: LoginPolicy): void {
  * host does not know, is returned at once. A policy that throws fails the sign-in.
  */
 export async function runLoginPolicies(ctx: LoginPolicyContext): Promise<LoginPolicyOutcome> {
-  const policies = loginPolicies.list().filter((policy) => !policy.methods || policy.methods.includes(ctx.method));
+  const policies = loginPolicies
+    .list()
+    .filter((policy) => !policy.methods || policy.methods.includes(ctx.method));
 
   for (const policy of policies) {
     const outcome = await policy.run(ctx);

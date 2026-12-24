@@ -26,8 +26,17 @@ export async function cacheSignInAvatar(url: string): Promise<string | undefined
     const context = canvas.getContext('2d');
     const size = Math.min(image.naturalWidth, image.naturalHeight);
     if (!context || !size) return;
-    context.drawImage(image, (image.naturalWidth - size) / 2, (image.naturalHeight - size) / 2,
-      size, size, 0, 0, AVATAR_SIZE, AVATAR_SIZE);
+    context.drawImage(
+      image,
+      (image.naturalWidth - size) / 2,
+      (image.naturalHeight - size) / 2,
+      size,
+      size,
+      0,
+      0,
+      AVATAR_SIZE,
+      AVATAR_SIZE,
+    );
     return canvas.toDataURL('image/webp', 0.8);
   } catch {
     return undefined;

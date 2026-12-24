@@ -195,8 +195,13 @@ describe('completeSignIn', () => {
     expect(evidence).toMatchObject([{ method: 'oauth', oauth, user: { id: 1 } }]);
     expect(setUserSession).toHaveBeenCalledExactlyOnceWith(event, {
       user: {
-        id: 1, username: 'member', name: 'Member', isAdmin: true, skipLockOnInit: true,
-        onboardingPending: false, avatarUrl: '',
+        id: 1,
+        username: 'member',
+        name: 'Member',
+        isAdmin: true,
+        skipLockOnInit: true,
+        onboardingPending: false,
+        avatarUrl: '',
       },
       loginMethod: 'oauth',
       loginProvider: '',

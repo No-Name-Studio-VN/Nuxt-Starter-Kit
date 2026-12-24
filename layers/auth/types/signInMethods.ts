@@ -25,7 +25,11 @@ export interface SignInMethod {
   /** Creates the user and their first credential together. */
   createWithSecret?(data: CreateUserInput & OnboardingPendingInput, secret: string): Promise<User>;
   /** Saves the profile and replacement credential together, if the user exists. */
-  updateWithSecret?(data: UserUpdateInput, secret: string, cleanup?: BatchItem<'sqlite'>): Promise<User | undefined>;
+  updateWithSecret?(
+    data: UserUpdateInput,
+    secret: string,
+    cleanup?: BatchItem<'sqlite'>,
+  ): Promise<User | undefined>;
 }
 
 /** Method layers augment this interface with evidence specific to their sign-ins. */

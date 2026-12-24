@@ -1,4 +1,7 @@
-import { lastSignInSchema, signInAvatarUrlSchema } from '#layers/auth/shared/schemas/lastSignInSchema';
+import {
+  lastSignInSchema,
+  signInAvatarUrlSchema,
+} from '#layers/auth/shared/schemas/lastSignInSchema';
 import type {
   LastSignIn,
   LastSignInSession,
@@ -51,7 +54,10 @@ export function forgetLastSignIn(storage?: LastSignInStorage) {
   }
 }
 
-export function syncLastSignIn(storage: LastSignInStorage | undefined, session: LastSignInSession | null) {
+export function syncLastSignIn(
+  storage: LastSignInStorage | undefined,
+  session: LastSignInSession | null,
+) {
   if (!storage || !session?.user) return null;
   const { username, name, avatarUrl } = session.user;
   const source = signInAvatarUrlSchema.safeParse(avatarUrl).data ?? null;
@@ -63,9 +69,11 @@ export function syncLastSignIn(storage: LastSignInStorage | undefined, session: 
     avatarUrl: source,
     savedAt: session.loginMethodAt,
   };
-  const record = lastSignInSchema.safeParse(session.loginMethod === 'oauth'
-    ? { ...account, method: session.loginMethod, provider: session.loginProvider }
-    : { ...account, method: session.loginMethod });
+  const record = lastSignInSchema.safeParse(
+    session.loginMethod === 'oauth'
+      ? { ...account, method: session.loginMethod, provider: session.loginProvider }
+      : { ...account, method: session.loginMethod },
+  );
   if (!record.success) return null;
 
   const next = record.data;
@@ -80,7 +88,11 @@ export function syncLastSignIn(storage: LastSignInStorage | undefined, session: 
   }
 }
 
-export function saveCachedSignInAvatar(storage: LastSignInStorage, record: LastSignIn, avatar: string) {
+export function saveCachedSignInAvatar(
+  storage: LastSignInStorage,
+  record: LastSignIn,
+  avatar: string,
+) {
   try {
     // Do not restore a forgotten account or overwrite a newer sign-in while the image loads.
     const current = readLastSignIn(storage);
@@ -93,7 +105,16 @@ export function saveCachedSignInAvatar(storage: LastSignInStorage, record: LastS
 }
 
 export function chooseLastSignInView(options: LastSignInViewOptions): LastSignInView {
-  const { mounted, hasStep, hasMessage, mode, record, providerStatus, providerEnabled, passkeyAvailable } = options;
+  const {
+    mounted,
+    hasStep,
+    hasMessage,
+    mode,
+    record,
+    providerStatus,
+    providerEnabled,
+    passkeyAvailable,
+  } = options;
   if (hasStep || hasMessage || mode !== 'auto') return 'form';
   if (!mounted) return 'placeholder';
   if (!record) return 'form';

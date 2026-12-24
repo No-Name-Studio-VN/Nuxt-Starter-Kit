@@ -11,8 +11,14 @@ const emit = defineEmits<LastSignInTileEmits>();
 
 const { t } = useI18n();
 const reducedMotion = usePreferredReducedMotion();
-const initials = computed(() => props.record.name.split(/\s+/).slice(0, 2)
-  .map((word) => Array.from(word)[0]).join('').toUpperCase());
+const initials = computed(() =>
+  props.record.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join('')
+    .toUpperCase(),
+);
 </script>
 
 <template>
@@ -29,7 +35,7 @@ const initials = computed(() => props.record.name.split(/\s+/).slice(0, 2)
       <Button
         type="button"
         variant="outline"
-        class="h-auto min-h-16 w-full justify-start gap-3 px-3 py-2.5 text-left motion-reduce:transition-none"
+        class="h-auto min-h-16 w-full justify-start gap-3 px-3 py-2.5 text-left"
         data-last-sign-in-continue
         :aria-label="t('auth.last_sign_in_continue', { name: record.name, method: label })"
         :aria-busy="pending"
@@ -41,7 +47,9 @@ const initials = computed(() => props.record.name.split(/\s+/).slice(0, 2)
             <AvatarImage v-if="record.avatar" :src="record.avatar" alt="" class="object-cover" />
             <AvatarFallback>{{ initials }}</AvatarFallback>
           </Avatar>
-          <span class="absolute -right-1 -bottom-1 flex size-5 items-center justify-center rounded-full border bg-background text-foreground">
+          <span
+            class="absolute -right-1 -bottom-1 flex size-5 items-center justify-center rounded-full border bg-background text-foreground"
+          >
             <slot name="icon" />
           </span>
         </span>
@@ -49,7 +57,11 @@ const initials = computed(() => props.record.name.split(/\s+/).slice(0, 2)
           <span class="truncate font-semibold">{{ record.name }}</span>
           <span class="truncate text-xs font-normal text-muted-foreground">{{ label }}</span>
         </span>
-        <LoaderCircle v-if="pending" class="text-muted-foreground motion-safe:animate-spin" aria-hidden="true" />
+        <LoaderCircle
+          v-if="pending"
+          class="text-muted-foreground motion-safe:animate-spin"
+          aria-hidden="true"
+        />
         <ChevronRight v-else class="text-muted-foreground" aria-hidden="true" />
       </Button>
     </div>
@@ -57,19 +69,21 @@ const initials = computed(() => props.record.name.split(/\s+/).slice(0, 2)
     <Button
       type="button"
       variant="outline"
-      class="h-10 w-full motion-reduce:transition-none"
+      class="h-10 w-full"
       :disabled="pending"
       @click="emit('alternate')"
     >
       {{ t('auth.last_sign_in_alternate') }}
     </Button>
 
-    <p class="mt-auto flex flex-wrap items-center justify-center gap-x-1 text-xs text-muted-foreground">
+    <p
+      class="mt-auto flex flex-wrap items-center justify-center gap-x-1 text-xs text-muted-foreground"
+    >
       {{ t('auth.last_sign_in_not_you') }}
       <Button
         type="button"
         variant="link"
-        class="h-auto min-h-6 px-0 py-1 text-xs text-muted-foreground underline motion-reduce:transition-none"
+        class="h-auto min-h-6 px-0 py-1 text-xs text-muted-foreground underline"
         :disabled="pending"
         @click="emit('forget')"
       >

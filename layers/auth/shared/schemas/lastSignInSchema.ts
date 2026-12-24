@@ -1,7 +1,10 @@
 import { z } from 'zod';
 
 export const signInAvatarUrlSchema = z.url({ protocol: /^https?$/ }).max(1024);
-const cachedAvatarSchema = z.string().max(32_768).regex(/^data:image\/(?:webp|png);base64,[a-z0-9+/]+=*$/i);
+const cachedAvatarSchema = z
+  .string()
+  .max(32_768)
+  .regex(/^data:image\/(?:webp|png);base64,[a-z0-9+/]+=*$/i);
 const avatarSchema = z.union([signInAvatarUrlSchema, cachedAvatarSchema]).nullable();
 export const signInIdentifierSchema = z.string().regex(/^[a-z][a-z0-9_-]{0,63}$/);
 

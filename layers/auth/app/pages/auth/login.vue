@@ -211,7 +211,7 @@ watch(
             type="button"
             variant="ghost"
             size="sm"
-            class="self-start text-muted-foreground motion-reduce:transition-none"
+            class="self-start text-muted-foreground"
             :disabled="isLoading"
             @click="returnToLastSignIn"
           >

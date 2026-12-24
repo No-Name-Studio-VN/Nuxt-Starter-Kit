@@ -5,7 +5,9 @@ const origin = 'https://app.example.test';
 
 describe('client safe redirects', () => {
   it('accepts absolute same-origin URLs on the server when given the request origin', () => {
-    expect(safeRedirectPath(`${origin}/dashboard?tab=profile#top`, '/', origin)).toBe('/dashboard?tab=profile#top');
+    expect(safeRedirectPath(`${origin}/dashboard?tab=profile#top`, '/', origin)).toBe(
+      '/dashboard?tab=profile#top',
+    );
   });
 
   it('honors the caller’s fallback for invalid or off-origin targets', () => {

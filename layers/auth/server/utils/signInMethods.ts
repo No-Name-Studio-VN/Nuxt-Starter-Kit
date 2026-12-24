@@ -51,7 +51,8 @@ export function onlySignInMethodError() {
   return apiError({
     status: 400,
     statusText: 'Bad Request',
-    message: 'Bad Request. This is your only way to sign in. Add another sign-in method before removing it.',
+    message:
+      'Bad Request. This is your only way to sign in. Add another sign-in method before removing it.',
     code: 'ONLY_SIGNIN_METHOD',
   });
 }

@@ -12,15 +12,19 @@ export default defineNuxtPlugin(() => {
     if (!storage) return;
 
     let triedAvatar = '';
-    watch(session, async (value) => {
-      const record = syncLastSignIn(storage, value);
-      if (!record?.avatarUrl || record.avatar !== record.avatarUrl) return;
-      const attempt = `${record.savedAt}:${record.avatarUrl}`;
-      if (attempt === triedAvatar) return;
-      triedAvatar = attempt;
+    watch(
+      session,
+      async (value) => {
+        const record = syncLastSignIn(storage, value);
+        if (!record?.avatarUrl || record.avatar !== record.avatarUrl) return;
+        const attempt = `${record.savedAt}:${record.avatarUrl}`;
+        if (attempt === triedAvatar) return;
+        triedAvatar = attempt;
 
-      const avatar = await cacheSignInAvatar(record.avatarUrl);
-      if (avatar) saveCachedSignInAvatar(storage, record, avatar);
-    }, { immediate: true });
+        const avatar = await cacheSignInAvatar(record.avatarUrl);
+        if (avatar) saveCachedSignInAvatar(storage, record, avatar);
+      },
+      { immediate: true },
+    );
   });
 });

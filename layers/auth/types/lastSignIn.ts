@@ -6,7 +6,10 @@ import type { lastSignInSchema } from '#layers/auth/shared/schemas/lastSignInSch
 export type LastSignIn = z.infer<typeof lastSignInSchema>;
 export type RememberedSignInMethodId = LastSignIn['method'];
 
-export interface LastSignInSession extends Pick<UserSession, 'loginMethod' | 'loginProvider' | 'loginMethodAt'> {
+export interface LastSignInSession extends Pick<
+  UserSession,
+  'loginMethod' | 'loginProvider' | 'loginMethodAt'
+> {
   user?: {
     username: string;
     name: string;

@@ -33,7 +33,11 @@ export function safeRedirectPath(
 
   try {
     const target = new URL(rawValue, origin);
-    if (target.origin !== origin || !target.pathname.startsWith('/') || target.pathname.startsWith('//')) {
+    if (
+      target.origin !== origin ||
+      !target.pathname.startsWith('/') ||
+      target.pathname.startsWith('//')
+    ) {
       return fallback;
     }
 
