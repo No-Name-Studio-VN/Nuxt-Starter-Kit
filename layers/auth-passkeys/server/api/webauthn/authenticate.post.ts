@@ -29,7 +29,8 @@ const handler = defineWebAuthnAuthenticateEventHandler({
     const result = signInUsernameSchema.safeParse(userName);
     if (!result.success) return [];
 
-    const user = await userService.getByUsername(result.data) ??
+    const user =
+      (await userService.getByUsername(result.data)) ??
       (userName === result.data ? undefined : await userService.getByUsername(userName));
     if (!user) {
       return [];
@@ -81,7 +82,9 @@ const handler = defineWebAuthnAuthenticateEventHandler({
       });
     }
 
-    await useDB().update(tables.credentials).set({ lastUsedAt: new Date() })
+    await useDB()
+      .update(tables.credentials)
+      .set({ lastUsedAt: new Date() })
       .where(eq(tables.credentials.id, credential.id));
   },
 });

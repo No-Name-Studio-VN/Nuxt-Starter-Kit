@@ -23,8 +23,13 @@ function passkeyName(passkey: PasskeyModel) {
 }
 
 function passkeyDescription(passkey: PasskeyModel) {
-  const parts = [t('settings.passkeys.created_on', { date: formatDate(passkey.createdAt, locale.value) })];
-  if (passkey.lastUsedAt) parts.push(t('settings.passkeys.last_used_on', { date: formatDate(passkey.lastUsedAt, locale.value) }));
+  const parts = [
+    t('settings.passkeys.created_on', { date: formatDate(passkey.createdAt, locale.value) }),
+  ];
+  if (passkey.lastUsedAt)
+    parts.push(
+      t('settings.passkeys.last_used_on', { date: formatDate(passkey.lastUsedAt, locale.value) }),
+    );
   if (props.onlySignInMethod) parts.push(t('settings.passkeys.only_sign_in_note'));
   return parts.join(' · ');
 }

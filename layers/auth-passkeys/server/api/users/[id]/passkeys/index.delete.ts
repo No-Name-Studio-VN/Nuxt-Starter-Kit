@@ -29,19 +29,33 @@ export default defineEventHandler(async (event) => {
   const { credentialId } = result.data;
 
   const { credentials } = tables;
-  const ownedCredential = and(eq(credentials.id, credentialId), eq(credentials.userId, sessionUser.id));
-  const deleted = await db.delete(credentials).where(and(
-    ownedCredential,
-    hasOtherSignInMethod(sessionUser.id, { methodId: 'passkey', credentialId }),
-  )).returning({ id: credentials.id }).get();
+  const ownedCredential = and(
+    eq(credentials.id, credentialId),
+    eq(credentials.userId, sessionUser.id),
+  );
+  const deleted = await db
+    .delete(credentials)
+    .where(
+      and(
+        ownedCredential,
+        hasOtherSignInMethod(sessionUser.id, { methodId: 'passkey', credentialId }),
+      ),
+    )
+    .returning({ id: credentials.id })
+    .get();
 
   if (!deleted) {
-    const credential = await db.select({ id: credentials.id }).from(credentials).where(ownedCredential).get();
+    const credential = await db
+      .select({ id: credentials.id })
+      .from(credentials)
+      .where(ownedCredential)
+      .get();
     if (!credential) {
       throw apiError({
         status: 404,
         statusText: 'Not Found',
-        message: 'Not Found. The specified passkey was not found or does not belong to this account.',
+        message:
+          'Not Found. The specified passkey was not found or does not belong to this account.',
         code: 'PASSKEY_NOT_FOUND',
       });
     }

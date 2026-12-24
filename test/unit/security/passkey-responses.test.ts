@@ -51,7 +51,8 @@ describe('client-safe WebAuthn responses', () => {
       updatedAt: null,
     };
     vi.mocked(userService.getByUsername).mockImplementation(async (username) =>
-      username === member.username ? member : undefined);
+      username === member.username ? member : undefined,
+    );
 
     expect(await options.allowCredentials({}, '  MemBer ')).toEqual([{ id, transports }]);
     expect(select).toHaveBeenCalledWith({ id: credentials.id, transports: credentials.transports });

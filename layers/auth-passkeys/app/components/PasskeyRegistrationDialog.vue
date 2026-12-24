@@ -15,9 +15,12 @@ const { register, isSupported } = useWebAuthn({ registerEndpoint: props.register
 const isLoading = shallowRef(false);
 const errorKey = shallowRef('');
 
-watch(() => props.open, () => {
-  errorKey.value = '';
-});
+watch(
+  () => props.open,
+  () => {
+    errorKey.value = '';
+  },
+);
 
 function updateOpen(open: boolean) {
   if (!isLoading.value) emit('update:open', open);
@@ -48,7 +51,10 @@ async function createPasskey() {
     const { code } = parseApiError(error);
     if (code === 'PASSKEY_ALREADY_EXISTS' || code === 'ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED') {
       errorKey.value = 'settings.passkeys.already_registered';
-    } else if (error instanceof Error && (error.name === 'NotAllowedError' || error.name === 'AbortError')) {
+    } else if (
+      error instanceof Error &&
+      (error.name === 'NotAllowedError' || error.name === 'AbortError')
+    ) {
       errorKey.value = 'settings.passkeys.add_canceled';
     } else {
       errorKey.value = 'settings.passkeys.add_failed';
@@ -72,8 +78,16 @@ function skipPasskey() {
     <DialogContent
       :show-close-button="false"
       class="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-md"
-      @escape-key-down="(event) => { if (isLoading) event.preventDefault(); }"
-      @interact-outside="(event) => { if (isLoading) event.preventDefault(); }"
+      @escape-key-down="
+        (event) => {
+          if (isLoading) event.preventDefault();
+        }
+      "
+      @interact-outside="
+        (event) => {
+          if (isLoading) event.preventDefault();
+        }
+      "
     >
       <DialogHeader>
         <DialogTitle>{{ t('settings.passkeys.add') }}</DialogTitle>
@@ -84,7 +98,9 @@ function skipPasskey() {
       </Alert>
       <DialogFooter>
         <DialogClose v-if="registerEndpoint" as-child>
-          <Button type="button" variant="outline" :disabled="isLoading">{{ t('settings.cancel') }}</Button>
+          <Button type="button" variant="outline" :disabled="isLoading">{{
+            t('settings.cancel')
+          }}</Button>
         </DialogClose>
         <Button v-else type="button" variant="outline" :disabled="isLoading" @click="skipPasskey">
           {{ t('settings.passkeys.skip') }}

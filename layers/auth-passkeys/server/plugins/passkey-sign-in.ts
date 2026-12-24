@@ -3,10 +3,15 @@ import { registerSignInMethod } from '#layers/auth/server/utils/signInMethods';
 
 function countPasskeys(userId: number, excludeCredentialId?: string) {
   const { credentials } = tables;
-  return useDB().select({ total: count() }).from(credentials).where(and(
-    eq(credentials.userId, userId),
-    excludeCredentialId === undefined ? undefined : ne(credentials.id, excludeCredentialId),
-  ));
+  return useDB()
+    .select({ total: count() })
+    .from(credentials)
+    .where(
+      and(
+        eq(credentials.userId, userId),
+        excludeCredentialId === undefined ? undefined : ne(credentials.id, excludeCredentialId),
+      ),
+    );
 }
 
 export default defineNitroPlugin(() => {

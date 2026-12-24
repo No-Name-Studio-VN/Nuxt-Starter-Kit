@@ -25,27 +25,38 @@ it('shows the last successful sign-in only on the passkey that authenticated', a
       )
     `);
     const db = drizzle(client);
-    await db.insert(credentials).values(['used', 'unused'].map((id) => ({
-      id,
-      userId: 1,
-      publicKey: 'public-key',
-      counter: 0,
-      backedUp: false,
-      transports: ['internal'],
-    })));
+    await db.insert(credentials).values(
+      ['used', 'unused'].map((id) => ({
+        id,
+        userId: 1,
+        publicKey: 'public-key',
+        counter: 0,
+        backedUp: false,
+        transports: ['internal'],
+      })),
+    );
     const user = { id: 1 };
     const defineAuthenticateHandler = vi.fn((options: unknown) => options);
     vi.stubGlobal('defineWebAuthnAuthenticateEventHandler', defineAuthenticateHandler);
-    vi.stubGlobal('defineEventHandler', (handler: (event: RequestEvent) => Promise<unknown>) => handler);
+    vi.stubGlobal(
+      'defineEventHandler',
+      (handler: (event: RequestEvent) => Promise<unknown>) => handler,
+    );
     vi.stubGlobal('requireUserSession', async () => ({ user }));
     vi.stubGlobal('success', success);
     vi.stubGlobal('createError', createError);
     vi.stubGlobal('tables', { credentials });
     vi.stubGlobal('useDB', () => db);
     await import('../../../layers/auth-passkeys/server/api/webauthn/authenticate.post');
-    const { default: listPasskeys } = await import('../../../layers/auth-passkeys/server/api/users/[id]/passkeys/index.get');
+    const { default: listPasskeys } =
+      await import('../../../layers/auth-passkeys/server/api/users/[id]/passkeys/index.get');
     const options = defineAuthenticateHandler.mock.calls[0]?.[0];
-    if (!options || typeof options !== 'object' || !('onSuccess' in options) || typeof options.onSuccess !== 'function') {
+    if (
+      !options ||
+      typeof options !== 'object' ||
+      !('onSuccess' in options) ||
+      typeof options.onSuccess !== 'function'
+    ) {
       throw new Error('Missing successful authentication callback');
     }
 
@@ -66,7 +77,8 @@ it('shows the last successful sign-in only on the passkey that authenticated', a
       error: { status: 403, message: 'Sign-in denied', code: 'TEST_SIGN_IN_DENIED' },
     });
     await expect(options.onSuccess(event, authenticated)).rejects.toMatchObject({
-      status: 403, data: { error: { code: 'TEST_SIGN_IN_DENIED' } },
+      status: 403,
+      data: { error: { code: 'TEST_SIGN_IN_DENIED' } },
     });
     await expect(listPasskeys(event)).resolves.toMatchObject({
       data: expect.arrayContaining([expect.objectContaining({ id: 'used', lastUsedAt: null })]),

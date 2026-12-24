@@ -5,7 +5,10 @@ import { Item, ItemMedia } from '@/components/ui/item';
 import SecurityCard from '#layers/auth/app/components/settings/SecurityCard.vue';
 import PasskeyRegistrationDialog from '../PasskeyRegistrationDialog.vue';
 import PasskeyList from './PasskeyList.vue';
-import type { DeletePasskeyResponse, PasskeyModel } from '#layers/auth-passkeys/types/models/passkey';
+import type {
+  DeletePasskeyResponse,
+  PasskeyModel,
+} from '#layers/auth-passkeys/types/models/passkey';
 import type { SettingsSectionProps } from '#layers/auth/types/settings';
 import { apiRequest } from '#layers/server-core/app/utils/apiRequest';
 import { parseApiError } from '#layers/server-core/app/utils/apiError';
@@ -19,7 +22,11 @@ const selectedId = shallowRef<string>();
 const heading = useTemplateRef('heading');
 const endpoint = computed(() => `/api/users/${props.profile.id}/passkeys`);
 
-const { data: passkeys, status, refresh } = useLazyAsyncData(
+const {
+  data: passkeys,
+  status,
+  refresh,
+} = useLazyAsyncData(
   () => `settings:passkeys:${props.profile.id}`,
   async (_nuxtApp, { signal }) => {
     const response = await apiRequest<ApiResponse<PasskeyModel[]>>(endpoint.value, { signal });
@@ -35,9 +42,9 @@ const statusLabel = computed(() => {
   return t('settings.passkeys.count', passkeys.value.length);
 });
 
-const canRemovePasskey = computed(() => (
-  Object.values(props.profile.signInMethods).reduce((sum, count) => sum + count, 0) > 1
-));
+const canRemovePasskey = computed(
+  () => Object.values(props.profile.signInMethods).reduce((sum, count) => sum + count, 0) > 1,
+);
 
 async function refreshSignInMethods() {
   await Promise.all([refresh(), props.refresh()]);
@@ -49,7 +56,8 @@ function onPasskeyCreated() {
 }
 
 function setRemoveOpen(id: string, open: boolean) {
-  if (!removing.value && (!open || canRemovePasskey.value)) selectedId.value = open ? id : undefined;
+  if (!removing.value && (!open || canRemovePasskey.value))
+    selectedId.value = open ? id : undefined;
 }
 
 async function removePasskey(id: string) {
@@ -71,7 +79,10 @@ async function removePasskey(id: string) {
   } catch (error) {
     const { code } = parseApiError(error);
     if (code === 'ONLY_SIGNIN_METHOD' || code === 'PASSKEY_NOT_FOUND') {
-      const key = code === 'ONLY_SIGNIN_METHOD' ? 'settings.passkeys.only_sign_in' : 'settings.passkeys.not_found';
+      const key =
+        code === 'ONLY_SIGNIN_METHOD'
+          ? 'settings.passkeys.only_sign_in'
+          : 'settings.passkeys.not_found';
       toast.error(t(key));
       selectedId.value = undefined;
       await refreshSignInMethods();
@@ -92,7 +103,9 @@ async function removePasskey(id: string) {
     :positive="status !== 'error' && !!passkeys?.length"
   >
     <template #title>
-      <span ref="heading" class="focus-visible:outline-ring" tabindex="-1">{{ t('settings.passkeys.title') }}</span>
+      <span ref="heading" class="focus-visible:outline-ring" tabindex="-1">{{
+        t('settings.passkeys.title')
+      }}</span>
     </template>
     <template #before>
       <div v-if="status === 'error'" class="px-5 py-3.5">
@@ -114,9 +127,16 @@ async function removePasskey(id: string) {
       </p>
     </template>
     <template #default>
-      <PasskeyList v-if="passkeys?.length" :passkeys="passkeys" :only-sign-in-method="!canRemovePasskey">
+      <PasskeyList
+        v-if="passkeys?.length"
+        :passkeys="passkeys"
+        :only-sign-in-method="!canRemovePasskey"
+      >
         <template #actions="{ passkey, label }">
-          <AlertDialog :open="selectedId === passkey.id" @update:open="setRemoveOpen(passkey.id, $event)">
+          <AlertDialog
+            :open="selectedId === passkey.id"
+            @update:open="setRemoveOpen(passkey.id, $event)"
+          >
             <AlertDialogTrigger as-child>
               <Button
                 type="button"
@@ -136,8 +156,15 @@ async function removePasskey(id: string) {
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel :disabled="removing">{{ t('settings.cancel') }}</AlertDialogCancel>
-                <Button type="button" variant="destructive" :disabled="removing || !canRemovePasskey" @click="removePasskey(passkey.id)">
+                <AlertDialogCancel :disabled="removing">{{
+                  t('settings.cancel')
+                }}</AlertDialogCancel>
+                <Button
+                  type="button"
+                  variant="destructive"
+                  :disabled="removing || !canRemovePasskey"
+                  @click="removePasskey(passkey.id)"
+                >
                   <Spinner v-if="removing" data-icon="inline-start" aria-hidden="true" />
                   {{ t('settings.passkeys.remove') }}
                 </Button>
@@ -158,7 +185,7 @@ async function removePasskey(id: string) {
             <Button
               type="button"
               variant="ghost"
-              class="h-auto w-full justify-start gap-3 rounded-t-none rounded-b-xl px-5 py-3 text-muted-foreground focus-visible:ring-inset motion-reduce:transition-none"
+              class="h-auto w-full justify-start gap-3 rounded-t-none rounded-b-xl px-5 py-3 text-muted-foreground focus-visible:ring-inset"
               :disabled="removing"
             >
               <ItemMedia variant="icon" class="rounded-md border-dashed bg-transparent">
