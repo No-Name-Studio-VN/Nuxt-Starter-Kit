@@ -1,0 +1,85 @@
+{
+  "extends": "stylelint-config-recommended",
+  "ignoreFiles": [
+    "**/.nuxt/**",
+    "**/.output/**",
+    "**/dist/**",
+    "**/dist-ssr/**",
+    "**/node_modules/**",
+    "**/.wrangler/**",
+    "**/.data/**",
+    "**/coverage/**",
+    "**/*.min.css",
+    "app/components/ui/**",
+    "layers/*/app/components/ui/**",
+    "content/**",
+    "skills/**",
+    "server/db/migrations/**",
+    "packages/*/test/fixtures/**"
+  ],
+  "rules": {
+    "at-rule-no-unknown": [
+      true,
+      {
+        "ignoreAtRules": [
+          "apply",
+          "config",
+          "custom-variant",
+          "plugin",
+          "reference",
+          "slot",
+          "source",
+          "theme",
+          "utility",
+          "variant"
+        ]
+      }
+    ],
+    "nesting-selector-no-missing-scoping-root": [true, { "ignoreAtRules": ["utility"] }],
+    "no-invalid-position-at-import-rule": [true, { "ignoreAtRules": ["source"] }],
+    "no-invalid-position-declaration": [true, { "ignoreAtRules": ["utility"] }],
+    "declaration-property-value-no-unknown": [
+      true,
+      {
+        "ignoreProperties": {
+          "/.*/": ["/\\btheme\\(/", "/--(?:alpha|spacing|value|modifier)\\(/", "/\\bv-bind\\(/"]
+        }
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["app/assets/css/tailwind.css"],
+      "languageOptions": {
+        "syntax": {
+          "atRules": {
+            "apply": {
+              "prelude": "[ <custom-ident> [ '[' <length> ']' | '/' <number> ]? ]+"
+            }
+          }
+        }
+      }
+    },
+    {
+      "files": ["packages/kit-manager-macos/KitManager/Resources/Diff/diff.css"],
+      "languageOptions": {
+        "syntax": {
+          "types": {
+            "system-color": "| -apple-system-control-background | -apple-system-secondary-label | -apple-system-separator"
+          }
+        }
+      }
+    },
+    {
+      "files": ["**/*.vue"],
+      "customSyntax": "postcss-html",
+      "rules": {
+        "no-empty-source": null,
+        "selector-pseudo-class-no-unknown": [
+          true,
+          { "ignorePseudoClasses": ["deep", "global", "slotted"] }
+        ]
+      }
+    }
+  ]
+}

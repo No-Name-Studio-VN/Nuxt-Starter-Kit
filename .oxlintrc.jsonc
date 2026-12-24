@@ -5,6 +5,7 @@
     ".nuxt",
     ".output",
     "dist",
+    "dist-ssr",
     "node_modules",
     ".wrangler",
     ".data",
@@ -16,5 +17,6 @@
     "/content",
     "skills",
     "server/db/migrations",
+    "packages/*/test/fixtures",
   ],
 }

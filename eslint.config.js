@@ -1,4 +1,5 @@
 // @ts-check
+import { fileURLToPath } from 'node:url';
 import { createConfigForNuxt } from '@nuxt/eslint-config/flat';
 import betterTailwindcss from 'eslint-plugin-better-tailwindcss';
 import oxlint from 'eslint-plugin-oxlint';
@@ -9,8 +10,13 @@ export default createConfigForNuxt({
   // Global ignores (shadcn ui is generated; content/skills/migrations are not our source).
   .append({
     ignores: [
+      '**/.nuxt/**',
+      '**/.output/**',
       '**/dist/**',
       '**/dist-ssr/**',
+      '**/node_modules/**',
+      '**/.wrangler/**',
+      '**/.data/**',
       '**/coverage/**',
       'app/components/ui/**',
       'layers/*/app/components/ui/**',
@@ -23,12 +29,17 @@ export default createConfigForNuxt({
       '**/*.min.js',
     ],
   })
-  .override('nuxt/vue/rules', {
-    files: ['app/pages/**/*.vue', 'app/layouts/**/*.vue'],
-    rules: { 'vue/multi-word-component-names': 'off' },
-  })
+  .override('nuxt/disables/routes', (config) => ({
+    ...config,
+    files: [
+      ...(config.files ?? []),
+      'layers/*/app/{app,error}.vue',
+      'layers/*/app/{pages,layouts}/**/*.vue',
+      'layers/*/app/components/*/**/*.vue',
+    ],
+  }))
   .append({
-    files: ['app/**/*.vue'],
+    files: ['app/**/*.vue', 'layers/*/app/**/*.vue'],
     plugins: { 'better-tailwindcss': betterTailwindcss },
     rules: {
       'better-tailwindcss/enforce-canonical-classes': 'error',
@@ -43,7 +54,11 @@ export default createConfigForNuxt({
       },
     },
   })
-  .append(...oxlint.configs['flat/recommended'])
+  .append(
+    ...(await oxlint.buildFromConfigFile(
+      fileURLToPath(new URL('.oxlintrc.jsonc', import.meta.url)),
+    )),
+  )
   .append({
     files: ['**/*.ts', '**/*.mts', '**/*.tsx', '**/*.vue'],
     rules: {
@@ -56,7 +71,8 @@ export default createConfigForNuxt({
   .append({
     files: ['**/*.vue'],
     rules: {
-      // oxfmt owns self-closing; keeping this on starts a formatter-vs-linter war.
+      // Oxfmt owns Vue tag layout and wrapping.
+      'vue/first-attribute-linebreak': 'off',
       'vue/html-self-closing': 'off',
       // Dual-script SFCs (module `<script>` + `<script setup>`) declare module-scope
       // consts that defineProps defaults reference. import/first reorders those below

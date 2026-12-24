@@ -16,12 +16,22 @@ const isGeneratedMigrationPath = (filePath) => {
 const quoteShellArgument = (filePath) => `'${filePath.replaceAll("'", "'\\''")}'`;
 
 export default {
-  '*.{js,mjs,cjs,ts,mts,cts,vue}': [
+  '*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}': [
     'oxlint --fix --config .oxlintrc.jsonc',
-    'eslint --fix',
+    'eslint --fix --no-warn-ignored',
     'oxfmt --write --no-error-on-unmatched-pattern',
   ],
-  '*.{json,jsonc,css,scss,md,yaml,yml}': (files) => {
+  '*.vue': [
+    'oxlint --fix --config .oxlintrc.jsonc',
+    'eslint --fix --no-warn-ignored',
+    'stylelint --fix --allow-empty-input --ignore-path .gitignore',
+    'oxfmt --write --no-error-on-unmatched-pattern',
+  ],
+  '*.css': [
+    'stylelint --fix --allow-empty-input --ignore-path .gitignore',
+    'oxfmt --write --no-error-on-unmatched-pattern',
+  ],
+  '*.{json,jsonc,html,scss,less,md,toml,yaml,yml}': (files) => {
     const formatableFiles = files.filter((filePath) => !isGeneratedMigrationPath(filePath));
 
     return formatableFiles.length > 0

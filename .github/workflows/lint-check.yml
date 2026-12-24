@@ -69,8 +69,12 @@ jobs:
         with:
           node-version: '26'
 
-      - name: Run ESLint
+      - name: Run lint checks
         run: pnpm run lint
+
+      - name: Check formatting
+        if: ${{ !cancelled() }}
+        run: pnpm run format:check
 
   typecheck:
     needs: setup
