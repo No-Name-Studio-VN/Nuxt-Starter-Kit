@@ -15,7 +15,13 @@ export default defineEventHandler(async (event) => {
     EmailVerificationTokenType.EmailVerification,
   );
 
-  if (!tokenRecord || !(await authTokenService.redeemEmailVerification(tokenRecord, EmailVerificationTokenType.EmailVerification))) {
+  if (
+    !tokenRecord ||
+    !(await authTokenService.redeemEmailVerification(
+      tokenRecord,
+      EmailVerificationTokenType.EmailVerification,
+    ))
+  ) {
     return sendRedirect(event, authRoutes.AUTH_LOGIN + '?error=invalid-token');
   }
 

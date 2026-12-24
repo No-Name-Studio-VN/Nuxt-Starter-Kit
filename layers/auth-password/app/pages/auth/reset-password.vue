@@ -154,7 +154,7 @@ useSeo({
               type="button"
               variant="ghost"
               size="icon"
-              class="absolute inset-y-0 right-0 h-10 w-10 text-muted-foreground hover:bg-transparent hover:text-foreground"
+              class="absolute inset-y-0 right-0 size-10 text-muted-foreground hover:bg-transparent hover:text-foreground"
               :aria-label="
                 $t(showPassword ? 'auth_password.hide_password' : 'auth_password.show_password')
               "
@@ -197,7 +197,7 @@ useSeo({
               type="button"
               variant="ghost"
               size="icon"
-              class="absolute inset-y-0 right-0 h-10 w-10 text-muted-foreground hover:bg-transparent hover:text-foreground"
+              class="absolute inset-y-0 right-0 size-10 text-muted-foreground hover:bg-transparent hover:text-foreground"
               :aria-label="
                 $t(
                   showConfirmPassword

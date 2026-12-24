@@ -9,7 +9,11 @@ import {
 } from '#layers/auth-password/shared/constants/passwordMessages';
 
 export default defineNuxtPlugin(() => {
-  registerExtension('auth:login:remembered', { id: 'password', order: 100, component: RememberedPasswordSignIn });
+  registerExtension('auth:login:remembered', {
+    id: 'password',
+    order: 100,
+    component: RememberedPasswordSignIn,
+  });
   registerExtension('auth:login:methods', {
     id: 'password',
     order: 200,

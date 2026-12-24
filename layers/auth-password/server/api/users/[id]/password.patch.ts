@@ -1,4 +1,7 @@
-import { changePasswordSchema, setPasswordSchema } from '#layers/auth-password/shared/schemas/passwordSchema';
+import {
+  changePasswordSchema,
+  setPasswordSchema,
+} from '#layers/auth-password/shared/schemas/passwordSchema';
 import userService from '#layers/auth/server/utils/database/user';
 import userPasswordService from '#layers/auth-password/server/utils/database/userPassword';
 import { getAuthorizedUserId } from '#layers/auth/server/utils/authorization';
@@ -46,10 +49,13 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const currentPassword = 'currentPassword' in result.data ? result.data.currentPassword : undefined;
-  if (changingPassword && (
-    typeof currentPassword !== 'string' || !(await userPasswordService.verify(userId, currentPassword))
-  )) {
+  const currentPassword =
+    'currentPassword' in result.data ? result.data.currentPassword : undefined;
+  if (
+    changingPassword &&
+    (typeof currentPassword !== 'string' ||
+      !(await userPasswordService.verify(userId, currentPassword)))
+  ) {
     throw apiError({
       status: 401,
       statusText: 'Unauthorized',

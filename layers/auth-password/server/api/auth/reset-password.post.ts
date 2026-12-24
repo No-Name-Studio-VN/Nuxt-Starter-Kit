@@ -1,5 +1,9 @@
 import authTokenService from '#layers/auth-password/server/utils/database/authToken';
-import { apiError, success, zodErrorToFieldErrors } from '#layers/server-core/server/utils/apiResponse';
+import {
+  apiError,
+  success,
+  zodErrorToFieldErrors,
+} from '#layers/server-core/server/utils/apiResponse';
 import { AuthTokenType } from '#layers/auth-password/shared/constants/authTokens';
 import { resetPasswordSchema } from '#layers/auth-password/shared/schemas/passwordSchema';
 
@@ -15,12 +19,13 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const invalidToken = () => apiError({
-    status: 400,
-    statusText: 'Bad Request',
-    message: 'The reset link is invalid or has expired.',
-    code: 'RESET_TOKEN_INVALID',
-  });
+  const invalidToken = () =>
+    apiError({
+      status: 400,
+      statusText: 'Bad Request',
+      message: 'The reset link is invalid or has expired.',
+      code: 'RESET_TOKEN_INVALID',
+    });
   const tokenRecord = await authTokenService.verifyToken(
     result.data.token,
     AuthTokenType.PasswordReset,

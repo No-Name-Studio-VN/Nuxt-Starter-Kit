@@ -128,7 +128,14 @@ describe('password sign-in method', () => {
 
     const nuxtRequire = createRequire(import.meta.resolve('nuxt'));
     const nitroRequire = createRequire(nuxtRequire.resolve('@nuxt/nitro-server'));
-    const { createApp, getRequestHeader, readBody, readValidatedBody, sendRedirect, toWebHandler }: typeof H3 = await import(
+    const {
+      createApp,
+      getRequestHeader,
+      readBody,
+      readValidatedBody,
+      sendRedirect,
+      toWebHandler,
+    }: typeof H3 = await import(
       createRequire(nitroRequire.resolve('nitropack/package.json')).resolve('h3')
     );
     vi.stubGlobal('getRequestHeader', getRequestHeader);
@@ -136,20 +143,32 @@ describe('password sign-in method', () => {
     vi.stubGlobal('readBody', readBody);
     vi.stubGlobal('readValidatedBody', readValidatedBody);
     vi.stubGlobal('sendRedirect', sendRedirect);
-    vi.stubGlobal('useRuntimeConfig', () => ({ botProtection: { provider: 'native-form-fixture' } }));
+    vi.stubGlobal('useRuntimeConfig', () => ({
+      botProtection: { provider: 'native-form-fixture' },
+    }));
 
-    const { registerBotProtectionProvider } = await import('../../../layers/bot-protection/server/utils/botProtection');
+    const { registerBotProtectionProvider } =
+      await import('../../../layers/bot-protection/server/utils/botProtection');
     const verify = vi.fn(({ token }) => token === 'form-token');
     registerBotProtectionProvider('native-form-fixture', verify);
-    const { default: middleware } = await import('../../../layers/bot-protection/server/middleware/botProtection');
-    const { default: handler } = await import('../../../layers/auth-password/server/api/auth/login-password.post');
+    const { default: middleware } =
+      await import('../../../layers/bot-protection/server/middleware/botProtection');
+    const { default: handler } =
+      await import('../../../layers/auth-password/server/api/auth/login-password.post');
     const app = createApp();
     app.use(middleware);
     app.use(handler);
-    const response = await toWebHandler(app)(new Request('http://localhost/api/auth/login-password', {
-      method: 'POST',
-      body: new URLSearchParams({ username: 'Alice', password: 'Secret#123', 'redirect-to': '/app', 'bot-protection-token': 'form-token' }),
-    }));
+    const response = await toWebHandler(app)(
+      new Request('http://localhost/api/auth/login-password', {
+        method: 'POST',
+        body: new URLSearchParams({
+          username: 'Alice',
+          password: 'Secret#123',
+          'redirect-to': '/app',
+          'bot-protection-token': 'form-token',
+        }),
+      }),
+    );
 
     expect(response.status).toBe(302);
     expect(response.headers.get('location')).toBe('/app');

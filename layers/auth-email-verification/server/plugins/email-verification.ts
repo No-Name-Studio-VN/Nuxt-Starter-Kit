@@ -90,7 +90,9 @@ export default defineNitroPlugin(() => {
         await queueVerificationEmail(event, user);
       } catch {
         // The profile change is already committed; the user can resend verification.
-        console.error('[Email Verification] Failed to prepare verification email after profile update.');
+        console.error(
+          '[Email Verification] Failed to prepare verification email after profile update.',
+        );
       }
     },
   });

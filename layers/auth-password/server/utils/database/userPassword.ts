@@ -20,17 +20,24 @@ class UserPasswordService {
   }
 
   private credentialMatch(userId: number, excludeCredentialId?: string) {
-    return excludeCredentialId === String(userId) ? sql`0` : eq(tables.userPasswords.userId, userId);
+    return excludeCredentialId === String(userId)
+      ? sql`0`
+      : eq(tables.userPasswords.userId, userId);
   }
 
   countCredentialsQuery(userId: number, excludeCredentialId?: string) {
-    return sql<number>`${this.db.select({ count: sql<number>`count(*)` }).from(tables.userPasswords)
+    return sql<number>`${this.db
+      .select({ count: sql<number>`count(*)` })
+      .from(tables.userPasswords)
       .where(this.credentialMatch(userId, excludeCredentialId))}`;
   }
 
   async getCredentialUpdatedAt(userId: number): Promise<Date | null> {
-    const row = await this.db.select({ updatedAt: tables.userPasswords.updatedAt })
-      .from(tables.userPasswords).where(this.credentialMatch(userId)).get();
+    const row = await this.db
+      .select({ updatedAt: tables.userPasswords.updatedAt })
+      .from(tables.userPasswords)
+      .where(this.credentialMatch(userId))
+      .get();
     return row?.updatedAt ?? null;
   }
 
@@ -92,17 +99,20 @@ class UserPasswordService {
 
   buildResetPasswordQuery(passwordHash: string, now: Date, userId: number, redeemable: SQL) {
     const { users, userPasswords } = tables;
-    return this.db.insert(userPasswords)
+    return this.db
+      .insert(userPasswords)
       .select(this.selectCredential(passwordHash, now).where(and(eq(users.id, userId), redeemable)))
       .onConflictDoUpdate({ target: userPasswords.userId, set: { passwordHash, updatedAt: now } });
   }
 
   async setInitial(userId: number, password: string): Promise<boolean> {
     const passwordHash = await hashPassword(password);
-    const row = await this.db.insert(tables.userPasswords)
+    const row = await this.db
+      .insert(tables.userPasswords)
       .values({ userId, passwordHash, updatedAt: new Date() })
       .onConflictDoNothing({ target: tables.userPasswords.userId })
-      .returning({ userId: tables.userPasswords.userId }).get();
+      .returning({ userId: tables.userPasswords.userId })
+      .get();
     return row !== undefined;
   }
 
