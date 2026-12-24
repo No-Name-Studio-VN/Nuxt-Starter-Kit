@@ -5,7 +5,20 @@
   <!-- 2. Vue component passed directly -->
   <component :is="name" v-else-if="!isStringName" :size="size" :class="cn(props.class)" />
 
-  <!-- 3. Emoji string -->
+  <!-- 3. Registered brand icon -->
+  <svg
+    v-else-if="brandPath"
+    viewBox="0 0 24 24"
+    :width="size"
+    :height="size"
+    fill="currentColor"
+    aria-hidden="true"
+    :class="cn(props.class)"
+  >
+    <path :d="brandPath" />
+  </svg>
+
+  <!-- 4. Emoji string -->
   <span
     v-else-if="isEmoji"
     :style="{ fontSize: `${size}px`, lineHeight: 1 }"
@@ -13,7 +26,7 @@
     >{{ name }}</span
   >
 
-  <!-- 4. Image URL or path -->
+  <!-- 5. Image URL or path -->
   <NuxtImg
     v-else-if="isImage"
     :src="imageSrc"
@@ -24,19 +37,20 @@
     loading="lazy"
   />
 
-  <!-- 5. File-type icon (useFileIcon) -->
+  <!-- 6. File-type icon (useFileIcon) -->
   <component :is="fileIcon" v-else-if="fileIcon" :size="size" :class="cn(props.class)" />
 
-  <!-- 6. Lucide icon string -->
+  <!-- 7. Lucide icon string -->
   <component :is="lucideIcon" v-else-if="lucideIcon" :size="size" :class="cn(props.class)" />
 
-  <!-- 7. Unresolved string → fallback -->
+  <!-- 8. Unresolved string → fallback -->
   <component :is="DEFAULT_ICON" v-else :size="size" :class="cn(props.class)" />
 </template>
 
 <script setup lang="ts">
 import { computed, type Component } from 'vue';
 import * as lucideIcons from '@lucide/vue';
+import { brandIcons } from '~/lib/brand-icons';
 import { cn } from '~/lib/utils';
 import { useFileIcon } from '~/composables/useFileIcon';
 
@@ -80,6 +94,13 @@ const iconRegistry: Record<string, unknown> = lucideIcons;
 const stringName = computed(() => (typeof props.name === 'string' ? props.name : undefined));
 
 const isStringName = computed(() => stringName.value !== undefined);
+const brandSlug = computed(() => {
+  const value = stringName.value;
+  const prefix = 'brand:';
+  return value?.startsWith(prefix) ? value.slice(prefix.length) : undefined;
+});
+const isBrandName = computed(() => brandSlug.value !== undefined);
+const brandPath = computed(() => brandIcons.get(brandSlug.value ?? ''));
 
 const isEmoji = computed(() => {
   const value = stringName.value;
@@ -89,20 +110,21 @@ const isEmoji = computed(() => {
 /** The resolved image source, or an empty string when the name is not an image. */
 const imageSrc = computed(() => {
   const value = stringName.value;
-  return value !== undefined && IMAGE_RE.test(value) ? value : '';
+  return value !== undefined && !isBrandName.value && IMAGE_RE.test(value) ? value : '';
 });
 
 const isImage = computed(() => imageSrc.value !== '');
 
 const fileIcon = computed<Component | undefined>(() => {
   const value = stringName.value;
-  if (value === undefined || isEmoji.value || isImage.value) return undefined;
+  if (value === undefined || isBrandName.value || isEmoji.value || isImage.value) return undefined;
   return useFileIcon(value);
 });
 
 const lucideIcon = computed<Component | null>(() => {
   const value = stringName.value;
-  if (value === undefined || isEmoji.value || isImage.value || fileIcon.value) return null;
+  if (value === undefined || isBrandName.value || isEmoji.value || isImage.value || fileIcon.value)
+    return null;
   const icon = iconRegistry[toPascalCase(value)];
   return isComponent(icon) ? icon : null;
 });

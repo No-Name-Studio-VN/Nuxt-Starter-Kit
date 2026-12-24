@@ -17,7 +17,7 @@ sitemap:
 target: _blank
 to: https://lucide.dev/guide/packages/@lucide/vue
 ---
-The icon component uses **Lucide Vue** under the hood for string icon names. Check out the full icon list from Lucide.
+The icon component uses **Lucide Vue** for interface icons and a curated set of **Simple Icons** for brand marks.
 ::
 
 ## Overview
@@ -28,6 +28,7 @@ The icon component uses **Lucide Vue** under the hood for string icon names. Che
 | --------------------- | ------------------------- | ------------------------------- |
 | Empty / undefined     | —                         | Default fallback (`CircleHelp`) |
 | Vue Component         | `:name="MyIcon"`          | `<component :is>`               |
+| Brand icon            | `name="brand:github"`     | SVG filled with `currentColor` |
 | Emoji                 | `name="🚀"`               | `<span>` with font-size         |
 | Image URL or path     | `name="/logo.svg"`        | `<NuxtImg>` with lazy loading   |
 | File extension / name | `name="js"`, `name="vue"` | Matched icon via `useFileIcon`  |
@@ -62,6 +63,26 @@ Pass a Lucide icon name using the `lucide:` prefix or just the kebab-case name d
 :ct-icon{name="arrow-right"}
 ```
 ::
+
+### Brand Icons
+
+Use `brand:<slug>` for a registered brand. The icon inherits the surrounding text color. The kit registers Bun, Discord, Facebook, GitHub, Google, npm, pnpm, X, and Yarn. Unregistered slugs use the default `CircleHelp` fallback.
+
+::ct-stack
+  :::div{.p-4}
+    :ct-icon{name="brand:github"}
+    :ct-icon{name="brand:x"}
+    :ct-icon{name="brand:pnpm"}
+  :::
+
+```mdc
+:ct-icon{name="brand:github"}
+:ct-icon{name="brand:x"}
+:ct-icon{name="brand:pnpm"}
+```
+::
+
+To register another brand, find it in [Simple Icons](https://simpleicons.org/), add its named import to `app/lib/brand-icons.ts`, and add a `[slug, icon.path]` entry to `brandIcons`. For example, import `siNuxt` and add `['nuxt', siNuxt.path]` to use `brand:nuxt`. For official multicolor artwork, use a local SVG image path instead.
 
 ### File-Type Icons
 
@@ -165,11 +186,11 @@ When no `name` is provided or the name cannot be resolved, a default `CircleHelp
 
 ::ct-field-group
   :::ct-field{name="name" type="string | Component"}
-  Icon name, emoji, image URL, file extension, or a Vue component. Falls back to `CircleHelp` when empty or unresolved.
+  Lucide or registered brand name, emoji, image URL, file extension, or a Vue component. Falls back to `CircleHelp` when empty or unresolved.
   :::
 
   :::ct-field{default-value="16" name="size" type="number"}
-  Icon size in pixels. Controls both `width`/`height` for images and `size` prop for Lucide icons.
+  Icon size in pixels. Controls `width`/`height` for images and brand icons, and the `size` prop for Lucide icons.
   :::
 
   :::ct-field{name="class" type="string"}
@@ -183,8 +204,9 @@ The component resolves the `name` prop in the following priority:
 
 1. **Empty** → renders the default `CircleHelp` icon.
 2. **Vue Component** → renders the component directly via `<component :is>`.
-3. **Emoji** → renders inside a `<span>` with matching font size.
-4. **Image** → renders via `<NuxtImg>` with `lazy` loading, explicit `width` and `height`.
-5. **File-type match** → resolves via `useFileIcon` (supports extensions like `js`, `vue`, `ts`, `py`, and known filenames like `package.json`).
-6. **Lucide icon** → converts the name to PascalCase and looks up the Lucide icon registry.
-7. **Unresolved** → falls back to the default `CircleHelp` icon.
+3. **Brand name** → looks up the slug after `brand:` and renders its SVG path, or falls back to `CircleHelp` if unregistered.
+4. **Emoji** → renders inside a `<span>` with matching font size.
+5. **Image** → renders via `<NuxtImg>` with `lazy` loading, explicit `width` and `height`.
+6. **File-type match** → resolves via `useFileIcon` (supports extensions like `js`, `vue`, `ts`, `py`, and known filenames like `package.json`).
+7. **Lucide icon** → converts the name to PascalCase and looks up the Lucide icon registry.
+8. **Unresolved** → falls back to the default `CircleHelp` icon.
