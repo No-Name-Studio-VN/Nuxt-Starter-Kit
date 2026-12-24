@@ -37,10 +37,12 @@ async function filterPaths(paths: string[], exclude: string[]): Promise<string[]
 }
 
 export async function notesCommand(args: ParsedArgs<typeof notesArgs>): Promise<number> {
-  if (args.check !== (args.since !== undefined)) throw new CliError('Use --check and --since <git ref> together.');
+  if (args.check !== (args.since !== undefined))
+    throw new CliError('Use --check and --since <git ref> together.');
   const template = DEFAULT_TEMPLATE;
   const source = kitSource({ ...args, 'use-uncommitted-kit': false }, template);
-  if (source.kind !== 'local') throw new CliError('Use --kit <path> to provide a local kit checkout.');
+  if (source.kind !== 'local')
+    throw new CliError('Use --kit <path> to provide a local kit checkout.');
   const commit = await targetCommit(source, undefined);
   const kit = await openKit(source, commit, template);
   try {
@@ -50,14 +52,26 @@ export async function notesCommand(args: ParsedArgs<typeof notesArgs>): Promise<
     if (args.since !== undefined) {
       const since = await targetCommit(source, args.since);
       const version = await readKitVersion(kit.dir);
-      if (compareVersions(version, version) === null) throw new CliError('The kit package.json must have an x.y.z version to check change notes.');
-      const covered = new Set(notes.filter(({ since }) => since === version).flatMap(({ files }) => files));
+      if (compareVersions(version, version) === null)
+        throw new CliError(
+          'The kit package.json must have an x.y.z version to check change notes.',
+        );
+      const covered = new Set(
+        notes.filter(({ since }) => since === version).flatMap(({ files }) => files),
+      );
       const diff = ['diff', '--no-renames', '--name-only', '-z'];
       // A file can become a directory (or vice versa); keep the two path sets separate.
-      const files = await Promise.all(['D', 'd'].map(async (filter) => {
-        const paths = splitPaths(await git(source.path, [...diff, `--diff-filter=${filter}`, since, commit, '--']));
-        return filterPaths(paths.filter((path) => !covered.has(path)), config.exclude);
-      }));
+      const files = await Promise.all(
+        ['D', 'd'].map(async (filter) => {
+          const paths = splitPaths(
+            await git(source.path, [...diff, `--diff-filter=${filter}`, since, commit, '--']),
+          );
+          return filterPaths(
+            paths.filter((path) => !covered.has(path)),
+            config.exclude,
+          );
+        }),
+      );
       report.uncovered = [...new Set(files.flat())].sort();
     }
     if (args.json) printJson(report);
@@ -68,7 +82,9 @@ export async function notesCommand(args: ParsedArgs<typeof notesArgs>): Promise<
         for (const path of report.uncovered) console.log(`  ${path}`);
       }
     } else if (!notes.length) console.log('No change notes.');
-    else for (const note of notes) console.log(`${note.since}  ${note.id}  ${note.title} (${note.module} · ${note.kind})`);
+    else
+      for (const note of notes)
+        console.log(`${note.since}  ${note.id}  ${note.title} (${note.module} · ${note.kind})`);
     return report.uncovered?.length ? 1 : 0;
   } finally {
     await kit.cleanup();
