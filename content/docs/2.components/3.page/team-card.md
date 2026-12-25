@@ -1,15 +1,13 @@
 ---
 title: Team Card
 icon: lucide:users
-description: ''
-badges:
-  - value: 0.7.7
+description: Present a team member with an avatar, role, biography, and profile links.
 ---
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-team-card-group
-      ::ct-team-card
+    ::team-card-group
+      ::team-card
       ---
       avatar: https://www.github.com/No-Name-Studio-VN.png
       name: No Name Studio
@@ -24,7 +22,7 @@ badges:
       ---
       ::
 
-      ::ct-team-card
+      ::team-card
       ---
       center: false
       avatar: https://www.github.com/No-Name-Studio-VN.png
@@ -42,8 +40,8 @@ badges:
     ::
   ::
   ```mdc
-  ::ct-team-card-group
-    ::ct-team-card
+  ::team-card-group
+    ::team-card
     ---
     avatar: https://www.github.com/No-Name-Studio-VN.png
     name: No Name Studio
@@ -58,7 +56,7 @@ badges:
     ---
     ::
 
-    ::ct-team-card
+    ::team-card
     ---
     center: false
     avatar: https://www.github.com/No-Name-Studio-VN.png

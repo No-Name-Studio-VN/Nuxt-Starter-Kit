@@ -1,16 +1,15 @@
 ---
 title: HeroAlt
+description: Build a split hero with an announcement, actions, and a visual on either side.
 icon: lucide:align-left
-badges:
-  - value: 0.4.0
 toc: false
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-hero-alt
+    ::hero-alt
     ---
     announcement:
       title: 'Introducing Charts'
@@ -33,7 +32,7 @@ toc: false
     ::
   ::
 ```mdc
-::ct-hero-alt
+::hero-alt
 ---
 announcement:
   title: 'Introducing Charts'
@@ -59,9 +58,9 @@ Beautifully designed components that you can copy and paste into your apps.
 
 ### Right
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-hero-alt
+    ::hero-alt
     ---
     announcement:
       title: 'Introducing Charts'
@@ -88,7 +87,7 @@ Beautifully designed components that you can copy and paste into your apps.
     ::
   ::
 ```mdc
-::ct-hero-alt
+::hero-alt
 ---
 announcement:
   title: 'Introducing Charts'

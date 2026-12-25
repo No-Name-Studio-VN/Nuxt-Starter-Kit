@@ -1,13 +1,14 @@
 ---
 title: Hero
+description: Introduce a page with a centered headline, description, and action links.
 icon: lucide:align-center
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-hero
+    ::hero
     ---
     announcement:
       title: 'Release v1.0.0'
@@ -30,7 +31,7 @@ icon: lucide:align-center
     ::
   ::
   ```mdc
-  ::ct-hero
+  ::hero
   ---
   announcement:
     title: 'Release v1.0.0'
