@@ -130,7 +130,7 @@ Nuxt Starter Kit is completely open source under the **MIT License**. Use it for
 
 We believe the best tools are shared tools. If this kit saves you even a few hours of setup time, it's done its job.
 
-::ct-card
+::card
 ---
 
 icon: brand:github
