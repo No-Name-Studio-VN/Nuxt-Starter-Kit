@@ -182,23 +182,24 @@ test('sidebar renders prefetched navigation and distinguishes loading from empty
       id: 'aside-loading-test',
       genDefaultAs: '__component',
     }).content,
-  ).replace(/^import .* from .*$/gm, '');
+  ).replace(/^import [\s\S]*? from [^\n]+$/gm, '');
   const navigation = shallowRef([{ path: '/docs', title: 'Docs' }]);
-  const component = new Function(
-    '_defineComponent',
-    'computed',
-    'useDocsConfig',
-    'useContentHelpers',
-    'useI18nDocs',
-    'CtIcon',
-    `${script}\nreturn __component;`,
-  )(
-    defineComponent,
+  const globals = {
+    _defineComponent: defineComponent,
     computed,
-    () => shallowRef({ aside: { useLevel: false } }),
-    () => ({ navDirFromPath: () => [] }),
-    () => ({ navigation, path: shallowRef('/docs') }),
-    {},
+    reactive,
+    useTemplateRef: () => shallowRef(null),
+    usePreferredReducedMotion: () => shallowRef('no-preference'),
+    useEventListener: () => {},
+    useResizeObserver: () => {},
+    useDocsConfig: () => shallowRef({ aside: { useLevel: false } }),
+    useSavedDocs: () => ({ savedPaths: shallowRef([]) }),
+    useContentHelpers: () => ({ navDirFromPath: () => [] }),
+    useI18nDocs: () => ({ navigation, path: shallowRef('/docs') }),
+    CtIcon: {},
+  };
+  const component = new Function(...Object.keys(globals), `${script}\nreturn __component;`)(
+    ...Object.values(globals),
   );
   const state = component.setup({ isMobile: false }, { expose() {} });
   assert.equal(state.navigationReady.value, true, 'prefetched data can render on the server');

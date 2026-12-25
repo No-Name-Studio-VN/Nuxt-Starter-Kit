@@ -90,7 +90,15 @@ function templateKeys(node: unknown): string[] {
 }
 
 // Product names, keyboard keys, and a sample KV key are not interface prose.
-const nonProse = new Set(['GitHub', 'X (Twitter)', 'Ctrl', 'K', 'feature_flags:config']);
+const nonProse = new Set([
+  'GitHub',
+  'X (Twitter)',
+  'Ctrl',
+  'K',
+  'Esc',
+  '⌘ K',
+  'feature_flags:config',
+]);
 const copyAttributes = new Set([
   'alt',
   'aria-label',

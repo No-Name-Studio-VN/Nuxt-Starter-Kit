@@ -1,6 +1,28 @@
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime';
-import { expect, it, vi } from 'vitest';
+import { beforeAll, expect, it, vi } from 'vitest';
 import SearchDialog from '#layers/content/app/components/layout/SearchDialog.vue';
+
+beforeAll(() => {
+  const animate = Element.prototype.animate;
+  const spy = vi.spyOn(Element.prototype, 'animate').mockImplementation(function (
+    this: Element,
+    ...args: Parameters<Element['animate']>
+  ) {
+    const animation = animate.apply(this, args);
+    // Motion can cancel native animations on teardown without awaiting `finished`.
+    void animation.finished.catch((error: unknown) => {
+      if (
+        !(error instanceof DOMException) ||
+        error.name !== 'AbortError' ||
+        error.message !== 'The animation was canceled.'
+      ) {
+        throw error;
+      }
+    });
+    return animation;
+  });
+  return () => spy.mockRestore();
+});
 
 mockNuxtImport('queryCollectionSearchSections', () => async () => [
   {
