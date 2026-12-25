@@ -1,18 +1,18 @@
 ---
 icon: lucide:sigma
 title: Math Equations
-description: Write LaTeX in Nuxt Starter Kit.
+description: Render LaTeX equations in Markdown using KaTeX or MathJax.
 installCommand:
   kind: install
   name: remark-math rehype-katex
   saveDev: true
 ---
 
-::ct-tabs{variant="line"}
+::tabs{variant="line"}
   ::div{label="KaTeX"}
-    ::ct-steps
+    ::steps
     ### Install Plugins
-    :ct-pm-install{name="remark-math rehype-katex" save-dev}
+    :pm-install{name="remark-math rehype-katex" save-dev}
 
     ### Add Plugins to Nuxt Config
     ```ts [nuxt.config.ts]
@@ -55,9 +55,9 @@ installCommand:
     ::
   ::
   ::div{label="MathJax"}
-    ::ct-steps
+    ::steps
     ### Install Plugins
-    :ct-pm-install{name="remark-math rehype-mathjax" save-dev}
+    :pm-install{name="remark-math rehype-mathjax" save-dev}
 
     ### Add Plugins to Nuxt Config
     ```ts [nuxt.config.ts]

@@ -1,7 +1,7 @@
 ---
 title: Carbon Ads
 icon: lucide:chart-line
-description: Run ads at the bottom of the TOC section.
+description: Add a Carbon Ads placement beneath the docs table of contents.
 ---
 
 **Nuxt Starter Kit** uses [Nuxt Scripts](https://scripts.nuxt.com/scripts/ads/carbon-ads) under the hood for [Carbon Ads](https://www.carbonads.net/). Add your Carbon Ads credentials to `docs.config.ts` and ads will be displayed at the bottom of the toc section.
@@ -23,7 +23,7 @@ export const DOCS_CONFIG = {
 };
 ```
 
-:ct-read-more{title="Carbon Ads website" to="https://www.carbonads.net/"}
+:read-more{title="Carbon Ads website" to="https://www.carbonads.net/"}
 
 ### Disabling on certain pages
 
@@ -40,29 +40,29 @@ toc:
 
 ## Parameters
 
-::ct-field-group
-  ::ct-field{name="enable" type="boolean" default-value="false"}
+::field-group
+  ::field{name="enable" type="boolean" default-value="false"}
   Whether to turn on Carbon Ads.
   ::
-  ::ct-field{name="disableInDev" type="boolean" default-value="false"}
+  ::field{name="disableInDev" type="boolean" default-value="false"}
   Whether to disable Carbon Ads in dev environment.
   ::
-  ::ct-field{name="disableInMobile" type="boolean" default-value="false"}
+  ::field{name="disableInMobile" type="boolean" default-value="false"}
   Whether to disable Carbon Ads on mobile.
   ::
-  ::ct-field{name="fallback" type="boolean" default-value="false"}
+  ::field{name="fallback" type="boolean" default-value="false"}
   Whether to show fallback message when blocked by ad blockers
   ::
-  ::ct-field{name="fallbackMessage" type="string" default-value="'Please support us by disabling your ad blocker.'"}
+  ::field{name="fallbackMessage" type="string" default-value="'Please support us by disabling your ad blocker.'"}
   Fallback message.
   ::
-  ::ct-field{name="code" type="string"}
+  ::field{name="code" type="string"}
   Carbon Ads serve code.
   ::
-  ::ct-field{name="placement" type="string"}
+  ::field{name="placement" type="string"}
   Carbon Ads placement.
   ::
-  ::ct-field{name="format" type="'cover' | 'responsive'" default-value="cover"}
+  ::field{name="format" type="'cover' | 'responsive'" default-value="cover"}
   Carbon Ads format.
   ::
 ::
