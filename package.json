@@ -44,7 +44,7 @@
     "@nuxt/image": "^2.2.1",
     "@nuxt/kit": "^4.7.1",
     "@nuxt/scripts": "^1.4.1",
-    "@nuxthub/core": "^0.10.17",
+    "@nuxthub/core": "0.10.16",
     "@nuxtjs/color-mode": "^4.2.0",
     "@nuxtjs/device": "^4.0.0",
     "@nuxtjs/i18n": "^10.8.0",

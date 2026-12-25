@@ -20,6 +20,13 @@
       "title": "Find Database in the Essentials group; the storage and migration setup is unchanged.",
       "kind": "feature",
       "files": ["layers/database/module.json"]
+    },
+    {
+      "id": "database.migration-generation",
+      "since": "4.4.0",
+      "title": "Pin NuxtHub to 0.10.16 so db:generate works in fresh database projects.",
+      "kind": "fix",
+      "files": ["package.json"]
     }
   ]
 }

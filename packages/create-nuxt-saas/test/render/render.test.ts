@@ -185,6 +185,22 @@ describe('render fixture v1', () => {
 });
 
 describe('render real kit', () => {
+  it('pins NuxtHub for database scaffolds installed without the kit lockfile', async () => {
+    const root = fileURLToPath(new URL('../../../../', import.meta.url));
+    const source = { kind: 'local', path: root, allowDirty: true } satisfies Parameters<
+      typeof openKit
+    >[0];
+    const kit = await openKit(source, await resolveCommit(source), DEFAULT_TEMPLATE);
+    try {
+      await copyFile(join(root, 'package.json'), join(kit.dir, 'package.json'));
+      const tree = await render(kit, ['database'], identity);
+      expect(tree.has('pnpm-lock.yaml')).toBe(false);
+      expect(packageJson(tree).dependencies['@nuxthub/core']).toBe('0.10.16');
+    } finally {
+      await kit.cleanup();
+    }
+  });
+
   it('keeps better-sqlite3 and its pnpm build permission for content without database', async () => {
     const root = fileURLToPath(new URL('../../../../', import.meta.url));
     const source = { kind: 'local', path: root, allowDirty: true } satisfies Parameters<
