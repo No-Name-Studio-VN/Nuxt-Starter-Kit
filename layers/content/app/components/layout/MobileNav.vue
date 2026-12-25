@@ -1,11 +1,12 @@
 <template>
   <Sheet v-model:open="open">
     <SheetTrigger as-child>
-      <Button variant="ghost" size="icon" class="md:hidden">
+      <Button variant="ghost" size="icon" class="md:hidden" :aria-label="$t('common.toggle_menu')">
         <MenuIcon :size="18" />
       </Button>
     </SheetTrigger>
     <SheetContent side="left" class="p-3">
+      <SheetTitle class="sr-only">{{ $t('footer.navigation') }}</SheetTitle>
       <LayoutHeaderLogo />
       <LayoutAside is-mobile />
     </SheetContent>
@@ -13,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-import { Sheet, SheetTrigger, SheetContent } from '~/components/ui/sheet';
+import { Sheet, SheetTrigger, SheetContent, SheetTitle } from '~/components/ui/sheet';
 import { MenuIcon } from '@lucide/vue';
 
 const open = ref(false);

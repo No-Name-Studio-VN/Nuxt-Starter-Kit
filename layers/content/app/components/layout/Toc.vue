@@ -5,14 +5,7 @@
     class="z-30 hidden overflow-y-auto md:block lg:block"
     type="hover"
   >
-    <div
-      class="flex flex-col gap-5"
-      :class="[
-        config.aside.useLevel && config.aside.levelStyle === 'aside'
-          ? 'h-[calc(100vh-6.5rem)]'
-          : 'h-[calc(100vh-10rem)]',
-      ]"
-    >
+    <div class="flex h-[calc(100dvh-var(--docs-header-height,3.5rem)-3rem)] flex-col gap-5">
       <div v-if="pending || tocLinks.length" :aria-busy="pending">
         <p class="mb-2 text-base font-semibold">
           {{ $t(title) }}

@@ -9,13 +9,6 @@
       type="hover"
     >
       <LayoutHeaderNavMobile v-if="isMobile" class="mb-5 border-b pb-2" />
-      <LayoutSearchButton
-        v-if="config.search.inAside"
-        :enable="config.search.enable"
-        :in-aside="config.search.inAside"
-        :search-style="config.search.style"
-        :placeholder="config.search.placeholder"
-      />
       <SidebarTreeList class="pb-3">
         <li>
           <SidebarTreeItem to="/docs/saved" :active="path === '/docs/saved'">

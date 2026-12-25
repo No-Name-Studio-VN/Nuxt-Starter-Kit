@@ -1,7 +1,41 @@
 <template>
   <div class="docs-layout">
     <LayoutBanner v-if="config.banner.enable" />
-    <LayoutHeader ref="header" />
+    <div ref="header" class="sticky top-0 z-40">
+      <SiteHeader in-flow>
+        <template #navigation>
+          <HeaderNav :nav="config.header.nav" class="hidden lg:flex" />
+        </template>
+        <template #actions>
+          <Button
+            v-for="(link, i) in config.header.links"
+            :key="i"
+            variant="ghost"
+            size="icon"
+            as-child
+          >
+            <NuxtLinkLocale :to="link.to" :target="link.target" :aria-label="link.to">
+              <CtIcon :name="link.icon" :size="18" />
+            </NuxtLinkLocale>
+          </Button>
+        </template>
+        <template #mobile-menu>
+          <LayoutMobileNav />
+        </template>
+      </SiteHeader>
+      <div v-if="showSectionNav || showToc" class="bg-background/95">
+        <div
+          v-if="showSectionNav"
+          class="md:px-8"
+          :class="[config.main.padded && 'md:container md:max-w-screen-2xl docs-container']"
+        >
+          <LayoutHeaderTopLevelNav />
+        </div>
+        <div v-if="showToc" class="lg:hidden">
+          <LayoutToc is-small />
+        </div>
+      </div>
+    </div>
     <!--
       Keep <slot /> at one fixed position. Moving it between v-if branches remounts
       <NuxtPage> while its Suspense is still resolving the next route.
@@ -21,12 +55,7 @@
       >
         <aside
           v-if="showAside"
-          class="fixed z-30 -ml-2 hidden w-full shrink-0 overflow-y-auto top-25.5 md:sticky md:block"
-          :class="[
-            config.aside.useLevel && config.aside.levelStyle === 'aside'
-              ? 'h-[calc(100vh-3.5rem)] md:top-15.25'
-              : 'h-[calc(100vh-6rem)] md:top-25.25',
-          ]"
+          class="sticky top-[calc(var(--docs-header-height,3.5rem)+0.3125rem)] z-30 -ml-2 hidden h-[calc(100dvh-var(--docs-header-height,3.5rem)-0.3125rem)] w-full shrink-0 overflow-y-auto md:block"
         >
           <LayoutAside :is-mobile="false" />
         </aside>
@@ -40,7 +69,7 @@
 
 <script setup lang="ts">
 import { useElementSize } from '@vueuse/core';
-import LayoutHeader from '#layers/content/app/components/layout/Header.vue';
+import CtIcon from '#layers/content/app/components/content/CtIcon.vue';
 import {
   useDocsNavigation,
   useDocsPageContent,
@@ -71,16 +100,29 @@ watch(
   { immediate: true },
 );
 
-const header = useTemplateRef<InstanceType<typeof LayoutHeader>>('header');
+const header = useTemplateRef<HTMLDivElement>('header');
 const { height: headerHeight } = useElementSize(header, undefined, { box: 'border-box' });
 
 const config = useDocsConfig();
+const showSectionNav = computed(
+  () => baseRouteName.value !== 'index' && config.value.aside.levelStyle === 'header',
+);
+const showToc = computed(
+  () =>
+    baseRouteName.value !== 'docs-saved' &&
+    config.value.toc.enable &&
+    config.value.toc.enableInMobile,
+);
 
 const showShell = computed(() => !page.value?.fullpage && baseRouteName.value !== 'index');
 const showAside = computed(() => showShell.value && (page.value?.aside ?? true));
 </script>
 
 <style scoped>
+.docs-layout :deep(.docs-content :is(h1, h2, h3, h4, h5, h6)[id]) {
+  scroll-margin-top: max(5rem, calc(var(--docs-header-height, 3.5rem) + 0.75rem));
+}
+
 @media (width >= 64rem) {
   .docs-layout :deep(.docs-container) {
     max-width: 1600px;

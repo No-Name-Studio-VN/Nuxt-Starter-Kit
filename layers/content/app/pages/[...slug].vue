@@ -87,14 +87,7 @@
         />
       </div>
       <div v-if="hasDesktopToc" class="hidden text-sm lg:block">
-        <div
-          class="sticky"
-          :class="[
-            config.aside.useLevel && config.aside.levelStyle === 'aside'
-              ? 'md:top-22.75'
-              : 'md:top-33.25',
-          ]"
-        >
+        <div class="sticky top-[calc(var(--docs-header-height,3.5rem)+2.1875rem)]">
           <LayoutToc :is-small="false" :markdown-source-path="markdownSourcePath" />
         </div>
       </div>
