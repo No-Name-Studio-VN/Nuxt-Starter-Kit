@@ -42,6 +42,16 @@
         "layers/feature-flags/app/pages/admin/feature-flags.vue",
         "layers/feature-flags/module.json"
       ]
+    },
+    {
+      "id": "feature-flags.database-helper-cleanup",
+      "since": "4.4.0",
+      "title": "Align the feature flag database helper.",
+      "kind": "feature",
+      "files": [
+        "layers/feature-flags/module.json",
+        "layers/feature-flags/server/utils/database/featureFlag.ts"
+      ]
     }
   ]
 }

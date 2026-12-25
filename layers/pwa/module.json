@@ -36,6 +36,13 @@
       "title": "Use Nuxt’s prerender config to exclude the app entry and its static OG image route.",
       "kind": "fix",
       "files": ["layers/pwa/nuxt.config.ts"]
+    },
+    {
+      "id": "pwa.extension-registration-cleanup",
+      "since": "4.4.0",
+      "title": "Align PWA extension registration.",
+      "kind": "feature",
+      "files": ["layers/pwa/app/plugins/extensions.ts", "layers/pwa/module.json"]
     }
   ]
 }

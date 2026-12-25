@@ -13,6 +13,13 @@
       "title": "Exclude Nuxt Studio editor and internal routes from static prerendering.",
       "kind": "fix",
       "files": ["layers/content-studio/module.json", "layers/content-studio/nuxt.config.ts"]
+    },
+    {
+      "id": "content-studio.component-metadata-scope",
+      "since": "4.4.0",
+      "title": "Limit Studio component discovery to global docs components and the metadata Studio uses.",
+      "kind": "feature",
+      "files": ["layers/content-studio/module.json", "layers/content-studio/nuxt.config.ts"]
     }
   ]
 }

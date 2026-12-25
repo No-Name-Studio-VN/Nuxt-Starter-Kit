@@ -49,6 +49,22 @@
         "layers/auth-passkeys/module.json",
         "layers/auth-passkeys/server/api/users/[id]/passkeys/index.get.ts"
       ]
+    },
+    {
+      "id": "auth-passkeys.credential-operations",
+      "since": "4.4.0",
+      "title": "Align passkey credential operations and settings.",
+      "kind": "feature",
+      "files": [
+        "layers/auth-passkeys/app/components/PasskeyRegistrationDialog.vue",
+        "layers/auth-passkeys/app/components/settings/PasskeyList.vue",
+        "layers/auth-passkeys/app/components/settings/PasskeysSection.vue",
+        "layers/auth-passkeys/app/utils/authenticatePasskey.ts",
+        "layers/auth-passkeys/module.json",
+        "layers/auth-passkeys/server/api/users/[id]/passkeys/index.delete.ts",
+        "layers/auth-passkeys/server/api/webauthn/authenticate.post.ts",
+        "layers/auth-passkeys/server/plugins/passkey-sign-in.ts"
+      ]
     }
   ]
 }

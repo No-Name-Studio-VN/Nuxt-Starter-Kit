@@ -27,6 +27,18 @@
         "layers/auth-email-verification/module.json",
         "layers/auth-email-verification/shared/constants/emailVerificationMessages.ts"
       ]
+    },
+    {
+      "id": "auth-email-verification.verification-token-handling",
+      "since": "4.4.0",
+      "title": "Align verification token handling for verification and resend flows.",
+      "kind": "feature",
+      "files": [
+        "layers/auth-email-verification/module.json",
+        "layers/auth-email-verification/server/api/auth/resend-verification.post.ts",
+        "layers/auth-email-verification/server/api/auth/verify-email.get.ts",
+        "layers/auth-email-verification/server/plugins/email-verification.ts"
+      ]
     }
   ]
 }

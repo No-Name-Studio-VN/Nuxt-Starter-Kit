@@ -41,6 +41,16 @@
       "title": "Show the admin KV browser in the dashboard layout.",
       "kind": "fix",
       "files": ["layers/admin-kv/app/pages/admin/kv.vue", "layers/admin-kv/module.json"]
+    },
+    {
+      "id": "admin-kv.value-editor-cleanup",
+      "since": "4.4.0",
+      "title": "Align formatting in the admin KV value editor.",
+      "kind": "feature",
+      "files": [
+        "layers/admin-kv/app/components/admin/kv/AdminKvValueEditor.client.vue",
+        "layers/admin-kv/module.json"
+      ]
     }
   ]
 }

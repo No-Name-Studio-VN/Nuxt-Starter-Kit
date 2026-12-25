@@ -43,6 +43,71 @@
       "title": "Exclude sign-in, settings, and onboarding—including localized sign-in routes—from static prerendering.",
       "kind": "fix",
       "files": ["layers/auth/nuxt.config.ts"]
+    },
+    {
+      "id": "auth.onboarding-step-handling",
+      "since": "4.4.0",
+      "title": "Align onboarding step handling, username validation, and welcome screens.",
+      "kind": "feature",
+      "files": [
+        "layers/auth/app/components/onboarding/OnboardingProgress.vue",
+        "layers/auth/app/components/onboarding/OnboardingShell.vue",
+        "layers/auth/app/components/onboarding/PreferencesStep.vue",
+        "layers/auth/app/components/onboarding/UsernameStep.vue",
+        "layers/auth/app/components/onboarding/WelcomeActionCard.vue",
+        "layers/auth/app/components/onboarding/WelcomeScreen.vue",
+        "layers/auth/app/composables/useUsernameAvailability.ts",
+        "layers/auth/app/middleware/onboarding.global.ts",
+        "layers/auth/app/plugins/onboarding-steps.ts",
+        "layers/auth/module.json",
+        "layers/auth/server/api/onboarding/index.get.ts",
+        "layers/auth/server/api/onboarding/steps/[id].post.ts",
+        "layers/auth/server/plugins/onboarding-steps.ts",
+        "layers/auth/server/utils/onboardingSteps.ts",
+        "layers/auth/server/utils/onboardingUser.ts"
+      ]
+    },
+    {
+      "id": "auth.profile-and-security-settings",
+      "since": "4.4.0",
+      "title": "Align profile update handling and the account and security settings components.",
+      "kind": "feature",
+      "files": [
+        "layers/auth/app/components/settings/DeleteAccountCard.vue",
+        "layers/auth/app/components/settings/ProfileCard.vue",
+        "layers/auth/app/components/settings/SecurityCard.vue",
+        "layers/auth/app/components/settings/SecurityRow.vue",
+        "layers/auth/app/components/settings/SecurityStatusPill.vue",
+        "layers/auth/app/components/settings/SettingsNavigation.vue",
+        "layers/auth/app/composables/useSettingsProfile.ts",
+        "layers/auth/server/api/users/[id]/profile.patch.ts",
+        "layers/auth/shared/schemas/userProfileSchema.ts"
+      ]
+    },
+    {
+      "id": "auth.session-and-remembered-sign-in",
+      "since": "4.4.0",
+      "title": "Align session, redirect, and remembered sign-in helpers.",
+      "kind": "feature",
+      "files": [
+        "layers/auth/app/components/auth/AuthLastSignInTile.vue",
+        "layers/auth/app/pages/auth/login.vue",
+        "layers/auth/app/plugins/last-sign-in.client.ts",
+        "layers/auth/app/utils/cacheSignInAvatar.ts",
+        "layers/auth/app/utils/lastSignIn.ts",
+        "layers/auth/app/utils/safeRedirect.ts",
+        "layers/auth/server/db/schema.sqlite.ts",
+        "layers/auth/server/middleware/auth-session.ts",
+        "layers/auth/server/utils/database/user.ts",
+        "layers/auth/server/utils/loginPolicies.ts",
+        "layers/auth/server/utils/safeRedirect.ts",
+        "layers/auth/server/utils/sessionUser.ts",
+        "layers/auth/server/utils/signInMethods.ts",
+        "layers/auth/shared/schemas/lastSignInSchema.ts",
+        "layers/auth/shared/schemas/userSchema.ts",
+        "layers/auth/types/lastSignIn.ts",
+        "layers/auth/types/signInMethods.ts"
+      ]
     }
   ]
 }

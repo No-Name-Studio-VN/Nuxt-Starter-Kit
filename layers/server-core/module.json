@@ -30,6 +30,13 @@
       "title": "Web Security now supplies the default API rate limit. Keep it installed or configure a separate limit if you opt out.",
       "kind": "security",
       "files": ["layers/server-core/nuxt.config.ts"]
+    },
+    {
+      "id": "server-core.delete-body-request-narrowing",
+      "since": "4.4.0",
+      "title": "Check the forwarded Cloudflare request before passing DELETE bodies to the validator.",
+      "kind": "fix",
+      "files": ["layers/server-core/module.json", "layers/server-core/server/utils/requestBody.ts"]
     }
   ]
 }

@@ -46,6 +46,33 @@
       "title": "Web Security now provides the opener policy that allows OAuth popups. Check custom opener-policy overrides before upgrading.",
       "kind": "security",
       "files": ["layers/auth-oauth/nuxt.config.ts"]
+    },
+    {
+      "id": "auth-oauth.provider-and-account-linking",
+      "since": "4.4.0",
+      "title": "Align OAuth provider results, account linking, and popup handling.",
+      "kind": "feature",
+      "files": [
+        "layers/auth-oauth/app/components/OAuthButtons.vue",
+        "layers/auth-oauth/app/components/OAuthIcon.vue",
+        "layers/auth-oauth/app/components/auth/RememberedOAuthSignIn.vue",
+        "layers/auth-oauth/app/composables/useOAuthPopup.ts",
+        "layers/auth-oauth/app/composables/useReadyOAuthProviders.ts",
+        "layers/auth-oauth/app/plugins/oauth-methods.ts",
+        "layers/auth-oauth/app/plugins/settings-sections.client.ts",
+        "layers/auth-oauth/module.json",
+        "layers/auth-oauth/server/api/auth/google-one-tap.post.ts",
+        "layers/auth-oauth/server/oauth/providers/discord.ts",
+        "layers/auth-oauth/server/oauth/providers/github.ts",
+        "layers/auth-oauth/server/oauth/providers/google.ts",
+        "layers/auth-oauth/server/plugins/oauth-sign-in.ts",
+        "layers/auth-oauth/server/utils/database/oauthAccount.ts",
+        "layers/auth-oauth/server/utils/oauth.ts",
+        "layers/auth-oauth/shared/schemas/oauthSchema.ts",
+        "layers/auth-oauth/types/oauth.ts",
+        "layers/auth-oauth/types/providerResults.ts",
+        "layers/auth-oauth/types/providers.ts"
+      ]
     }
   ]
 }

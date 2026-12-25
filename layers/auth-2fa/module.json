@@ -17,6 +17,26 @@
         "layers/auth-2fa/i18n/locales/vi.json",
         "layers/auth-2fa/module.json"
       ]
+    },
+    {
+      "id": "auth-2fa.setup-and-backup-codes",
+      "since": "4.4.0",
+      "title": "Align two-factor setup, backup code handling, and status reporting.",
+      "kind": "feature",
+      "files": [
+        "layers/auth-2fa/app/components/settings/TwoFactorBackupCodes.vue",
+        "layers/auth-2fa/app/components/settings/TwoFactorDisableDialog.vue",
+        "layers/auth-2fa/app/components/settings/TwoFactorPasswordForm.vue",
+        "layers/auth-2fa/app/components/settings/TwoFactorRegenerateDialog.vue",
+        "layers/auth-2fa/app/components/settings/TwoFactorSection.vue",
+        "layers/auth-2fa/app/components/settings/TwoFactorSetupDialog.vue",
+        "layers/auth-2fa/module.json",
+        "layers/auth-2fa/server/api/users/[id]/2fa/backup-codes.post.ts",
+        "layers/auth-2fa/server/api/users/[id]/2fa/status.get.ts",
+        "layers/auth-2fa/server/plugins/oauth-link-policy.ts",
+        "layers/auth-2fa/server/plugins/two-factor.ts",
+        "layers/auth-2fa/server/utils/database/userTwoFactor.ts"
+      ]
     }
   ]
 }

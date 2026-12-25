@@ -28,6 +28,16 @@
         "layers/dashboard/i18n/locales/vi.json",
         "layers/dashboard/module.json"
       ]
+    },
+    {
+      "id": "dashboard.sidebar-context-cleanup",
+      "since": "4.4.0",
+      "title": "Align the dashboard sidebar context helper.",
+      "kind": "feature",
+      "files": [
+        "layers/dashboard/app/composables/useSidebarContext.ts",
+        "layers/dashboard/module.json"
+      ]
     }
   ]
 }

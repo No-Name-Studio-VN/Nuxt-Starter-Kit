@@ -45,6 +45,28 @@
         "layers/auth-password/shared/schemas/passwordSchema.ts",
         "layers/auth-password/types/password.ts"
       ]
+    },
+    {
+      "id": "auth-password.password-and-token-flows",
+      "since": "4.4.0",
+      "title": "Align password sign-in, registration, reset, and token handling.",
+      "kind": "feature",
+      "files": [
+        "layers/auth-password/app/components/auth/PasswordLoginForm.vue",
+        "layers/auth-password/app/components/settings/PasswordCard.vue",
+        "layers/auth-password/app/pages/auth/register.vue",
+        "layers/auth-password/app/pages/auth/reset-password.vue",
+        "layers/auth-password/app/plugins/password-login.ts",
+        "layers/auth-password/module.json",
+        "layers/auth-password/nuxt.config.ts",
+        "layers/auth-password/server/api/auth/forgot-password.post.ts",
+        "layers/auth-password/server/api/auth/login-password.post.ts",
+        "layers/auth-password/server/api/auth/reset-password.post.ts",
+        "layers/auth-password/server/api/users/[id]/password.patch.ts",
+        "layers/auth-password/server/plugins/password-sign-in.ts",
+        "layers/auth-password/server/utils/database/authToken.ts",
+        "layers/auth-password/server/utils/database/userPassword.ts"
+      ]
     }
   ]
 }

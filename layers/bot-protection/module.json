@@ -25,6 +25,21 @@
         "layers/bot-protection/types/botProtection.ts",
         "layers/bot-protection/README.md"
       ]
+    },
+    {
+      "id": "bot-protection.turnstile-configuration-cleanup",
+      "since": "4.4.0",
+      "title": "Tidy Turnstile configuration, provider and middleware code, and setup documentation.",
+      "kind": "feature",
+      "files": [
+        "layers/bot-protection/README.md",
+        "layers/bot-protection/app/widgets/TurnstileChallenge.vue",
+        "layers/bot-protection/module.json",
+        "layers/bot-protection/module.ts",
+        "layers/bot-protection/server/middleware/botProtection.ts",
+        "layers/bot-protection/server/providers/turnstile.ts",
+        "layers/bot-protection/server/utils/botProtection.ts"
+      ]
     }
   ]
 }

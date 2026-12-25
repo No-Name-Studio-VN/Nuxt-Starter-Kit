@@ -37,6 +37,17 @@
       "title": "Show the admin users panel in the dashboard layout.",
       "kind": "fix",
       "files": ["layers/admin-users/app/pages/admin/users.vue", "layers/admin-users/module.json"]
+    },
+    {
+      "id": "admin-users.user-endpoint-cleanup",
+      "since": "4.4.0",
+      "title": "Align admin user creation and update handlers.",
+      "kind": "feature",
+      "files": [
+        "layers/admin-users/module.json",
+        "layers/admin-users/server/api/admin/users/[id]/index.put.ts",
+        "layers/admin-users/server/api/admin/users/index.post.ts"
+      ]
     }
   ]
 }

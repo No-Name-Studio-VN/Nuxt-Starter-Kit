@@ -355,6 +355,146 @@
         "package.json",
         "pnpm-workspace.yaml"
       ]
+    },
+    {
+      "id": "base.kit-4-4-0",
+      "since": "4.4.0",
+      "title": "Set the kit package version to 4.4.0 and refresh its build setup.",
+      "kind": "feature",
+      "files": ["package.json", "pnpm-workspace.yaml"]
+    },
+    {
+      "id": "base.workspace-checks",
+      "since": "4.4.0",
+      "title": "Align local editor settings with the expanded lint, formatting, and CI checks.",
+      "kind": "feature",
+      "files": [
+        ".github/workflows/lint-check.yml",
+        ".oxfmtrc.jsonc",
+        ".oxlintrc.jsonc",
+        ".stylelintrc.json",
+        ".vscode/extensions.json",
+        ".vscode/settings.json",
+        "eslint.config.js",
+        "lint-staged.config.js"
+      ]
+    },
+    {
+      "id": "base.starter-homepage",
+      "since": "4.4.0",
+      "title": "Refresh the starter homepage, including the Kit Manager workflow preview, and share the site header with the docs.",
+      "kind": "feature",
+      "files": [
+        "README.md",
+        "app/assets/css/global.css",
+        "app/assets/css/tailwind.css",
+        "app/components/SiteFooter.vue",
+        "app/components/SiteHeader.vue",
+        "app/components/SiteIcon.vue",
+        "app/composables/useThemes.ts",
+        "app/layouts/default.vue",
+        "app/lib/brand-icons.ts",
+        "app/lib/themes.ts",
+        "app/pages/index.vue",
+        "public/images/starter-kit/kit-manager-workflow.mp4",
+        "public/images/starter-kit/manager-overview-light.jpg",
+        "public/images/starter-kit/page-curl.png",
+        "public/images/starter-kit/sky.jpg",
+        "public/images/starter-kit/sky.mp4",
+        "site.config.ts"
+      ]
+    },
+    {
+      "id": "base.tab-animations",
+      "since": "4.4.0",
+      "title": "Use an animated indicator and panel transitions in Tabs, with a line variant for compact navigation.",
+      "kind": "feature",
+      "files": [
+        "app/components/ui/tabs/TabsContent.vue",
+        "app/components/ui/tabs/TabsList.vue",
+        "app/components/ui/tabs/TabsTrigger.vue",
+        "app/components/ui/tabs/panel-motion.ts",
+        "app/components/ui/tabs/types/panel-motion.ts"
+      ]
+    },
+    {
+      "id": "base.collection-controls",
+      "since": "4.4.0",
+      "title": "Use controlled command search, inert and busy reorder lists, and reusable toggle controls.",
+      "kind": "feature",
+      "files": [
+        "app/components/ui/checkbox/Checkbox.vue",
+        "app/components/ui/checkbox/types/checkbox.ts",
+        "app/components/ui/command/Command.vue",
+        "app/components/ui/command/CommandDialog.vue",
+        "app/components/ui/command/CommandInput.vue",
+        "app/components/ui/command/CommandItem.vue",
+        "app/components/ui/drag-reorder-list/DragReorderList.vue",
+        "app/components/ui/drag-reorder-list/types.ts",
+        "app/components/ui/toggle-group/ToggleGroup.vue",
+        "app/components/ui/toggle-group/ToggleGroupItem.vue",
+        "app/components/ui/toggle-group/index.ts",
+        "app/components/ui/toggle/Toggle.vue",
+        "app/components/ui/toggle/index.ts"
+      ]
+    },
+    {
+      "id": "base.overlay-interactions",
+      "since": "4.4.0",
+      "title": "Animate menus and keep overlays clear of screen safe areas.",
+      "kind": "fix",
+      "files": [
+        "app/components/ui/context-menu/ContextMenuCheckboxItem.vue",
+        "app/components/ui/context-menu/ContextMenuContent.vue",
+        "app/components/ui/context-menu/ContextMenuItem.vue",
+        "app/components/ui/context-menu/ContextMenuRadioItem.vue",
+        "app/components/ui/context-menu/ContextMenuSubContent.vue",
+        "app/components/ui/dialog/DialogContent.vue",
+        "app/components/ui/dialog/DialogScrollContent.vue",
+        "app/components/ui/drawer/DrawerContent.vue",
+        "app/components/ui/dropdown-menu/DropdownMenuCheckboxItem.vue",
+        "app/components/ui/dropdown-menu/DropdownMenuContent.vue",
+        "app/components/ui/dropdown-menu/DropdownMenuItem.vue",
+        "app/components/ui/dropdown-menu/DropdownMenuRadioItem.vue",
+        "app/components/ui/dropdown-menu/DropdownMenuSubContent.vue",
+        "app/components/ui/popover/PopoverContent.vue",
+        "app/components/ui/select/SelectContent.vue",
+        "app/components/ui/sheet/SheetContent.vue",
+        "app/components/ui/tooltip/TooltipContent.vue",
+        "app/composables/useMenuMotion.ts",
+        "app/composables/useSafeAreaCollisionPadding.ts"
+      ]
+    },
+    {
+      "id": "base.button-interactions",
+      "since": "4.4.0",
+      "title": "Give enabled buttons press feedback and tooltips, and guard disabled interactions.",
+      "kind": "feature",
+      "files": [
+        "app/components/ui/alert-dialog/AlertDialogAction.vue",
+        "app/components/ui/alert-dialog/AlertDialogContent.vue",
+        "app/components/ui/button/Button.vue",
+        "app/components/ui/button/index.ts"
+      ]
+    },
+    {
+      "id": "base.shared-app-helpers",
+      "since": "4.4.0",
+      "title": "Align shared extension, navigation, locale, and animation helpers.",
+      "kind": "feature",
+      "files": [
+        "app/components/ExtensionSlot.vue",
+        "app/components/ThemeCustomizer.vue",
+        "app/components/ThemePopover.vue",
+        "app/components/ui/animated-toc/AnimatedToc.vue",
+        "app/components/ui/animated-toc/types.ts",
+        "app/composables/useAppLocalePath.ts",
+        "app/composables/useConfig.ts",
+        "app/lib/animation.ts",
+        "i18n/locales/en.json",
+        "i18n/locales/vi.json",
+        "types/index.d.ts"
+      ]
     }
   ]
 }
