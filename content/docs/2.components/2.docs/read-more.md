@@ -1,35 +1,37 @@
 ---
 title: Read More
+description: Link to a related guide with a compact reading prompt.
 icon: lucide:bookmark
 badges:
-  - value: undocs
+  - value: undocs reference
+    variant: outline
     to: https://undocs.pages.dev/guide/components#read-more
     target: _blank
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    :ct-read-more{to="/docs/getting-started/writing/markdown"}
-    :ct-read-more{title="Nuxt website" to="https://nuxt.com/"}
-    :ct-read-more{to="https://nuxt.com/"}
-    :ct-read-more{icon="lucide:link" to="https://nuxt.com/"}
+    :read-more{to="/docs/getting-started/writing/markdown"}
+    :read-more{title="Nuxt website" to="https://nuxt.com/"}
+    :read-more{to="https://nuxt.com/"}
+    :read-more{icon="lucide:link" to="https://nuxt.com/"}
   ::
 
   ```mdc
-  :ct-read-more{to="/docs/getting-started/writing/markdown"}
-  :ct-read-more{title="Nuxt website" to="https://nuxt.com/"}
-  :ct-read-more{to="https://nuxt.com/"}
-  :ct-read-more{icon="lucide:link" to="https://nuxt.com/"}
+  :read-more{to="/docs/getting-started/writing/markdown"}
+  :read-more{title="Nuxt website" to="https://nuxt.com/"}
+  :read-more{to="https://nuxt.com/"}
+  :read-more{icon="lucide:link" to="https://nuxt.com/"}
   ```
 ::
 
 ## Props
 
-::ct-field-group
-  :ct-field{name="title" type="string"}[Read More title]
-  :ct-field{name="icon" type="string"}[Read More icon]
-  :ct-field{name="to" type="string"}[Link URL]
-  :ct-field{name="target" type="Target"}[A `target` attribute value to apply on the link]
+::field-group
+  :field{name="title" type="string"}[Read More title]
+  :field{name="icon" type="string"}[Read More icon]
+  :field{name="to" type="string"}[Link URL]
+  :field{name="target" type="Target"}[A `target` attribute value to apply on the link]
 ::

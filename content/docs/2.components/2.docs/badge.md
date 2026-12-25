@@ -1,24 +1,25 @@
 ---
 title: Badge
+description: Add short labels with visual variants, or make a badge link to a related resource.
 icon: lucide:badge
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-3"}
-  ::ct-badge
+  ::badge
     Default
   ::
-  ::ct-badge{size="sm"}
+  ::badge{size="sm"}
     Small
   ::
   ::
   ```mdc
-  ::ct-badge
+  ::badge
     Default
   ::
-  ::ct-badge{size="sm"}
+  ::badge{size="sm"}
     Small
   ::
   ```
@@ -26,81 +27,81 @@ icon: lucide:badge
 
 ### Variants
 
-::ct-tabs{variant="line"}
-  ::ct-stack{label="outline"}
+::tabs{variant="line"}
+  ::stack{label="outline"}
     ::div{class="p-3"}
-    :ct-badge[Outline]{variant="outline"}
+    :badge[Outline]{variant="outline"}
     ::
     ```mdc
-    :ct-badge[Outline]{variant="outline"}
+    :badge[Outline]{variant="outline"}
     ```
   ::
 
-  ::ct-stack{label="secondary"}
+  ::stack{label="secondary"}
     ::div{class="p-3"}
-    :ct-badge[Secondary]{variant="secondary"}
+    :badge[Secondary]{variant="secondary"}
     ::
     ```mdc
-    :ct-badge[Secondary]{variant="secondary"}
+    :badge[Secondary]{variant="secondary"}
     ```
   ::
 
-  ::ct-stack{label="info"}
+  ::stack{label="info"}
     ::div{class="p-3"}
-    :ct-badge[Info]{type="info"}
+    :badge[Info]{type="info"}
     ::
     ```mdc
-    :ct-badge[Info]{type="info"}
+    :badge[Info]{type="info"}
     ```
   ::
 
-  ::ct-stack{label="warning"}
+  ::stack{label="warning"}
     ::div{class="p-3"}
-    :ct-badge[Warning]{type="warning"}
+    :badge[Warning]{type="warning"}
     ::
     ```mdc
-    :ct-badge[Warning]{type="warning"}
+    :badge[Warning]{type="warning"}
     ```
   ::
 
-  ::ct-stack{label="success"}
+  ::stack{label="success"}
     ::div{class="p-3"}
-    :ct-badge[Success]{type="success"}
+    :badge[Success]{type="success"}
     ::
     ```mdc
-    :ct-badge[Success]{type="success"}
+    :badge[Success]{type="success"}
     ```
   ::
 
-  ::ct-stack{label="lime"}
+  ::stack{label="lime"}
     ::div{class="p-3"}
-    :ct-badge[lime]{type="lime"}
+    :badge[lime]{type="lime"}
     ::
     ```mdc
-    :ct-badge[lime]{type="lime"}
+    :badge[lime]{type="lime"}
     ```
   ::
 
-  ::ct-stack{label="danger"}
+  ::stack{label="danger"}
     ::div{class="p-3"}
-    :ct-badge[Danger]{type="danger"}
+    :badge[Danger]{type="danger"}
     ::
     ```mdc
-    :ct-badge[Danger]{type="danger"}
+    :badge[Danger]{type="danger"}
     ```
   ::
 ::
 
 ### Link
 
-::ct-stack
+::stack
   ::div{class="p-3"}
-  ::ct-badge{variant="outline" type="info" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
+  ::badge{variant="outline" type="info" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
   Link
   ::
   ::
   ```mdc
-  ::ct-badge{variant="outline" type="info" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
+  ::badge{variant="outline" type="info" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
   Link
   ::
   ```
@@ -108,10 +109,10 @@ icon: lucide:badge
 
 ## Props
 
-::ct-field-group
-  :ct-field{name="type" type="'default' | 'info' | 'warning' | 'success' | 'danger' | 'lime'" default-value="'default'"}
-  :ct-field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline'" default-value="'default'"}
-  :ct-field{name="size" type="'md' | 'sm'" default-value="'md'"}
-  :ct-field{name="to" type="string"}[Link URL]
-  :ct-field{name="target" type="Target"}[A `target` attribute value to apply on the link]
+::field-group
+  :field{name="type" type="'default' | 'info' | 'warning' | 'success' | 'danger' | 'lime'" default-value="'default'"}
+  :field{name="variant" type="'default' | 'secondary' | 'destructive' | 'outline'" default-value="'default'"}
+  :field{name="size" type="'md' | 'sm'" default-value="'md'"}
+  :field{name="to" type="string"}[Link URL]
+  :field{name="target" type="Target"}[A `target` attribute value to apply on the link]
 ::

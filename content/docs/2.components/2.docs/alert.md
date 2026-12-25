@@ -1,25 +1,27 @@
 ---
+title: Alert
+description: Highlight notes, warnings, and other messages with optional titles, icons, and links.
 icon: lucide:triangle-alert
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-  ::ct-alert{icon="lucide:info"}
+  ::alert{icon="lucide:info"}
     A **default** alert with `code` and a [link](/).
   ::
 
-  ::ct-alert{type="secondary" icon="lucide:info"}
+  ::alert{type="secondary" icon="lucide:info"}
     A **secondary** alert with `code` and a [link](/).
   ::
   ::
   ```mdc
-  ::ct-alert{icon="lucide:info"}
+  ::alert{icon="lucide:info"}
     A **default** alert with `code` and a [link](/).
   ::
 
-  ::ct-alert{type="secondary" icon="lucide:info"}
+  ::alert{type="secondary" icon="lucide:info"}
     A **secondary** alert with `code` and a [link](/).
   ::
   ```
@@ -27,14 +29,14 @@ icon: lucide:triangle-alert
 
 ### Link
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-  ::ct-alert{to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank" icon="lucide:link"}
+  ::alert{to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank" icon="lucide:link"}
     A **link** alert.
   ::
   ::
   ```mdc
-  ::ct-alert{to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank" icon="lucide:link"}
+  ::alert{to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank" icon="lucide:link"}
     A **link** alert.
   ::
   ```
@@ -42,80 +44,80 @@ icon: lucide:triangle-alert
 
 ### Variants
 
-::ct-tabs{variant="line"}
-  ::ct-stack{label="info" icon="lucide:info"}
+::tabs{variant="line"}
+  ::stack{label="info" icon="lucide:info"}
     ::div{class="p-3"}
-    ::ct-alert{type="info" icon="lucide:info"}
+    ::alert{type="info" icon="lucide:info"}
       An **info** alert with `code` and a [link](/).
     ::
     ::
     ```mdc
-    ::ct-alert{type="info" icon="lucide:info"}
+    ::alert{type="info" icon="lucide:info"}
       An **info** alert with `code` and a [link](/).
     ::
     ```
   ::
 
-  ::ct-stack{label="note" icon="lucide:pencil"}
+  ::stack{label="note" icon="lucide:pencil"}
     ::div{class="p-3"}
-    ::ct-alert{type="note" icon="lucide:pencil"}
+    ::alert{type="note" icon="lucide:pencil"}
       A **note** alert with `code` and a [link](/).
     ::
     ::
     ```mdc
-    ::ct-alert{type="note" icon="lucide:pencil"}
+    ::alert{type="note" icon="lucide:pencil"}
       A **note** alert with `code` and a [link](/).
     ::
     ```
   ::
 
-  ::ct-stack{label="success" icon="lucide:lightbulb"}
+  ::stack{label="success" icon="lucide:lightbulb"}
     ::div{class="p-3"}
-    ::ct-alert{type="success" icon="lucide:lightbulb"}
+    ::alert{type="success" icon="lucide:lightbulb"}
       A **success** alert with `code` and a [link](/).
     ::
     ::
     ```mdc
-    ::ct-alert{type="success" icon="lucide:lightbulb"}
+    ::alert{type="success" icon="lucide:lightbulb"}
       A **success** alert with `code` and a [link](/).
     ::
     ```
   ::
 
-  ::ct-stack{label="example" icon="lucide:test-tube"}
+  ::stack{label="example" icon="lucide:test-tube"}
     ::div{class="p-3"}
-    ::ct-alert{type="example" icon="lucide:test-tube"}
+    ::alert{type="example" icon="lucide:test-tube"}
       An **example** alert with `code` and a [link](/).
     ::
     ::
     ```mdc
-    ::ct-alert{type="example" icon="lucide:test-tube"}
+    ::alert{type="example" icon="lucide:test-tube"}
       An **example** alert with `code` and a [link](/).
     ::
     ```
   ::
 
-  ::ct-stack{label="warning" icon="lucide:triangle-alert"}
+  ::stack{label="warning" icon="lucide:triangle-alert"}
     ::div{class="p-3"}
-    ::ct-alert{type="warning" icon="lucide:triangle-alert"}
+    ::alert{type="warning" icon="lucide:triangle-alert"}
       A **warning** alert with `code` and a [link](/).
     ::
     ::
     ```mdc
-    ::ct-alert{type="warning" icon="lucide:triangle-alert"}
+    ::alert{type="warning" icon="lucide:triangle-alert"}
       A **warning** alert with `code` and a [link](/).
     ::
     ```
   ::
 
-  ::ct-stack{label="danger" icon="lucide:circle-x"}
+  ::stack{label="danger" icon="lucide:circle-x"}
     ::div{class="p-3"}
-    ::ct-alert{type="danger" icon="lucide:circle-x"}
+    ::alert{type="danger" icon="lucide:circle-x"}
       A **danger** alert with `code` and a [link](/).
     ::
     ::
     ```mdc
-    ::ct-alert{type="danger" icon="lucide:circle-x"}
+    ::alert{type="danger" icon="lucide:circle-x"}
       A **danger** alert with `code` and a [link](/).
     ::
     ```
@@ -124,14 +126,14 @@ icon: lucide:triangle-alert
 
 ### Title
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-  ::ct-alert{title="Title" icon="lucide:layout-list"}
+  ::alert{title="Title" icon="lucide:layout-list"}
     An alert with a title.
   ::
   ::
   ```mdc
-  ::ct-alert{title="Title" icon="lucide:layout-list"}
+  ::alert{title="Title" icon="lucide:layout-list"}
     An alert with a title.
   ::
   ```
@@ -139,12 +141,12 @@ icon: lucide:triangle-alert
 
 ## Props
 
-::ct-field-group
-  :ct-field{name="title" type="string"}[Alert title]
-  :ct-field{name="icon" type="string"}[Alert icon]
-  :ct-field{name="type" type="'default' | 'info' | 'warning' | 'success' | 'danger' | 'secondary'" default-value="'default'"}
-  :ct-field{name="to" type="string"}[Link URL]
-  :ct-field{name="target" type="Target"}[A `target` attribute value to apply on the link]
-  :ct-field{name="external" type="boolean"}[Alias to `target='_blank'`]
-  :ct-field{name="showLinkIcon" type="boolean" default-value="true"}[Whether to show the link indicator :ct-icon{name="lucide:arrow-up-right"}]
+::field-group
+  :field{name="title" type="string"}[Alert title]
+  :field{name="icon" type="string"}[Alert icon]
+  :field{name="type" type="'default' | 'info' | 'warning' | 'success' | 'danger' | 'secondary'" default-value="'default'"}
+  :field{name="to" type="string"}[Link URL]
+  :field{name="target" type="Target"}[A `target` attribute value to apply on the link]
+  :field{name="external" type="boolean"}[Alias to `target='_blank'`]
+  :field{name="showLinkIcon" type="boolean" default-value="true"}[Whether to show the link indicator :icon{name="lucide:arrow-up-right"}]
 ::

@@ -1,32 +1,31 @@
 ---
 title: Button Link
+description: Give a link the appearance of a button, with optional leading and trailing icons.
 icon: lucide:external-link
-badges:
-  - value: 0.6.5
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-3 flex gap-4"}
-  ::ct-button-link{right-icon="lucide:arrow-up-right" to="/docs/getting-started/introduction" target="_blank"}
+  ::button-link{right-icon="lucide:arrow-up-right" to="/docs/getting-started/introduction" target="_blank"}
     Get Started
   ::
-  ::ct-button-link{left-icon="brand:github" variant="outline" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
+  ::button-link{left-icon="brand:github" variant="outline" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
     GitHub
   ::
-  ::ct-button-link{left-icon="lucide:ghost" variant="ghost" href="https://github.com/No-Name-Studio-VN/Homepage" blank}
+  ::button-link{left-icon="lucide:ghost" variant="ghost" href="https://github.com/No-Name-Studio-VN/Homepage" blank}
     Ghost
   ::
   ::
   ```mdc
-  ::ct-button-link{right-icon="lucide:arrow-up-right" to="/docs/getting-started/introduction" target="_blank"}
+  ::button-link{right-icon="lucide:arrow-up-right" to="/docs/getting-started/introduction" target="_blank"}
     Get Started
   ::
-  ::ct-button-link{left-icon="brand:github" variant="outline" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
+  ::button-link{left-icon="brand:github" variant="outline" to="https://github.com/No-Name-Studio-VN/Homepage" target="_blank"}
     GitHub
   ::
-  ::ct-button-link{left-icon="lucide:ghost" variant="ghost" href="https://github.com/No-Name-Studio-VN/Homepage" blank}
+  ::button-link{left-icon="lucide:ghost" variant="ghost" href="https://github.com/No-Name-Studio-VN/Homepage" blank}
     Ghost
   ::
   ```
@@ -34,13 +33,13 @@ badges:
 
 ## Props
 
-::ct-field-group
-  :ct-field{name="variant" type="'default' | 'secondary' | 'link' | 'destructive' | 'outline' | 'ghost'" default-value="'default'"}
-  :ct-field{name="size" type="'default' | 'icon' | 'sm' | 'xs' | 'lg'" default-value="'default'"}
-  :ct-field{name="leftIcon" type="string"}[Icon on the left]
-  :ct-field{name="rightIcon" type="string"}[Icon on the right]
-  :ct-field{name="to" type="string"}[Link URL]
-  :ct-field{name="href" type="string"}[Alias to `to`]
-  :ct-field{name="target" type="Target"}[A `target` attribute value to apply on the link]
-  :ct-field{name="blank" type="boolean"}[Alias to `target='_blank'`]
+::field-group
+  :field{name="variant" type="'default' | 'secondary' | 'link' | 'destructive' | 'outline' | 'ghost'" default-value="'default'"}
+  :field{name="size" type="'default' | 'icon' | 'sm' | 'xs' | 'lg'" default-value="'default'"}
+  :field{name="leftIcon" type="string"}[Icon on the left]
+  :field{name="rightIcon" type="string"}[Icon on the right]
+  :field{name="to" type="string"}[Link URL]
+  :field{name="href" type="string"}[Alias to `to`]
+  :field{name="target" type="Target"}[A `target` attribute value to apply on the link]
+  :field{name="blank" type="boolean"}[Alias to `target='_blank'`]
 ::

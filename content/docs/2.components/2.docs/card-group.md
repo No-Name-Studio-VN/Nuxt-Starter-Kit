@@ -1,14 +1,15 @@
 ---
 title: Card Group
+description: Arrange related cards in a responsive grid and choose the number of columns.
 icon: lucide:layout-grid
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-card-group
-      ::ct-card
+    ::card-group
+      ::card
       ---
       title: Components
       icon: lucide:box
@@ -17,7 +18,7 @@ icon: lucide:layout-grid
       ---
       Explore Nuxt built-in components for pages, layouts, head, and more.
       ::
-      ::ct-card
+      ::card
       ---
       title: Composables
       icon: lucide:arrow-right-left
@@ -26,7 +27,7 @@ icon: lucide:layout-grid
       ---
       Discover Nuxt composable functions for data-fetching, head management and more.
       ::
-      ::ct-card
+      ::card
       ---
       title: Utils
       icon: lucide:scissors
@@ -35,7 +36,7 @@ icon: lucide:layout-grid
       ---
       Learn about Nuxt utility functions for navigation, error handling and more.
       ::
-      ::ct-card
+      ::card
       ---
       title: Commands
       icon: lucide:square-terminal
@@ -47,8 +48,8 @@ icon: lucide:layout-grid
     ::
   ::
   ```mdc
-  ::ct-card-group
-    ::ct-card
+  ::card-group
+    ::card
     ---
     title: Components
     icon: lucide:box
@@ -58,7 +59,7 @@ icon: lucide:layout-grid
     Explore Nuxt built-in components for pages, layouts, head, and more.
     ::
 
-    ::ct-card
+    ::card
     ---
     title: Composables
     icon: lucide:arrow-right-left
@@ -68,7 +69,7 @@ icon: lucide:layout-grid
     Discover Nuxt composable functions for data-fetching, head management and more.
     ::
 
-    ::ct-card
+    ::card
     ---
     title: Utils
     icon: lucide:scissors
@@ -78,7 +79,7 @@ icon: lucide:layout-grid
     Learn about Nuxt utility functions for navigation, error handling and more.
     ::
 
-    ::ct-card
+    ::card
     ---
     title: Commands
     icon: lucide:square-terminal
@@ -93,10 +94,10 @@ icon: lucide:layout-grid
 
 ### Cols
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-card-group{:cols="3"}
-      ::ct-card
+    ::card-group{:cols="3"}
+      ::card
       ---
       title: Components
       icon: lucide:box
@@ -105,7 +106,7 @@ icon: lucide:layout-grid
       ---
       Explore Nuxt built-in components for pages, layouts, head, and more.
       ::
-      ::ct-card
+      ::card
       ---
       title: Composables
       icon: lucide:arrow-right-left
@@ -114,7 +115,7 @@ icon: lucide:layout-grid
       ---
       Discover Nuxt composable functions for data-fetching, head management and more.
       ::
-      ::ct-card
+      ::card
       ---
       title: Utils
       icon: lucide:scissors
@@ -126,8 +127,8 @@ icon: lucide:layout-grid
     ::
   ::
   ```mdc
-  ::ct-card-group{:cols="3"}
-    ::ct-card
+  ::card-group{:cols="3"}
+    ::card
     ---
     title: Components
     icon: lucide:box
@@ -137,7 +138,7 @@ icon: lucide:layout-grid
     Explore Nuxt built-in components for pages, layouts, head, and more.
     ::
 
-    ::ct-card
+    ::card
     ---
     title: Composables
     icon: lucide:arrow-right-left
@@ -147,7 +148,7 @@ icon: lucide:layout-grid
     Discover Nuxt composable functions for data-fetching, head management and more.
     ::
 
-    ::ct-card
+    ::card
     ---
     title: Utils
     icon: lucide:scissors
@@ -162,6 +163,6 @@ icon: lucide:layout-grid
 
 ## Props
 
-::ct-field-group
-  :ct-field{name="cols" type="1 | 2 | 3 | 4 | 5 | 6" default-value="2"}[Number of columns (only for desktop)]
+::field-group
+  :field{name="cols" type="1 | 2 | 3 | 4 | 5 | 6" default-value="2"}[Number of columns (only for desktop)]
 ::

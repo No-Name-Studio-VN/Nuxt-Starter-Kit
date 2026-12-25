@@ -1,18 +1,10 @@
 ---
 title: Icon
-breadcrumb: true
-collapse: false
-editLink: true
-fullpage: false
+description: Render Lucide and brand icons, file types, emoji, and image URLs from one component.
 icon: lucide:star
-navTruncate: false
-prevNext: false
-readingTime: 3
-sitemap:
-  loc: /components/docs/icon
 ---
 
-::ct-alert
+::alert
 ---
 target: _blank
 to: https://lucide.dev/guide/packages/@lucide/vue
@@ -22,7 +14,7 @@ The icon component uses **Lucide Vue** for interface icons and a curated set of 
 
 ## Overview
 
-`ct-icon` is a smart icon component that automatically detects and renders the correct element based on the `name` prop:
+`icon` is a smart icon component that automatically detects and renders the correct element based on the `name` prop:
 
 | Input type            | Example                   | Renders                         |
 | --------------------- | ------------------------- | ------------------------------- |
@@ -30,7 +22,7 @@ The icon component uses **Lucide Vue** for interface icons and a curated set of 
 | Vue Component         | `:name="MyIcon"`          | `<component :is>`               |
 | Brand icon            | `name="brand:github"`     | SVG filled with `currentColor` |
 | Emoji                 | `name="🚀"`               | `<span>` with font-size         |
-| Image URL or path     | `name="/logo.svg"`        | `<NuxtImg>` with lazy loading   |
+| Image URL or path     | `name="/favicon.svg"`        | `<NuxtImg>` with lazy loading   |
 | File extension / name | `name="js"`, `name="vue"` | Matched icon via `useFileIcon`  |
 | Lucide icon string    | `name="lucide:box"`       | Resolved Lucide component       |
 | Unresolved string     | `name="unknown"`          | Default fallback (`CircleHelp`) |
@@ -41,26 +33,26 @@ The icon component uses **Lucide Vue** for interface icons and a curated set of 
 
 Pass a Lucide icon name using the `lucide:` prefix or just the kebab-case name directly.
 
-::ct-stack
+::stack
   :::div{.p-4}
   **Lucide**
 
     ::::div{.space-x-2}
-    :ct-icon{name="lucide:box"}
+    :icon{name="lucide:box"}
 
-    :ct-icon{name="lucide:star"}
+    :icon{name="lucide:star"}
 
-    :ct-icon{name="lucide:heart"}
+    :icon{name="lucide:heart"}
 
-    :ct-icon{name="arrow-right"}
+    :icon{name="arrow-right"}
     ::::
   :::
 
 ```mdc
-:ct-icon{name="lucide:box"}
-:ct-icon{name="lucide:star"}
-:ct-icon{name="lucide:heart"}
-:ct-icon{name="arrow-right"}
+:icon{name="lucide:box"}
+:icon{name="lucide:star"}
+:icon{name="lucide:heart"}
+:icon{name="arrow-right"}
 ```
 ::
 
@@ -68,17 +60,17 @@ Pass a Lucide icon name using the `lucide:` prefix or just the kebab-case name d
 
 Use `brand:<slug>` for a registered brand. The icon inherits the surrounding text color. The kit registers Bun, Discord, Facebook, GitHub, Google, npm, pnpm, X, and Yarn. Unregistered slugs use the default `CircleHelp` fallback.
 
-::ct-stack
+::stack
   :::div{.p-4}
-    :ct-icon{name="brand:github"}
-    :ct-icon{name="brand:x"}
-    :ct-icon{name="brand:pnpm"}
+    :icon{name="brand:github"}
+    :icon{name="brand:x"}
+    :icon{name="brand:pnpm"}
   :::
 
 ```mdc
-:ct-icon{name="brand:github"}
-:ct-icon{name="brand:x"}
-:ct-icon{name="brand:pnpm"}
+:icon{name="brand:github"}
+:icon{name="brand:x"}
+:icon{name="brand:pnpm"}
 ```
 ::
 
@@ -88,29 +80,29 @@ To register another brand, find it in [Simple Icons](https://simpleicons.org/), 
 
 Pass a file extension or known filename to automatically resolve a technology icon (e.g. TypeScript, Vue, Python).
 
-::ct-stack
+::stack
   :::div{.p-4}
   **File Types**
 
     ::::div{.space-x-2}
-    :ct-icon{name="js"}
+    :icon{name="js"}
 
-    :ct-icon{name="vue"}
+    :icon{name="vue"}
 
-    :ct-icon{name="ts"}
+    :icon{name="ts"}
 
-    :ct-icon{name="py"}
+    :icon{name="py"}
 
-    :ct-icon{name="css"}
+    :icon{name="css"}
     ::::
   :::
 
 ```mdc
-:ct-icon{name="js"}
-:ct-icon{name="vue"}
-:ct-icon{name="ts"}
-:ct-icon{name="py"}
-:ct-icon{name="css"}
+:icon{name="js"}
+:icon{name="vue"}
+:icon{name="ts"}
+:icon{name="py"}
+:icon{name="css"}
 ```
 ::
 
@@ -118,24 +110,24 @@ Pass a file extension or known filename to automatically resolve a technology ic
 
 Pass an emoji string directly. Use the `:size` prop to control the font size.
 
-::ct-stack
+::stack
   :::div{.p-4}
   **Emojis**
 
     ::::div{.space-x-2}
-    :ct-icon{name="😍"}
+    :icon{name="😍"}
 
-    :ct-icon{name="🚀"}
+    :icon{name="🚀"}
 
-      :::::ct-icon{:size='30' name="🎉"}
+      :::::icon{:size='30' name="🎉"}
       :::::
     ::::
   :::
 
 ```mdc
-:ct-icon{name="😍"}
-:ct-icon{name="🚀"}
-:ct-icon{name="🎉" :size="30"}
+:icon{name="😍"}
+:icon{name="🚀"}
+:icon{name="🎉" :size="30"}
 ```
 ::
 
@@ -143,21 +135,21 @@ Pass an emoji string directly. Use the `:size` prop to control the font size.
 
 Pass an image URL or local path. The component renders a `<NuxtImg>` with lazy loading and explicit `width`/`height` for better performance.
 
-::ct-stack
+::stack
   :::div{.p-4}
   **URL**
 
     ::::div{.space-x-2}
-    :ct-icon{name="/favicon.svg"}
+    :icon{name="/favicon.svg"}
 
-      :::::ct-icon{:size='40' name="https://vueuse.org/favicon.svg"}
+      :::::icon{:size='40' name="https://vueuse.org/favicon.svg"}
       :::::
     ::::
   :::
 
 ```mdc
-:ct-icon{name="/favicon.svg"}
-:ct-icon{name="https://vueuse.org/favicon.svg" :size="40"}
+:icon{name="/favicon.svg"}
+:icon{name="https://vueuse.org/favicon.svg" :size="40"}
 ```
 ::
 
@@ -165,35 +157,35 @@ Pass an image URL or local path. The component renders a `<NuxtImg>` with lazy l
 
 When no `name` is provided or the name cannot be resolved, a default `CircleHelp` icon is rendered.
 
-::ct-stack
+::stack
   :::div{.p-4}
   **Fallback**
 
     ::::div{.space-x-2}
-    :ct-icon
+    :icon
 
-    :ct-icon{name="unknown-icon-name"}
+    :icon{name="unknown-icon-name"}
     ::::
   :::
 
 ```mdc
-:ct-icon{}
-:ct-icon{name="unknown-icon-name"}
+:icon{}
+:icon{name="unknown-icon-name"}
 ```
 ::
 
 ## Props
 
-::ct-field-group
-  :::ct-field{name="name" type="string | Component"}
+::field-group
+  :::field{name="name" type="string | Component"}
   Lucide or registered brand name, emoji, image URL, file extension, or a Vue component. Falls back to `CircleHelp` when empty or unresolved.
   :::
 
-  :::ct-field{default-value="16" name="size" type="number"}
+  :::field{default-value="16" name="size" type="number"}
   Icon size in pixels. Controls `width`/`height` for images and brand icons, and the `size` prop for Lucide icons.
   :::
 
-  :::ct-field{name="class" type="string"}
+  :::field{name="class" type="string"}
   Additional CSS classes to apply to the rendered element.
   :::
 ::

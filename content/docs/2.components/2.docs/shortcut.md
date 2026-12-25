@@ -1,13 +1,12 @@
 ---
 title: Shortcut
+description: Display a keyboard shortcut as a sequence of key labels.
 icon: lucide:keyboard
-badges:
-  - value: 0.6.3
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4"}
     :shortcut{value="meta"} :shortcut{value="K"} :br
     :shortcut{value="xs" size="xs"} :shortcut{value="sm"} :shortcut{value="md" size="md"}
@@ -23,7 +22,7 @@ You can put `meta` in the `value` field to automatically display either :shortcu
 
 ## Props
 
-::ct-field-group
-  :ct-field{name="value" type="string"}[Text in the shortcut]
-  :ct-field{name="size" type="'xs' | 'sm' | 'md'" default-value="'sm'"}
+::field-group
+  :field{name="value" type="string"}[Text in the shortcut]
+  :field{name="size" type="'xs' | 'sm' | 'md'" default-value="'sm'"}
 ::
