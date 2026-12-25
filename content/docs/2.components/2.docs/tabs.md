@@ -1,22 +1,17 @@
 ---
 title: Tabs
-breadcrumb: true
-collapse: false
-editLink: true
-fullpage: false
+description: Organize related examples into tabs with card, line, and searchable layouts or synchronized selection.
 icon: lucide:table-2
-navTruncate: false
-prevNext: false
-readingTime: 5
-sitemap:
-  loc: /components/docs/tabs
+badges:
+  - value: Synced selection
+    variant: secondary
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-tabs
+    ::::tabs
       :::::div{icon="lucide:database" label="PostgreSQL"}
       ### PostgreSQL column types
 
@@ -62,7 +57,7 @@ sitemap:
   :::
 
 ````mdc
-::ct-tabs
+::tabs
   ::div{label="PostgreSQL" icon="lucide:database"}
   ### PostgreSQL column types
 
@@ -108,9 +103,9 @@ sitemap:
 
 ### Card Style
 
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-tabs{variant="card"}
+    ::::tabs{variant="card"}
       :::::div{label="Card Tab"}
       ### This is a card-style tab
       :::::
@@ -126,7 +121,7 @@ sitemap:
   :::
 
 ````mdc
-::ct-tabs{variant="card"}
+::tabs{variant="card"}
   ::div{label="Card Tab"}
   ### This is a card-style tab
   ::
@@ -142,20 +137,16 @@ sitemap:
 
 ### Line Style
 
-::ct-badge{variant="outline"}
-0.6.4
-::
-
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-tabs{variant="line"}
+    ::::tabs{variant="line"}
       :::::div
       ---
       class: border flex min-h-[200px] w-full justify-center p-10 items-center
         rounded-lg shadow-xs
       label: Preview
       ---
-        ::::::ct-badge
+        ::::::badge
         Badge
         ::::::
       :::::
@@ -173,9 +164,9 @@ sitemap:
   :::
 
 ````mdc
-::ct-tabs{variant="line"}
+::tabs{variant="line"}
   ::div{label="Preview" class="border flex min-h-[200px] w-full justify-center p-10 items-center rounded-lg shadow-xs"}
-    :ct-badge[Badge]
+    :badge[Badge]
   ::
   ::div{label="Code"}
     ```tsx
@@ -192,13 +183,9 @@ sitemap:
 
 ### Combobox Style
 
-::ct-badge{variant="outline"}
-0.7.5
-::
-
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-tabs
+    ::::tabs
     ---
     search-empty: No database found.
     search-placeholder: Search database...
@@ -249,7 +236,7 @@ sitemap:
   :::
 
 ````mdc
-::ct-tabs{variant="combobox" search-placeholder="Search database..." search-empty="No database found."}
+::tabs{variant="combobox" search-placeholder="Search database..." search-empty="No database found."}
   ::div{label="PostgreSQL"}
   ### PostgreSQL column types
 
@@ -295,17 +282,13 @@ sitemap:
 
 ### Synced Tabs
 
-::ct-badge{variant="outline"}
-0.8.0
-::
+:read-more{to="/docs/components/docs/pm"}
 
-:ct-read-more{to="/docs/components/docs/pm"}
-
-::ct-stack
+::stack
   :::div{.p-4.md:p-8}
   #### Scope 1
 
-    ::::ct-tabs{sync="your-scope-name" variant="card"}
+    ::::tabs{sync="your-scope-name" variant="card"}
       :::::div{label="Card Tab"}
       ### This is a card-style tab
       :::::
@@ -315,7 +298,7 @@ sitemap:
     ```
     ::::
 
-    ::::ct-tabs{sync="your-scope-name" variant="card"}
+    ::::tabs{sync="your-scope-name" variant="card"}
       :::::div{label="Card Tab"}
       ### This is a card-style tab
       :::::
@@ -331,7 +314,7 @@ sitemap:
 
   #### Scope 2
 
-    ::::ct-tabs{sync="scope2" variant="line"}
+    ::::tabs{sync="scope2" variant="line"}
       :::::div{label="Card Tab"}
       ### This is a card-style tab
       :::::
@@ -345,7 +328,7 @@ sitemap:
     ```
     ::::
 
-    ::::ct-tabs{sync="scope2" variant="separate"}
+    ::::tabs{sync="scope2" variant="separate"}
       :::::div{label="Card Tab"}
       ### This is a card-style tab
       :::::
@@ -362,7 +345,7 @@ sitemap:
 
 ````mdc
 #### Scope 1
-::ct-tabs{variant="card" sync="your-scope-name"}
+::tabs{variant="card" sync="your-scope-name"}
   ::div{label="Card Tab"}
   ### This is a card-style tab
   ::
@@ -370,7 +353,7 @@ sitemap:
   console.log('Hello World!');
   ```
 ::
-::ct-tabs{variant="card" sync="your-scope-name"}
+::tabs{variant="card" sync="your-scope-name"}
   ::div{label="Card Tab"}
   ### This is a card-style tab
   ::
@@ -383,7 +366,7 @@ sitemap:
 ::
 
 #### Scope 2
-::ct-tabs{variant="line" sync="scope2"}
+::tabs{variant="line" sync="scope2"}
   ::div{label="Card Tab"}
   ### This is a card-style tab
   ::
@@ -394,7 +377,7 @@ sitemap:
   console.log('Hello World!');
   ```
 ::
-::ct-tabs{variant="separate" sync="scope2"}
+::tabs{variant="separate" sync="scope2"}
   ::div{label="Card Tab"}
   ### This is a card-style tab
   ::
@@ -410,16 +393,16 @@ sitemap:
 
 ## Props
 
-::ct-field-group
-:ct-field{default-value="'separate'" name="variant" type="'separate' | 'card' | 'line' | 'combobox'"}
+::field-group
+:field{default-value="'separate'" name="variant" type="'separate' | 'card' | 'line' | 'combobox'"}
 
-:ct-field{default-value="true" name="padded" type="boolean"}
+:field{default-value="true" name="padded" type="boolean"}
 
-  :::ct-field{default-value="false" name="disableSearch" type="boolean"}
+  :::field{default-value="false" name="disableSearch" type="boolean"}
   For combobox variant
   :::
 
-  :::ct-field
+  :::field
   ---
   default-value: "'Search Tab...'"
   name: searchPlaceholder
@@ -428,11 +411,11 @@ sitemap:
   For combobox variant
   :::
 
-  :::ct-field{default-value="'No tab found.'" name="searchEmpty" type="string"}
+  :::field{default-value="'No tab found.'" name="searchEmpty" type="string"}
   For combobox variant
   :::
 
-  :::ct-field{name="sync" type="string"}
+  :::field{name="sync" type="string"}
   Sync scope
   :::
 ::

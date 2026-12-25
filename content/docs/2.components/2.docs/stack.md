@@ -1,15 +1,14 @@
 ---
 title: Stack
+description: Combine a rendered example, its source, and related commands in one frame.
 icon: lucide:rows-3
-badges:
-  - value: 0.6.2
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4 md:p-8"}
-    ::ct-stack
+    ::stack
       ::div{class="p-6 text-3xl font-bold"}
       ✨ Nuxt Starter Kit
       ::
@@ -24,11 +23,11 @@ badges:
       ## Using the starter template
       ```
 
-      :ct-pm-x{command="nuxi@latest init <project-name> -t github:No-Name-Studio-VN/Nuxt-Starter-Kit"}
+      :pm-x{command="nuxi@latest init <project-name> -t github:No-Name-Studio-VN/Nuxt-Starter-Kit"}
 
-      :ct-read-more{title="Installation" to="/docs/getting-started/installation"}
+      :read-more{title="Installation" to="/docs/getting-started/installation"}
 
-      ::ct-card
+      ::card
       ---
       title: Components
       icon: lucide:box
@@ -39,7 +38,7 @@ badges:
   ::
 
   ```mdc
-  ::ct-stack
+  ::stack
     ::div{class="p-6 text-3xl font-bold"}
     ✨ Nuxt Starter Kit
     ::
@@ -54,11 +53,11 @@ badges:
     ## Using the starter template
     ```
 
-    :ct-pm-x{command="nuxi@latest init <project-name> -t github:No-Name-Studio-VN/Nuxt-Starter-Kit"}
+    :pm-x{command="nuxi@latest init <project-name> -t github:No-Name-Studio-VN/Nuxt-Starter-Kit"}
 
-    :ct-read-more{title="Installation" to="/docs/getting-started/installation"}
+    :read-more{title="Installation" to="/docs/getting-started/installation"}
 
-    ::ct-card
+    ::card
     ---
     title: Components
     icon: lucide:box

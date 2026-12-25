@@ -1,18 +1,19 @@
 ---
 title: Field
+description: Document an option or prop with a name, type, default value, and explanation.
 icon: lucide:settings-2
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-field{name="Field" type="string" defaultValue="'default'" required}
+    ::field{name="Field" type="string" defaultValue="'default'" required}
     The _description_ can be set as prop or in the default slot with full **markdown** support.
     ::
   ::
   ```mdc
-  ::ct-field{name="Field" type="string" defaultValue="'default'" required}
+  ::field{name="Field" type="string" defaultValue="'default'" required}
   The _description_ can be set as prop or in the default slot with full **markdown** support.
   ::
   ```
@@ -22,10 +23,10 @@ The text `required` is configurable in [`main.fieldRequiredText`](/docs/api/conf
 
 ## Props
 
-::ct-field-group
-  :ct-field{name="name" type="string"}[Field name]
-  :ct-field{name="type" type="string"}[Field type]
-  :ct-field{name="description" type="string"}[Field description]
-  :ct-field{name="defaultValue" type="string"}[Field default value]
-  :ct-field{name="required" type="boolean"}[Whether the field is required]
+::field-group
+  :field{name="name" type="string"}[Field name]
+  :field{name="type" type="string"}[Field type]
+  :field{name="description" type="string"}[Field description]
+  :field{name="defaultValue" type="string"}[Field default value]
+  :field{name="required" type="boolean"}[Whether the field is required]
 ::

@@ -1,16 +1,17 @@
 ---
 title: Steps
+description: Turn Markdown headings into a numbered walkthrough with support for nested steps.
 icon: lucide:arrow-down-0-1
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4 md:p-6"}
-    ::ct-steps
+    ::steps
       ### Get Starter Template
 
-      ::ct-code-group
+      ::code-group
         ```bash [npm]
         npx nuxi@latest init <project-name> -t github:No-Name-Studio-VN/Nuxt-Starter-Kit
         ```
@@ -22,13 +23,13 @@ icon: lucide:arrow-down-0-1
         ```
       ::
 
-      ::ct-alert
+      ::alert
       Alternatively, you can clone or download the template from the [GitHub repo](https://github.com/No-Name-Studio-VN/Nuxt-Starter-Kit).
       ::
 
       ### Install Dependencies
 
-      ::ct-code-group
+      ::code-group
         ```bash [npm]
         npm install
         ```
@@ -42,7 +43,7 @@ icon: lucide:arrow-down-0-1
 
       ### Development Server
 
-      ::ct-code-group
+      ::code-group
         ```bash [npm]
         npm run dev -- -o
         ```
@@ -56,10 +57,10 @@ icon: lucide:arrow-down-0-1
     ::
   ::
   ```mdc height=400
-  ::ct-steps
+  ::steps
     ### Get Starter Template
 
-    ::ct-code-group
+    ::code-group
       ```bash [npm]
       npx nuxi@latest init <project-name> -t github:No-Name-Studio-VN/Nuxt-Starter-Kit
       ```
@@ -71,13 +72,13 @@ icon: lucide:arrow-down-0-1
       ```
     ::
 
-    ::ct-alert
+    ::alert
     Alternatively, you can clone or download the template from the [GitHub repo](https://github.com/No-Name-Studio-VN/Nuxt-Starter-Kit).
     ::
 
     ### Install Dependencies
 
-    ::ct-code-group
+    ::code-group
       ```bash [npm]
       npm install
       ```
@@ -91,7 +92,7 @@ icon: lucide:arrow-down-0-1
 
     ### Development Server
 
-    ::ct-code-group
+    ::code-group
       ```bash [npm]
       npm run dev -- -o
       ```
@@ -107,15 +108,15 @@ icon: lucide:arrow-down-0-1
 ::
 
 ### Multi-level headings
-:ct-badge[0.4.6]{variant="outline"}
+:badge[0.4.6]{variant="outline"}
 
-::ct-stack
+::stack
   ::div{class="p-4 md:p-6"}
-    ::ct-steps{:level="5"}
+    ::steps{:level="5"}
       ##### Specify the level of headings to use
 
       ```mdc
-      ::ct-steps{:level="5"}
+      ::steps{:level="5"}
       ```
 
       ##### Available Headings
@@ -124,11 +125,11 @@ icon: lucide:arrow-down-0-1
     ::
   ::
   ```mdc
-  ::ct-steps{:level="5"}
+  ::steps{:level="5"}
     ##### Multi-level headings
 
     ```mdc
-    ::ct-steps{:level="5"}
+    ::steps{:level="5"}
     ```
 
     ##### Available Headings
@@ -140,4 +141,4 @@ icon: lucide:arrow-down-0-1
 
 ## Props
 
-:ct-field{name="level" type="number"}[Specify the level of headings to use]
+:field{name="level" type="number"}[Specify the level of headings to use]
