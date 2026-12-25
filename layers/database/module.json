@@ -26,7 +26,7 @@
       "since": "4.4.0",
       "title": "Pin NuxtHub to 0.10.16 so db:generate works in fresh database projects.",
       "kind": "fix",
-      "files": ["package.json"]
+      "files": ["package.json", "layers/database/module.json"]
     }
   ]
 }
