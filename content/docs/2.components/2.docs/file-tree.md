@@ -1,24 +1,17 @@
 ---
 title: File Tree
-badges:
-  - value: 0.8.10
-breadcrumb: true
-collapse: false
-editLink: true
-fullpage: false
+description: Show a project directory, customize file icons, or mark added and removed entries.
 icon: lucide:folder-tree
-navTruncate: false
-prevNext: false
-readingTime: 2
-sitemap:
-  loc: /components/docs/file-tree
+badges:
+  - value: Diff support
+    variant: outline
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-file-tree
+    ::::file-tree
     ---
     tree:
       - app:
@@ -35,7 +28,7 @@ sitemap:
   :::
 
 ```mdc
-::ct-file-tree
+::file-tree
 ---
 tree:
   - app:
@@ -54,9 +47,9 @@ tree:
 
 ### Customizations
 
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-file-tree
+    ::::file-tree
     ---
     autoSlash: false
     showArrow: true
@@ -78,7 +71,7 @@ tree:
   :::
 
 ```mdc
-::ct-file-tree
+::file-tree
 ---
 title: File Tree Title
 icon: lucide:folder-tree
@@ -102,9 +95,9 @@ tree:
 
 ### Disable Icons
 
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-file-tree
+    ::::file-tree
     ---
     showIcon: false
     tree:
@@ -122,7 +115,7 @@ tree:
   :::
 
 ```mdc
-::ct-file-tree
+::file-tree
 ---
 showIcon: false
 tree:
@@ -142,9 +135,9 @@ tree:
 
 ### Diff
 
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-file-tree
+    ::::file-tree
     ---
     showIcon: false
     tree:
@@ -162,7 +155,7 @@ tree:
   :::
 
 ```mdc
-::ct-file-tree
+::file-tree
 ---
 showIcon: false
 tree:
@@ -182,28 +175,28 @@ tree:
 
 ## Props
 
-::ct-field-group
-  :::ct-field{name="tree"}
+::field-group
+  :::field{name="tree"}
   The file tree
   :::
 
-  :::ct-field{name="title" type="string"}
+  :::field{name="title" type="string"}
   File tree title
   :::
 
-  :::ct-field{name="icon" type="string"}
+  :::field{name="icon" type="string"}
   File tree title icon
   :::
 
-  :::ct-field{default-value="true" name="autoSlash" type="boolean"}
+  :::field{default-value="true" name="autoSlash" type="boolean"}
   Whether to add a slash after every folder automatically
   :::
 
-  :::ct-field{default-value="false" name="showArrow" type="boolean"}
+  :::field{default-value="false" name="showArrow" type="boolean"}
   Whether to show the collapse arrow
   :::
 
-  :::ct-field{default-value="true" name="showIcon" type="boolean"}
+  :::field{default-value="true" name="showIcon" type="boolean"}
   Whether to show file & folder icons
   :::
 ::

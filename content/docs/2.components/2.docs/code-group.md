@@ -1,13 +1,14 @@
 ---
 title: Code Group
+description: Group alternative code snippets into tabs so readers can switch between examples.
 icon: lucide:code-xml
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-code-group
+    ::code-group
       ```vue [app.vue]
       <template>
         <div>
@@ -32,7 +33,7 @@ icon: lucide:code-xml
   ::
 
   ```mdc
-  ::ct-code-group
+  ::code-group
     ```vue [app.vue]
     <template>
       <div>
@@ -57,10 +58,10 @@ icon: lucide:code-xml
   ```
 ::
 
-::ct-alert{to="/docs/components/docs/tabs"}
-`::ct-code-group`{lang="mdc"} is a wrapper around `::ct-tabs{variant="card"}`{lang="mdc"}.
+::alert{to="/docs/components/docs/tabs"}
+`::code-group`{lang="mdc"} is a wrapper around `::tabs{variant="card"}`{lang="mdc"}.
 ::
 
 ## Props
 
-:ct-field{name="sync" type="string"}[Sync scope for `::ct-tabs`]
+:field{name="sync" type="string"}[Sync scope for `::tabs`]

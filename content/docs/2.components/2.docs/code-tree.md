@@ -1,24 +1,17 @@
 ---
 title: Code Tree
-badges:
-  - value: 0.8.17
-breadcrumb: true
-collapse: false
-editLink: true
-fullpage: false
+description: Let readers browse a project tree and open its files as highlighted code blocks.
 icon: lucide:folder-code
-navTruncate: false
-prevNext: false
-readingTime: 3
-sitemap:
-  loc: /components/docs/code-tree
+badges:
+  - value: Interactive
+    variant: secondary
 ---
 
 ## Usage
 
-::ct-stack
+::stack
   :::div{.p-4}
-    ::::ct-code-tree{default-value="nuxt.config.ts" title="Sample Nuxt App"}
+    ::::code-tree{default-value="nuxt.config.ts" title="Sample Nuxt App"}
     ```css [app/assets/main.css]
     @import "tailwindcss" theme(static);
     @import "@nuxt/ui-pro";
@@ -167,7 +160,7 @@ sitemap:
   :::
 
 `````mdc
-::ct-code-tree{defaultValue="nuxt.config.ts" title="Sample Nuxt App"}
+::code-tree{defaultValue="nuxt.config.ts" title="Sample Nuxt App"}
 
 ```css [app/assets/main.css]
 @import "tailwindcss" theme(static);
@@ -320,14 +313,14 @@ Check out the [deployment documentation](https://nuxt.com/docs/getting-started/d
 
 ## Props
 
-::ct-field-group
-  :::ct-field{name="defaultValue"}
+::field-group
+  :::field{name="defaultValue"}
   Default open file
   :::
 
-  :::ct-field{name="title" type="string"}
+  :::field{name="title" type="string"}
   Code tree title
   :::
 
-:ct-field{default-value="400" name="height" type="number"}
+:field{default-value="400" name="height" type="number"}
 ::

@@ -1,18 +1,19 @@
 ---
 title: Playground
+description: Embed an interactive StackBlitz or CodeSandbox project alongside its instructions.
 icon: lucide:app-window
 navBadges:
-  - value: New
-    type: lime
+  - value: Interactive
+    variant: secondary
 ---
 
 ## Usage
 
 ### Stackblitz
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-playground
+    ::playground
     ---
     provider: stackblitz
     repo: nuxt/starter
@@ -22,7 +23,7 @@ navBadges:
     ::
   ::
   ```mdc
-  ::ct-playground
+  ::playground
   ---
   provider: stackblitz
   repo: nuxt/starter
@@ -35,9 +36,9 @@ navBadges:
 
 ### CodeSandbox
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    ::ct-playground
+    ::playground
     ---
     provider: codesandbox
     repo: nuxt/starter
@@ -47,7 +48,7 @@ navBadges:
     ::
   ::
   ```mdc
-  ::ct-playground
+  ::playground
   ---
   provider: codesandbox
   repo: nuxt/starter
@@ -60,18 +61,18 @@ navBadges:
 
 ## Props
 
-::ct-field-group
-  :ct-field{name="provider" type="'stackblitz' | 'codesandbox'"}[Provider to use]
-  :ct-field{name="repo" type="string"}[GitHub repository name (e.g. `nuxt/starter`)]
-  :ct-field{name="branch" type="string" default-value="main"}[Branch name]
-  ::ct-field{name="id" type="string"}
+::field-group
+  :field{name="provider" type="'stackblitz' | 'codesandbox'"}[Provider to use]
+  :field{name="repo" type="string"}[GitHub repository name (e.g. `nuxt/starter`)]
+  :field{name="branch" type="string" default-value="main"}[Branch name]
+  ::field{name="id" type="string"}
   Repository ID (e.g. for Stackblitz `github-t1vjvm`, for Codesandbox `8hq5qn`)
 
-    ::ct-alert{icon="lucide:info" type="info"}
+    ::alert{icon="lucide:info" type="info"}
     You need to provide either `repo` or `id` prop, but not both.
     ::
   ::
-  :ct-field{name="dir" type="string" default-value="''"}[Directory to open in the playground (optional)]
-  :ct-field{name="file" type="string"}[File path to open]
-  :ct-field{name="title" type="string" default-value="Playground"}[Title of the iframe]
+  :field{name="dir" type="string" default-value="''"}[Directory to open in the playground (optional)]
+  :field{name="file" type="string"}[File path to open]
+  :field{name="title" type="string" default-value="Playground"}[Title of the iframe]
 ::

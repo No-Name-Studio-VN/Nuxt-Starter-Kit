@@ -1,9 +1,10 @@
 ---
 title: Package Manager
 icon: lucide:package
-description: ''
-badges:
-  - value: 0.8.0
+description: Show install, script, and executable commands for the reader’s preferred package manager.
+installCommand:
+  kind: install
+  name: nuxt
 ---
 
 ## Usage
@@ -12,52 +13,52 @@ The package managers shown can be configured in [`main.pm`](/docs/api/configurat
 
 ### Install
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    :ct-pm-install{name="Nuxt Starter Kit"}
-    :ct-pm-install{name="Nuxt Starter Kit" save-dev}
-    :ct-pm-install
-    :ct-pm-install{name="-g nuxi@latest"}
+    :pm-install{name="nuxt"}
+    :pm-install{name="nuxt" save-dev}
+    :pm-install
+    :pm-install{name="-g nuxi@latest"}
   ::
   ```mdc
-  :ct-pm-install{name="Nuxt Starter Kit"}
-  :ct-pm-install{name="Nuxt Starter Kit" save-dev}
-  :ct-pm-install
-  :ct-pm-install{name="-g nuxi@latest"}
+  :pm-install{name="nuxt"}
+  :pm-install{name="nuxt" save-dev}
+  :pm-install
+  :pm-install{name="-g nuxi@latest"}
   ```
 ::
 
 ### Run
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    :ct-pm-run{script="dev"}
-    :ct-pm-run{script="build --watch -o"}
+    :pm-run{script="dev"}
+    :pm-run{script="build --watch -o"}
   ::
   ```mdc
-  :ct-pm-run{script="dev"}
-  :ct-pm-run{script="build --watch -o"}
+  :pm-run{script="dev"}
+  :pm-run{script="build --watch -o"}
   ```
 ::
 
 ### X
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-  :ct-pm-x{command="nuxi@latest init <project-name>"}
+  :pm-x{command="nuxi@latest init <project-name>"}
   ::
   ```mdc
-  :ct-pm-x{command="nuxi@latest init <project-name>"}
+  :pm-x{command="nuxi@latest init <project-name>"}
   ```
 ::
 
 ### No Sync
 
-::ct-stack
+::stack
   ::div{class="p-4"}
-    :ct-pm-x{command="nuxi@latest init <project-name>" no-sync}
+    :pm-x{command="nuxi@latest init <project-name>" no-sync}
   ::
   ```mdc
-  :ct-pm-x{command="nuxi@latest init <project-name>" no-sync}
+  :pm-x{command="nuxi@latest init <project-name>" no-sync}
   ```
 ::
