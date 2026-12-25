@@ -18,7 +18,7 @@ const props = withDefaults(
 );
 
 const md = `
-::ct-code-group{${props.inStack ? 'in-stack' : ''} ${props.noSync ? '' : `sync="${props.sync}"`}}
+::code-group{${props.inStack ? 'in-stack' : ''} ${props.noSync ? '' : `sync="${props.sync}"`}}
 ${usePm()
   .packageManagers.value.map((pm) => {
     const code = `${pm.command}${pm.run}${props.script}`;

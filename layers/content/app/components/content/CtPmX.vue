@@ -16,7 +16,7 @@ const {
 }>();
 
 const md = `
-::ct-code-group{${inStack ? 'in-stack' : ''} ${noSync ? '' : `sync="${sync}"`}}
+::code-group{${inStack ? 'in-stack' : ''} ${noSync ? '' : `sync="${sync}"`}}
 ${usePm()
   .packageManagers.value.map((pm) => {
     const code = `${pm.x}${command}`;

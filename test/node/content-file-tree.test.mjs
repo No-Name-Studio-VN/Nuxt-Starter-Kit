@@ -74,7 +74,7 @@ const { parseMarkdown } = await import(
 
 function fileTrees(node) {
   return [
-    ...(node.tag === 'ct-file-tree' ? [node] : []),
+    ...(node.tag === 'file-tree' || node.tag === 'ct-file-tree' ? [node] : []),
     ...(node.children ?? []).flatMap(fileTrees),
   ];
 }

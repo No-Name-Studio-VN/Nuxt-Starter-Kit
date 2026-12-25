@@ -23,6 +23,41 @@ export default defineNuxtConfig({
   },
   workerRoutes: { internalPrefixes: ['/__nuxt_content/'] },
   content: {
+    renderer: {
+      // Public MDC names only. Keep native HTML tags and internal helpers out of this map.
+      alias: {
+        accordion: 'CtAccordion',
+        'accordion-item': 'CtAccordionItem',
+        alert: 'CtAlert',
+        badge: 'CtBadge',
+        'button-link': 'CtButtonLink',
+        callout: 'CtCallout',
+        card: 'CtCard',
+        'card-group': 'CtCardGroup',
+        'code-group': 'CtCodeGroup',
+        'code-tree': 'CtCodeTree',
+        collapsible: 'CtCollapsible',
+        'color-mode-image': 'CtColorModeImage',
+        field: 'CtField',
+        'field-group': 'CtFieldGroup',
+        'file-tree': 'CtFileTree',
+        hero: 'CtHero',
+        'hero-alt': 'CtHeroAlt',
+        icon: 'CtIcon',
+        'keyboard-key': 'CtKbd',
+        playground: 'CtPlayground',
+        'pm-install': 'CtPmInstall',
+        'pm-run': 'CtPmRun',
+        'pm-x': 'CtPmX',
+        'read-more': 'CtReadMore',
+        shortcut: 'CtShortcut',
+        stack: 'CtStack',
+        steps: 'CtSteps',
+        tabs: 'CtTabs',
+        'team-card': 'CtTeamCard',
+        'team-card-group': 'CtTeamCardGroup',
+      },
+    },
     build: {
       markdown: {
         highlight: {

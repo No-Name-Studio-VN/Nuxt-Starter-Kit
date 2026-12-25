@@ -8,6 +8,12 @@ Install the [Nuxt Studio](../content-studio/README.md) module if you want to edi
 Run `pnpm dev` to preview content and `pnpm build` to prerender it.
 Header links, search, and the landing hero register through base extension points.
 
+## Markdown components
+
+Use short kebab-case tags in Markdown, such as `::callout`, `:badge[New]`, and `:keyboard-key[K]`. Existing `ct-*` tags still work. In Vue templates, keep using `Ct*` for docs components and the existing shadcn names for app UI.
+
+To expose a new docs component, put its `Ct*.vue` file in `app/components/content/` and add a `content.renderer.alias` entry in this layer's `nuxt.config.ts` (short kebab-case tag → `CtPascalCase` component). Only list public components; leave prose overrides and implementation helpers out. Avoid native HTML tag names: `keyboard-key` maps to `CtKbd` so `<kbd>` stays native.
+
 ## Blog URLs
 
 The blog is served at `/blogs` by default. Set its public path in your root `nuxt.config.ts` and rebuild:

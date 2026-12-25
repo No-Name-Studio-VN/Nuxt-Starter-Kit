@@ -1,7 +1,7 @@
 <template>
-  <Alert :icon :to :target>
+  <CtAlert :icon :to :target>
     <slot />
-  </Alert>
+  </CtAlert>
 </template>
 
 <script setup lang="ts">
