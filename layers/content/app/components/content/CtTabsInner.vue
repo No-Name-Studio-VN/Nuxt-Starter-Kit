@@ -219,7 +219,7 @@ interface TabSlotProps {
 function tabProps(props?: Record<string, unknown> | null): TabSlotProps {
   if (!props) return {};
 
-  const text = (key: keyof TabSlotProps) => {
+  const text = (key: keyof TabSlotProps | 'meta') => {
     const value = props[key];
     return typeof value === 'string' ? value : undefined;
   };

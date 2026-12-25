@@ -168,7 +168,7 @@ watch(
 );
 
 const config = useDocsConfig();
-const hasDesktopToc = computed(() => config.value.toc.enable && (page.value?.toc ?? true));
+const hasDesktopToc = computed(() => config.value.toc.enable && Boolean(page.value?.toc ?? true));
 
 const title = computed(() => page.value?.seo?.title || page.value?.title);
 const description = computed(() => page.value?.seo?.description || page.value?.description);

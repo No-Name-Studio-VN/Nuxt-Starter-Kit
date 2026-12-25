@@ -1,4 +1,4 @@
-import { defaultDocument, useEventListener } from '@vueuse/core';
+import { useEventListener } from '@vueuse/core';
 import type { Ref } from 'vue';
 import { docsSectionsKey } from '#layers/content/types/docs-sections';
 
@@ -42,7 +42,7 @@ export function useDocsSections(article: Readonly<Ref<HTMLElement | null>>, rout
   const pendingClicks = new WeakMap<MouseEvent, [string, HTMLElement]>();
   // Reveal before RouterLink handles the click: duplicate navigations skip guards.
   useEventListener(
-    defaultDocument,
+    document,
     'click',
     (event) => {
       if (event.defaultPrevented || event.button !== 0) return;

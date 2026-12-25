@@ -23,7 +23,7 @@ export async function renderDocsMarkdown(raw: string, fallbackTitle: string): Pr
   const title =
     typeof data.title === 'string' && data.title
       ? data.title
-      : firstElement?.tag === 'h1'
+      : firstElement?.type === 'element' && firstElement.tag === 'h1'
         ? ''
         : fallbackTitle;
   return formatDocsMarkdown(

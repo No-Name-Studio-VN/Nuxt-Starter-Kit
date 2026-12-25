@@ -1,6 +1,6 @@
 import type { injectTabsRootContext } from 'reka-ui'
 
-export type TabsContext = ReturnType<typeof injectTabsRootContext>
+export type TabsContext = NonNullable<ReturnType<typeof injectTabsRootContext>>
 
 export interface TabsPanelRegistration {
   readonly value: string | number
