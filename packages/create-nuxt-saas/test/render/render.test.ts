@@ -129,9 +129,13 @@ describe('render fixture v1', () => {
     expect(text(tree, 'README.md')).not.toContain('**Alpha**');
   });
 
-  it.each([{ selected: ['alpha'] }, { selected: ['beta'] }, { selected: [] }])(
+  const selections = [[], ['alpha'], ['beta'], ['alpha', 'beta']].flatMap((claimers) => [
+    { selected: claimers, expected: claimers.length > 0 },
+    { selected: [...claimers, 'docs'], expected: claimers.length > 0 },
+  ]);
+  it.each(selections)(
     'keeps shared claims only when a claimer is selected: %j',
-    async ({ selected }) => {
+    async ({ selected, expected }) => {
       const sharedKit = {
         ...kit,
         modules: kit.modules.map((module) =>
@@ -156,7 +160,6 @@ describe('render fixture v1', () => {
       );
       try {
         const tree = await render(sharedKit, selected, identity);
-        const expected = selected.length > 0;
         expect('alpha-dep' in packageJson(tree).dependencies).toBe(expected);
         expect('shared-tool' in packageJson(tree).devDependencies).toBe(expected);
         expect('alpha:run' in packageJson(tree).scripts).toBe(expected);

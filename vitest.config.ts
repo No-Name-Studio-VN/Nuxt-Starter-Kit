@@ -5,6 +5,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     passWithNoTests: true,
+    maxWorkers: 4,
     projects: [
       {
         test: {
@@ -31,7 +32,7 @@ export default defineConfig({
           name: 'nuxt',
           include: ['test/nuxt/**/*.{test,spec}.ts'],
           environment: 'nuxt',
-          fileParallelism: true,
+          fileParallelism: false,
           environmentOptions: {
             nuxt: {
               domEnvironment: 'happy-dom',
