@@ -16,6 +16,15 @@ function shouldIgnore(path: string): boolean {
 }
 
 describe('effective Nitro prerender settings', () => {
+  it('disables WASM ESM imports only for the Node prerenderer', async () => {
+    const prerenderConfig = { wasm: config.nitro.wasm };
+
+    await config.nitro.hooks?.['prerender:config']?.(prerenderConfig);
+
+    expect(prerenderConfig.wasm).toMatchObject({ esmImport: false, lazy: true, silent: true });
+    expect(config.nitro.wasm).toMatchObject({ esmImport: true, lazy: true, silent: true });
+  });
+
   it('seeds the localized home and fallback files without making a failed page fatal', () => {
     expect(config.nitro.prerender?.routes).toEqual(
       expect.arrayContaining(['/', '/vi', '/404.html', '/robots.txt']),

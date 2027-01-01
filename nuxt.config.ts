@@ -138,6 +138,12 @@ export default defineNuxtConfig({
       lazy: true,
       silent: true,
     },
+    hooks: {
+      'prerender:config'(config) {
+        // Prerendering runs in Node, not in the Cloudflare Worker.
+        config.wasm = { ...config.wasm, esmImport: false };
+      },
+    },
     rollupConfig: {
       external: ['sharp', /^@img\/sharp.*/],
       output: {
@@ -255,7 +261,7 @@ export default defineNuxtConfig({
     silent: true,
     telemetry: false,
     sourcemaps: {
-      filesToDeleteAfterUpload: '*.map',
+      delete: true,
     },
   },
 
