@@ -495,6 +495,39 @@
         "i18n/locales/vi.json",
         "types/index.d.ts"
       ]
+    },
+    {
+      "id": "base.dependencies-4-4-1",
+      "since": "4.4.1",
+      "title": "Update kit dependencies and use pnpm 12.31.0 locally and in CI. Keep your project’s dependencies when merging package.json and retain exact release-age exceptions only until those versions pass pnpm’s cooldown.",
+      "kind": "feature",
+      "files": [
+        ".github/workflows/lint-check.yml",
+        "README.md",
+        "package.json",
+        "pnpm-workspace.yaml"
+      ]
+    },
+    {
+      "id": "base.node-prerender-wasm",
+      "since": "4.4.1",
+      "title": "Disable WASM ESM imports in the Node prerenderer without changing Cloudflare Worker WASM loading.",
+      "kind": "fix",
+      "files": ["nuxt.config.ts"]
+    },
+    {
+      "id": "base.sentry-sourcemap-cleanup",
+      "since": "4.4.1",
+      "title": "Use the Sentry Nuxt SDK’s sourcemap cleanup option after upload.",
+      "kind": "fix",
+      "files": ["nuxt.config.ts"]
+    },
+    {
+      "id": "base.test-runner-stability",
+      "since": "4.4.1",
+      "title": "Use Nuxt Test Utils 4.5.0, cap Vitest workers, and run Nuxt-environment test files serially.",
+      "kind": "fix",
+      "files": [".nuxtrc", "vitest.config.ts"]
     }
   ]
 }

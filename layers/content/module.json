@@ -376,6 +376,23 @@
         "layers/content/types/index.ts",
         "layers/content/types/sidebar-tree.ts"
       ]
+    },
+    {
+      "id": "content.install-pnpm-12-31",
+      "since": "4.4.1",
+      "title": "Update the getting-started guides to recommend the kit’s pnpm 12.31.0 version.",
+      "kind": "fix",
+      "files": [
+        "content/docs/1.getting-started/1.introduction.md",
+        "content/docs/1.getting-started/2.installation.md"
+      ]
+    },
+    {
+      "id": "content.markdown-table-examples",
+      "since": "4.4.1",
+      "title": "Document Markdown table alignment, rich cells, inline MDC, alternate syntax, and horizontal scrolling.",
+      "kind": "feature",
+      "files": ["content/docs/2.components/1.prose/1.markdown.md", "layers/content/module.json"]
     }
   ]
 }
