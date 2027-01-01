@@ -86,29 +86,23 @@ export async function planTransition(
     if (absolute === resolve(projectRoot)) throw new CliError('Transition path must name a file.');
     const oldFile = base?.get(path);
     const newFile = target.get(path);
-    const protectedPath = isProtected(path);
-    const unchanged = oldFile && newFile && equal(oldFile, newFile);
-    if (unchanged && !protectedPath) continue;
+    if (oldFile && newFile && equal(oldFile, newFile)) continue;
     const user = await readUserFile(projectRoot, absolute);
-    if (user === 'owned') {
-      if (!unchanged) changes.push({ path, kind: 'keep-edited' });
-      continue;
-    }
-    if (protectedPath && !user) {
-      if (!oldFile && newFile) {
+    if (isProtected(path)) {
+      if (!user && !oldFile && newFile) {
         changes.push({ path, kind: 'create', content: newFile.content });
+      } else if (user && (user === 'owned' || oldFile || !newFile || !equal(user, newFile))) {
+        changes.push({ path, kind: 'keep-protected' });
       }
       continue;
     }
-    if (unchanged) continue;
+    if (user === 'owned') {
+      changes.push({ path, kind: 'keep-edited' });
+      continue;
+    }
     if (!newFile) {
       if (user && oldFile) {
-        const kind = equal(user, oldFile)
-          ? protectedPath
-            ? 'keep-protected'
-            : 'delete'
-          : 'keep-edited';
-        changes.push({ path, kind });
+        changes.push({ path, kind: equal(user, oldFile) ? 'delete' : 'keep-edited' });
       }
       continue;
     }
@@ -122,20 +116,14 @@ export async function planTransition(
     }
     if (!oldFile && equal(user, newFile)) continue;
     if (oldFile && equal(user, oldFile)) {
-      changes.push(
-        protectedPath
-          ? { path, kind: 'keep-protected' }
-          : { path, kind: 'update', content: newFile.content },
-      );
+      changes.push({ path, kind: 'update', content: newFile.content });
       continue;
     }
     if (user.binary || oldFile?.binary || newFile.binary) {
       changes.push({ path, kind: 'keep-edited' });
       continue;
     }
-    changes.push(
-      protectedPath ? { path, kind: 'keep-protected' } : await merge(path, oldFile, user, newFile),
-    );
+    changes.push(await merge(path, oldFile, user, newFile));
   }
   return { changes };
 }

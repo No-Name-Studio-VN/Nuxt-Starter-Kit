@@ -1,4 +1,4 @@
-import { lstat, mkdir, readFile, readdir, rm, symlink } from 'node:fs/promises';
+import { lstat, mkdir, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -238,6 +238,56 @@ describe('protected paths', () => {
     'app/pnpm-lock.yaml',
     '.nuxt-saas.json.backup',
   ])('does not protect ordinary path %s', (path) => expect(isProtected(path)).toBe(false));
+
+  const protectedStates = [
+    { state: 'missing', local: undefined, expected: ['create', 'omit', 'omit', 'omit'] },
+    { state: 'base', local: Buffer.from('old\n'), expected: ['keep', 'omit', 'keep', 'keep'] },
+    { state: 'target', local: Buffer.from('new\n'), expected: ['omit', 'omit', 'keep', 'keep'] },
+    { state: 'edited', local: Buffer.from('mine\n'), expected: ['keep', 'omit', 'keep', 'keep'] },
+    { state: 'binary', local: Buffer.from([0, 255]), expected: ['keep', 'omit', 'keep', 'keep'] },
+    { state: 'directory', local: undefined, expected: ['keep', 'omit', 'keep', 'keep'] },
+    { state: 'symlink', local: undefined, expected: ['keep', 'omit', 'keep', 'keep'] },
+  ];
+  const upstreamStates = [
+    { operation: 'added', base: undefined, target: 'new\n' },
+    { operation: 'unchanged', base: 'old\n', target: 'old\n' },
+    { operation: 'updated', base: 'old\n', target: 'new\n' },
+    { operation: 'removed', base: 'old\n', target: undefined },
+  ];
+  const matrix = protectedStates.flatMap(({ state, local, expected }) =>
+    upstreamStates.map((upstream, i) => ({ ...upstream, state, local, outcome: expected[i] })),
+  );
+  it.each(matrix)(
+    'protects $state files when upstream is $operation',
+    async ({ base, target, state, local, outcome }) => {
+      const path = 'yarn.lock';
+      const absolute = join(root, path);
+      const outsideFile = join(outside, path);
+      if (local) await writeFile(absolute, local);
+      if (state === 'directory') await mkdir(absolute);
+      if (state === 'symlink') {
+        await writeFile(outsideFile, 'outside');
+        await symlink(outsideFile, absolute);
+      }
+      const plan = await planTransition(root, tree(base, path), tree(target, path));
+      if (outcome === 'create') {
+        expect(plan.changes).toEqual([{ path, kind: 'create', content: Buffer.from('new\n') }]);
+      } else if (outcome === 'keep') {
+        expect(plan.changes).toEqual([{ path, kind: 'keep-protected' }]);
+      } else {
+        expect(outcome).toBe('omit');
+        expect(plan.changes).toEqual([]);
+      }
+      await applyPlan(root, plan);
+      if (state === 'directory') expect((await lstat(absolute)).isDirectory()).toBe(true);
+      else if (state === 'symlink') {
+        expect((await lstat(absolute)).isSymbolicLink()).toBe(true);
+        expect(await readFile(outsideFile, 'utf8')).toBe('outside');
+      } else if (local) expect(await readFile(absolute)).toEqual(local);
+      else if (outcome === 'create') expect(await readFile(absolute, 'utf8')).toBe('new\n');
+      else expect(await pathExists(absolute)).toBe(false);
+    },
+  );
 
   it('creates absent protected content', async () => {
     expect(await planTransition(root, null, tree('new\n', 'content/x.md'))).toEqual({

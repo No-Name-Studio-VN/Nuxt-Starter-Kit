@@ -181,7 +181,7 @@ describe('resolve', () => {
     await writeFile(join(projectRoot, lockfile), userLock);
     await editHome();
     expect(await upgrade()).toMatchObject({
-      changes: expect.arrayContaining([{ path: lockfile, kind: 'keep-edited' }]),
+      changes: expect.arrayContaining([{ path: lockfile, kind: 'keep-protected' }]),
     });
     expect(await cli('resolve', '--dir', projectRoot)).toMatchObject({
       code: 3,
