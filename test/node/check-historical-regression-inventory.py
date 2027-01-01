@@ -18,7 +18,7 @@ RISK = re.compile(
     r'fail.open|protect|permissions|rate.limit|secure|unsecured|session|credentials?)\b',
     re.IGNORECASE,
 )
-ROW = re.compile(r'^\| `([0-9a-f]{8})` \| (.*?) \| (Covered|P[123]|N/A) \| (.+) \|$')
+ROW = re.compile(r'^\| +`([0-9a-f]{8})` +\| +(.*?) +\| +(Covered|P[123]|N/A) +\| +(.+?) +\|$')
 TEST_PATH = re.compile(r'\b(U|N|C|Node) `([^`]+)`')
 PREFIXES = {
     'U': 'test/unit/', 'N': 'test/nuxt/', 'C': 'packages/create-nuxt-saas/test/',
