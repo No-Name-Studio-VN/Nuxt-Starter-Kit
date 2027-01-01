@@ -7,7 +7,7 @@ import {
   commitSnapshot,
   git,
   indexTree,
-  restoreSnapshotBlob,
+  restoreSnapshotBlobs,
   snapshotTree,
   splitPaths,
   withSnapshotIndex,
@@ -403,18 +403,24 @@ export async function restoreBackup(
     if (stats && !stats.isFile())
       throw new CliError(`Cannot overwrite a non-file while restoring: ${path}`);
   }
-  for (const path of paths) {
-    const absolute = resolveInside(projectRoot, path, 'Backup path');
-    const entry = contents.get(path);
-    if (entry) {
-      await mkdir(dirname(absolute), { recursive: true });
-      const mode = beforeModes.get(path) ?? (entry.mode === '100755' ? 0o755 : 0o644);
-      await restoreSnapshotBlob(repo, entry.blob, absolute, mode);
-    } else {
-      await unlink(absolute);
-      await pruneEmptyDirectories(projectRoot, dirname(absolute));
+  async function* files() {
+    for (const path of paths) {
+      const absolute = resolveInside(projectRoot, path, 'Backup path');
+      const entry = contents.get(path);
+      if (entry) {
+        await mkdir(dirname(absolute), { recursive: true });
+        yield {
+          blob: entry.blob,
+          path: absolute,
+          mode: beforeModes.get(path) ?? (entry.mode === '100755' ? 0o755 : 0o644),
+        };
+      } else {
+        await unlink(absolute);
+        await pruneEmptyDirectories(projectRoot, dirname(absolute));
+      }
     }
   }
+  await restoreSnapshotBlobs(repo, files());
   await removeReportFiles(projectRoot);
   const ref = `${undone}${describeBackup(record).name}`;
   await git(

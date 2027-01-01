@@ -290,37 +290,106 @@ export async function changedPaths(
   return splitPaths(paths).map((path) => path.slice(repo.prefix.length));
 }
 
-export async function restoreSnapshotBlob(
+function openSnapshotBlobs(repo: WorkTree) {
+  const child = spawn('git', gitArgs(repo.root, ['cat-file', '--batch']), {
+    env: gitEnvironment(),
+    stdio: ['pipe', 'pipe', 'inherit'],
+  });
+  const exited = new Promise<void>((resolve, reject) => {
+    child.once('error', reject);
+    child.once('close', (code, signal) => {
+      if (code === 0) resolve();
+      else reject(new Error(`Cannot read backup blobs: git exited with ${signal ?? code}.`));
+    });
+  });
+  void exited.catch(() => {});
+  child.stdin.on('error', () => {});
+  const stdout = child.stdout[Symbol.asyncIterator]();
+  const abort = async () => {
+    child.stdin.destroy();
+    child.stdout.destroy();
+    child.kill();
+    await exited.catch(() => {});
+  };
+  const unregister = cleanupOnTermination(abort);
+
+  async function* read(blob: string): AsyncGenerator<Buffer> {
+    const invalid = () =>
+      new Error(`Cannot read backup blob ${blob}: invalid or incomplete Git response.`);
+    if (!/^(?:[a-f0-9]{40}|[a-f0-9]{64})$/.test(blob)) throw invalid();
+    await new Promise<void>((resolve, reject) => {
+      child.stdin.write(`${blob}\n`, (error) => (error ? reject(error) : resolve()));
+    });
+    async function next(): Promise<Buffer> {
+      const { value, done } = await stdout.next();
+      if (done || !Buffer.isBuffer(value)) throw invalid();
+      return value;
+    }
+    // Git flushes one response per request: a short header, raw bytes, then a newline.
+    let chunk = await next();
+    let header = '';
+    for (;;) {
+      const end = chunk.indexOf(10);
+      const headerSize = end === -1 ? chunk.length : end;
+      if (header.length + headerSize > 96) throw invalid();
+      header += chunk.toString('utf8', 0, headerSize);
+      if (end !== -1) {
+        chunk = chunk.subarray(end + 1);
+        break;
+      }
+      chunk = await next();
+    }
+    const size = Number(header.split(' ').at(-1));
+    if (size < 0 || !Number.isSafeInteger(size) || header !== `${blob} blob ${size}`)
+      throw invalid();
+    for (let remaining = size; remaining > 0;) {
+      if (!chunk.length) chunk = await next();
+      const bytes = chunk.subarray(0, remaining);
+      chunk = chunk.subarray(bytes.length);
+      remaining -= bytes.length;
+      yield bytes;
+    }
+    if (!chunk.length) chunk = await next();
+    if (chunk.length !== 1 || chunk[0] !== 10) throw invalid();
+  }
+
+  return {
+    read,
+    async close() {
+      child.stdin.end();
+      await exited;
+    },
+    abort,
+    unregister,
+  };
+}
+
+export async function restoreSnapshotBlobs(
   repo: WorkTree,
-  blob: string,
-  path: string,
-  mode: number,
+  files: AsyncIterable<{ blob: string; path: string; mode: number }>,
 ): Promise<void> {
-  const directory = await mkdtemp(join(dirname(path), '.nuxt-saas-restore-'));
-  const remove = () => rm(directory, { recursive: true, force: true });
-  const unregister = cleanupOnTermination(remove);
-  const file = join(directory, 'file');
+  let batch: ReturnType<typeof openSnapshotBlobs> | undefined;
   try {
-    const child = spawn('git', gitArgs(repo.root, ['cat-file', 'blob', blob]), {
-      env: gitEnvironment(),
-      stdio: ['ignore', 'pipe', 'inherit'],
-    });
-    const exit = new Promise<void>((resolve, reject) => {
-      child.once('error', reject);
-      child.once('exit', (code, signal) => {
-        if (code === 0) resolve();
-        else
-          reject(new Error(`Cannot read backup blob ${blob}: git exited with ${signal ?? code}.`));
-      });
-    });
-    await Promise.all([
-      exit,
-      pipeline(child.stdout, createWriteStream(file, { mode: 0o600, flags: 'wx' })),
-    ]);
-    await chmod(file, mode);
-    await rename(file, path);
+    for await (const { blob, path, mode } of files) {
+      batch ??= openSnapshotBlobs(repo);
+      const directory = await mkdtemp(join(dirname(path), '.nuxt-saas-restore-'));
+      const remove = () => rm(directory, { recursive: true, force: true });
+      const unregister = cleanupOnTermination(remove);
+      const file = join(directory, 'file');
+      try {
+        await pipeline(batch.read(blob), createWriteStream(file, { mode: 0o600, flags: 'wx' }));
+        await chmod(file, mode);
+        await rename(file, path);
+      } finally {
+        unregister();
+        await remove();
+      }
+    }
+    await batch?.close();
+  } catch (error) {
+    await batch?.abort();
+    throw error;
   } finally {
-    unregister();
-    await remove();
+    batch?.unregister();
   }
 }
